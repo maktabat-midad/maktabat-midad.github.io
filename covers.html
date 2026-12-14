@@ -1,0 +1,263 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover comparison</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+body{margin:0;background:#141B2E;color:#F2E8D1;font-family:Amiri,serif;padding:16px}
+h2{font-family:"Aref Ruqaa",serif;color:#D9B56C;margin:18px 0 8px;font-size:1.5rem}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;background:#2A190E;padding:16px;border-bottom:12px solid #8A5A33;border-radius:4px}
+.cell{display:flex;flex-direction:column;align-items:center}
+.big svg{width:170px;height:227px}.small svg{width:91px;height:121px}
+</style></head><body>
+<h2>القديم (حجم الكمبيوتر)</h2><div class="row big" id="oldBig"></div>
+<h2>الجديد (حجم الكمبيوتر)</h2><div class="row big" id="newBig"></div>
+<h2>القديم (حجم الموبايل)</h2><div class="row small" id="oldSmall"></div>
+<h2>الجديد (حجم الموبايل)</h2><div class="row small" id="newSmall"></div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+let seed=11;const O=o=>Object.assign({roughness:1.2,strokeWidth:1.8,seed:seed++},o||{});
+function gen(svg){
+  if(window.rough)return rough.svg(svg);
+  const st=o=>({fill:o.fill||"none",stroke:o.stroke||"none","stroke-width":o.strokeWidth||1,"stroke-dasharray":o.strokeLineDash?o.strokeLineDash.join(" "):"none","stroke-linecap":"round","stroke-linejoin":"round"});
+  const pts=p=>p.map(q=>q.join(",")).join(" ");
+  return{line:(a,b,c,d,o)=>el("line",{x1:a,y1:b,x2:c,y2:d,...st(o)}),rectangle:(x,y,w,h,o)=>el("rect",{x,y,width:w,height:h,...st(o)}),
+    circle:(x,y,d,o)=>el("circle",{cx:x,cy:y,r:d/2,...st(o)}),polygon:(p,o)=>el("polygon",{points:pts(p),...st(o)}),
+    path:(d,o)=>el("path",{d,...st(o)}),curve:(p,o)=>el("polyline",{points:pts(p),...st(o),fill:"none"})};
+}
+function txt(g,x,y,s,size,fill,fam,w){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":"middle","font-family":fam,"font-weight":w||400},g);t.textContent=s;return t;}
+function star(cx,cy,R,n,ri){const p=[];n=n||5;for(let k=0;k<2*n;k++){const a=k*Math.PI/n-Math.PI/2,r=k%2?R*(ri||.45):R;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return p;}
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
+
+/* the pointed arch with its name, lanterns hanging at both sides */
+function arch(svg){
+  const r=gen(svg),g=el("g",{},svg);
+  const outer="M110 300 L110 170 Q110 60 500 14 Q890 60 890 170 L890 300";
+  const inner="M150 300 L150 178 Q150 88 500 50 Q850 88 850 178 L850 300";
+  el("path",{d:inner+" Z",fill:"#1B2439"},g);
+  g.appendChild(r.path(outer,O({stroke:"#D9B56C",strokeWidth:3,roughness:.9})));
+  g.appendChild(r.path(inner,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.8})));
+  for(let k=0;k<13;k++){const t=k/12,x=150+t*700,y=178-Math.sin(Math.PI*t)*118;g.appendChild(r.circle(x,y+12,14,O({stroke:"#9C7F45",strokeWidth:1.2,roughness:.6})));}
+  g.appendChild(r.polygon(star(500,96,22,8,.6),O({fill:"#2E7D7A",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1.6,roughness:.6})));
+  g.appendChild(r.polygon(star(500,96,9,8,.6),O({fill:"#D9B56C",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1,roughness:.4})));
+  [[50,0],[950,0]].forEach(([x])=>{
+    g.appendChild(r.line(x,0,x,60,O({stroke:"#9C7F45",strokeWidth:1.4,roughness:.5})));
+    g.appendChild(r.polygon([[x-16,92],[x,60],[x+16,92]],O({fill:"#9C7F45",fillStyle:"solid",stroke:"#5E4520",strokeWidth:1.2,roughness:.7})));
+    el("circle",{cx:x,cy:118,r:40,fill:"#F6D98A",opacity:.05},g);
+    g.appendChild(r.polygon([[x-18,92],[x+18,92],[x+24,124],[x,150],[x-24,124]],O({fill:"#E9B95A",fillStyle:"solid",stroke:"#5E4520",strokeWidth:1.6,roughness:.8})));
+    [[x-8,104],[x+8,104],[x,124]].forEach(p=>g.appendChild(r.polygon(star(p[0],p[1],5,8,.55),O({fill:"#7A4A1E",fillStyle:"solid",stroke:"#7A4A1E",strokeWidth:.8,roughness:.3}))));
+    g.appendChild(r.line(x,150,x,164,O({stroke:"#5E4520",strokeWidth:1.6,roughness:.4})));
+  });
+}
+/* a band of eight-point star tiles */
+function band(svg){
+  const r=gen(svg);
+  el("rect",{x:0,y:0,width:1000,height:34,fill:"#163C3B"},svg);
+  svg.appendChild(r.line(0,1,1000,1,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.5})));
+  svg.appendChild(r.line(0,33,1000,33,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.5})));
+  for(let x=17;x<1000;x+=34){svg.appendChild(r.polygon(star(x,17,12,8,.62),O({fill:x%68<34?"#2E7D7A":"#F2E8D1",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1,roughness:.5})));
+    el("circle",{cx:x,cy:17,r:3,fill:"#A4472F"},svg);}
+}
+function bookBody(g,r,face,spine){
+  el("rect",{x:7,y:7,width:294,height:394,rx:4,fill:"rgba(0,0,0,.45)"},g);
+  g.appendChild(r.rectangle(0,0,292,392,O({fill:face,fillStyle:"solid",stroke:"#120B06",strokeWidth:2.4,roughness:.8})));
+  g.appendChild(r.rectangle(262,0,30,392,O({fill:spine,fillStyle:"solid",stroke:"#120B06",strokeWidth:1.8,roughness:.7})));
+  [40,352].forEach(y=>g.appendChild(r.line(264,y,290,y,O({stroke:"rgba(255,255,255,.5)",strokeWidth:1.4,roughness:.5}))));
+}
+function coverWajiz(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#FBF4E6","#2F5D62");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#B4552B",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,92,"الوجيز",62,"#2F5D62","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,126,"في علوم القرآن العزيز",19,"#5B4636","Amiri, serif");
+  const road=[[238,160],[150,176],[70,206],[64,236],[170,256],[196,290],[110,318],[40,350]];
+  g.appendChild(r.curve(road,O({stroke:"#D9C39C",strokeWidth:16,roughness:.9})));
+  g.appendChild(r.curve(road,O({stroke:"#5B4636",strokeWidth:1.5,strokeLineDash:[6,6]})));
+  [[150,176],[64,236],[196,290],[110,318]].forEach((p,i)=>g.appendChild(r.circle(p[0],p[1],22,O({fill:i<2?"#2F5D62":"#FBF4E6",fillStyle:"solid",stroke:"#2F5D62",strokeWidth:2}))));
+  g.appendChild(r.line(118,236,119,262,O({stroke:"#5B4636",strokeWidth:2.6})));
+  g.appendChild(r.polygon([[94,226],[140,225],[150,234],[140,243],[94,242]],O({fill:"#E3B04B",fillStyle:"solid",stroke:"#5B4636",strokeWidth:1.4})));
+  g.appendChild(r.curve([[214,330],[220,300],[226,276]],O({stroke:"#7A5A44",strokeWidth:3})));
+  [[-40,-6],[-20,-20],[10,-22],[34,-8]].forEach(([dx,dy])=>g.appendChild(r.curve([[226,276],[226+dx*.6,276+dy-6],[226+dx,276+dy+10]],O({stroke:"#5E8C61",strokeWidth:3}))));
+}
+function coverSuwar(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#14213D","#B8902F");
+  for(let i=0;i<46;i++){const x=20+(i*67)%228,y=150+(i*53)%220;el("circle",{cx:x,cy:y,r:i%6?0.9:1.6,fill:"#E9DFC4",opacity:.75},g);}
+  txt(g,132,78,"محتويات",34,"#E5C46B","Amiri, serif",700);
+  txt(g,132,124,"سور القرآن الكريم",30,"#E5C46B","Amiri, serif",700);
+  g.appendChild(r.line(56,142,208,142,O({stroke:"#B8902F",strokeWidth:1.2,roughness:.6})));
+  el("path",{d:"M214 168 a20 20 0 1 0 9 34 a15 15 0 1 1 -9 -34 Z",fill:"#E9DFC4"},g);
+  const c=[[44,206],[92,190],[140,226],[196,214],[180,282],[122,296],[66,330],[134,356]];
+  g.appendChild(r.curve(c,O({stroke:"#E5C46B",strokeWidth:1,roughness:.6,strokeLineDash:[3,4]})));
+  c.forEach((p,i)=>g.appendChild(r.polygon(star(p[0],p[1],i%3?7:11),O({fill:"#E5C46B",fillStyle:"solid",stroke:"#E5C46B",strokeWidth:1,roughness:.5}))));
+}
+function coverSahaba(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#E4EAD0","#2E4F2B");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#3F6B3A",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,86,"صور",58,"#2E4F2B","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,124,"من حياة الصحابة",24,"#5B4636","Amiri, serif",700);
+  el("circle",{cx:204,cy:168,r:18,fill:"#E3B04B",opacity:.85},g);
+  g.appendChild(r.path("M24 352 Q90 330 132 338 T240 330 L240 376 L24 376 Z",O({fill:"#EFE6CC",fillStyle:"solid",stroke:"#9A7B4F",strokeWidth:1.2,roughness:.8})));
+  g.appendChild(r.curve([[30,362],[90,350],[150,356],[236,346]],O({stroke:"#7FA8A8",strokeWidth:5,roughness:.8})));
+  [[70,344,112,1],[140,340,142,1.15],[206,338,96,.9]].forEach(([x,base,top,s])=>{
+    const tx=x+10*s,ty=base-top;
+    g.appendChild(r.curve([[x,base],[x+4*s,base-top*.5],[tx,ty]],O({stroke:"#7A5A44",strokeWidth:5*s,roughness:.7})));
+    [[-46,-4],[-34,-22],[-10,-30],[16,-28],[38,-16],[48,2]].forEach(([dx,dy])=>g.appendChild(r.curve([[tx,ty],[tx+dx*s*.55,ty+(dy-12)*s],[tx+dx*s,ty+(dy+14)*s]],O({stroke:"#3F6B3A",strokeWidth:3.2,roughness:.7}))));
+    [[-5,6],[3,8],[-1,12]].forEach(([dx,dy])=>el("circle",{cx:tx+dx*s,cy:ty+dy*s,r:3*s,fill:"#C8752E"},g));
+  });
+}
+function coverNuzha(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#F1E8D6","#163A4E");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#9C3B2E",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,84,"نزهة المتقين",44,"#163A4E","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,122,"شرح رياض الصالحين",22,"#4E3420","Amiri, serif",700);
+  /* the necklace: a hanging strand of pearls */
+  const pts=[];for(let j=0;j<=16;j++){const u=j/16,x=52+u*160,y=150+Math.sin(u*Math.PI)*92;pts.push([x,y]);}
+  g.appendChild(r.curve(pts,O({stroke:"#4E3420",strokeWidth:1.2,roughness:.5})));
+  pts.forEach((q,j)=>{const big=j===8,rad=big?11:5.5+((j%3)?0:1.5);
+    el("circle",{cx:q[0],cy:q[1],r:rad,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1.1},g);
+    el("circle",{cx:q[0]-rad*.35,cy:q[1]-rad*.35,r:rad*.3,fill:"#fff",opacity:.9},g);});
+  /* the sea and an open shell */
+  g.appendChild(r.path("M24 318 Q60 306 96 318 T168 318 T240 318 L240 376 L24 376 Z",O({fill:"#7FC3C0",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.2,roughness:.8})));
+  [334,352].forEach(y=>g.appendChild(r.curve([[36,y],[70,y-6],[104,y],[138,y-6],[172,y],[206,y-6],[232,y]],O({stroke:"#FFFBF3",strokeWidth:1.3,roughness:.7}))));
+  g.appendChild(r.path("M104 300 Q132 330 160 300 Z",O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#4E3420",strokeWidth:1.4,roughness:.7})));
+  g.appendChild(r.path("M106 296 Q132 262 158 296",O({stroke:"#4E3420",strokeWidth:1.4,roughness:.7})));
+  el("circle",{cx:132,cy:298,r:7,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1},g);
+}
+function coverFiqh(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#EFE4CF","#33261A");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#8C3B2C",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,80,"مدينة الفقه الميسر",30,"#33261A","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,114,"في ضوء الكتاب والسنة",20,"#8C3B2C","Amiri, serif",700);
+  /* the city wall with three arched gates */
+  g.appendChild(r.rectangle(30,214,204,120,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.6,roughness:.8})));
+  for(let k=0;k<7;k++)g.appendChild(r.rectangle(30+k*30,200,18,16,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.2,roughness:.7})));
+  [[66,"#2F6F73",30,62],[132,"#8C3B2C",40,84],[198,"#2F6F73",30,62]].forEach(([x,c,w,h])=>{
+    const d=`M${x-w/2} 334 L${x-w/2} ${334-h+w/2} A${w/2} ${w/2} 0 0 1 ${x+w/2} ${334-h+w/2} L${x+w/2} 334 Z`;
+    g.appendChild(r.path(d,O({fill:c,fillStyle:"solid",stroke:"#33261A",strokeWidth:1.5,roughness:.6})));
+    el("circle",{cx:x+w/4,cy:334-h/2.4,r:2.4,fill:"#B8862F"},g);});
+  /* a dome and minaret rising behind the wall */
+  g.appendChild(r.path("M104 200 Q132 150 160 200 Z",O({fill:"#B8862F",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.4,roughness:.6})));
+  g.appendChild(r.rectangle(176,148,14,54,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.3,roughness:.6})));
+  g.appendChild(r.path("M174 148 L183 132 L192 148 Z",O({fill:"#B8862F",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.2,roughness:.5})));
+  g.appendChild(r.line(24,334,240,334,O({stroke:"#33261A",strokeWidth:1.6})));
+}
+/* the places still waiting for their books: plain leather covers, a gold frame and a medallion, no words */
+const LEATHER=[["#6B2A22","#4A1C16"],["#2F4A3A","#1E3226"],["#24364F","#172436"],["#5A3A22","#3B2414"],["#3F2A3E","#2A1C2A"],["#7A5A2E","#53391C"],["#1F3B3A","#132726"],["#7E3B24","#562818"]];
+function coverBlank(svg,k){
+  const r=gen(svg),g=el("g",{},svg),[face,spine]=LEATHER[k%LEATHER.length],gold="#C9A55E";
+  bookBody(g,r,face,spine);
+  g.appendChild(r.rectangle(18,18,228,356,O({stroke:gold,strokeWidth:2,roughness:.7})));
+  g.appendChild(r.rectangle(28,28,208,336,O({stroke:gold,strokeWidth:1,roughness:.6})));
+  [[28,28,1,1],[236,28,-1,1],[28,364,1,-1],[236,364,-1,-1]].forEach(([x,y,sx,sy])=>g.appendChild(r.polygon([[x,y],[x+22*sx,y],[x,y+22*sy]],O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4}))));
+  const m=(k+Math.floor(k/3))%3;
+  if(m===0){g.appendChild(r.polygon(star(132,196,46,8,.62),O({stroke:gold,strokeWidth:1.8,roughness:.6})));g.appendChild(r.polygon(star(132,196,18,8,.6),O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4})));}
+  else if(m===1){g.appendChild(r.circle(132,196,96,O({stroke:gold,strokeWidth:1.8,roughness:.6})));for(let j=0;j<8;j++){const a=j*Math.PI/4;g.appendChild(r.circle(132+Math.cos(a)*30,196+Math.sin(a)*30,22,O({stroke:gold,strokeWidth:1.2,roughness:.5})));}g.appendChild(r.circle(132,196,14,O({fill:gold,fillStyle:"solid",stroke:gold,roughness:.4})));}
+  else{g.appendChild(r.polygon([[132,130],[190,196],[132,262],[74,196]],O({stroke:gold,strokeWidth:1.8,roughness:.6})));g.appendChild(r.polygon([[132,160],[160,196],[132,232],[104,196]],O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4})));}
+}
+/* New library covers: a full world colour, the real book title large enough to read on a phone,
+   the author small at the bottom, and one big emblem in the middle. Same rough style.
+   Uses the library page helpers: gen, el, O, txt, star, bookBody. */
+const NEWC={
+  wajiz:{face:"#E7D3A8",spine:"#2F5D62",ink:"#2F5D62",sub:"#5B4636",frame:"#B4552B"},
+  suwar:{face:"#14213D",spine:"#B8902F",ink:"#E5C46B",sub:"#E9DFC4",frame:"#B8902F"},
+  sahaba:{face:"#3F6B3A",spine:"#2A4A27",ink:"#FBF7EA",sub:"#E3B04B",frame:"#E3B04B"},
+  nuzha:{face:"#1D6A7A",spine:"#163A4E",ink:"#FFFBF3",sub:"#BFE6E2",frame:"#E9D9BC"},
+  fiqh:{face:"#8C3B2C",spine:"#33261A",ink:"#FFF9EE",sub:"#E8C27A",frame:"#E8C27A"}
+};
+function coverTop(g,r,c,lines,subs,by){
+  /* lines: [text, size, baselineY]; subtitles follow the last line */
+  bookBody(g,r,c.face,c.spine);
+  g.appendChild(r.rectangle(14,14,236,364,O({stroke:c.frame,strokeWidth:1.6,roughness:.8})));
+  let y=0;
+  lines.forEach(([s,size,by0])=>{txt(g,132,by0,s,size,c.ink,"Aref Ruqaa, Amiri, serif",700);y=by0;});
+  subs.forEach(s=>{y+=34;txt(g,132,y,s,25,c.sub,"Amiri, serif",700);});
+  txt(g,132,364,by,17,c.sub,"Amiri, serif",700);
+}
+function newWajiz(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.wajiz;
+  coverTop(g,r,c,[["الوجيز",76,92]],["في علوم القرآن العزيز"],"أ.د. علي بن سليمان العبيد");
+  /* the road winds up to a wooden stand holding an open mushaf; a small signpost points the way */
+  const road=[[24,334],[80,330],[112,326],[132,324]];
+  g.appendChild(r.curve(road,O({stroke:"#C9A86E",strokeWidth:20,roughness:.8})));
+  g.appendChild(r.curve(road,O({stroke:"#5B4636",strokeWidth:1.5,strokeLineDash:[7,7]})));
+  /* the stand: two crossed boards */
+  g.appendChild(r.line(98,236,170,326,O({stroke:"#7A4E2C",strokeWidth:9,roughness:.5})));
+  g.appendChild(r.line(166,236,94,326,O({stroke:"#8A5A33",strokeWidth:9,roughness:.5})));
+  /* the open mushaf resting in the V of the stand */
+  const L=[[132,250],[70,232],[64,192],[132,208]],R=[[132,250],[194,232],[200,192],[132,208]];
+  g.appendChild(r.polygon([[132,254],[66,236],[60,194],[132,212],[204,194],[198,236]],O({fill:"#2F5D62",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.6,roughness:.5})));
+  [L,R].forEach(P=>g.appendChild(r.polygon(P,O({fill:"#FBF4E6",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.6,roughness:.5}))));
+  [[[124,240],[78,226],[74,200],[124,214]],[[140,240],[186,226],[190,200],[140,214]]].forEach(P=>g.appendChild(r.polygon(P,O({stroke:"#C9A55E",strokeWidth:1.6,roughness:.4}))));
+  for(let k=0;k<4;k++){const f=(k+1)/5;
+    g.appendChild(r.line(118,217+f*20,84,206+f*20,O({stroke:"#9C8B76",strokeWidth:1.1,roughness:.3})));
+    g.appendChild(r.line(146,217+f*20,180,206+f*20,O({stroke:"#9C8B76",strokeWidth:1.1,roughness:.3})));}
+  /* small signpost beside the road */
+  g.appendChild(r.line(214,340,214,282,O({stroke:"#5B4636",strokeWidth:4})));
+  g.appendChild(r.polygon([[226,286],[190,284],[180,294],[190,304],[226,302]],O({fill:"#E3B04B",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.4})));
+}
+function newSuwar(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.suwar;
+  coverTop(g,r,c,[["محتويات سور",44,70],["القرآن الكريم",44,120]],[],"أحمد بن أحمد الطويل");
+  for(let i=0;i<40;i++){const x=24+(i*67)%226,y=160+(i*53)%170;el("circle",{cx:x,cy:y,r:i%5?1:1.8,fill:"#E9DFC4",opacity:.7},g);}
+  /* a big crescent and one bright constellation */
+  el("path",{d:"M150 170 a62 62 0 1 0 30 112 a48 48 0 1 1 -30 -112 Z",fill:"#E9DFC4"},g);
+  const s=[[190,190],[222,226],[206,272],[236,312]];
+  g.appendChild(r.curve(s,O({stroke:"#E5C46B",strokeWidth:1.2,roughness:.5,strokeLineDash:[3,4]})));
+  s.forEach((p,i)=>g.appendChild(r.polygon(star(p[0],p[1],i===1?13:9),O({fill:"#E5C46B",fillStyle:"solid",stroke:"#E5C46B",strokeWidth:1,roughness:.4}))));
+}
+function newSahaba(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.sahaba;
+  coverTop(g,r,c,[["صور من حياة",38,64],["الصحابة",62,128]],[],"د. عبد الرحمن رأفت الباشا");
+  el("circle",{cx:208,cy:198,r:18,fill:"#E3B04B",opacity:.9},g);
+  g.appendChild(r.path("M22 336 Q90 318 132 326 T246 320 L246 344 L22 344 Z",O({fill:"#EFE6CC",fillStyle:"solid",stroke:"#2A4A27",strokeWidth:1.2,roughness:.8})));
+  /* one big palm: a ringed trunk, drooping feathered fronds, two hanging date clusters */
+  const tx=128,ty=226,base=[118,332],F=.78;
+  g.appendChild(r.curve([base,[114,284],[120,240],[tx,ty]],O({stroke:"#6B4E36",strokeWidth:13,roughness:.6})));
+  for(let k=0;k<9;k++){const u=k/9,x=118-4*Math.sin(u*Math.PI)+(tx-118)*u*u,y=base[1]-(base[1]-ty)*u;
+    g.appendChild(r.line(x-7,y,x+7,y-3,O({stroke:"#3E2B1D",strokeWidth:1.5,roughness:.5})));}
+  const fronds=[[-92,30],[-80,-10],[-46,-42],[0,-56],[46,-42],[80,-10],[92,30]];
+  fronds.forEach(([dx,dy],i)=>{
+    const mid=[tx+dx*.5*F,ty+(dy-(i===3?6:20))*F],end=[tx+dx*F,ty+(dy+(Math.abs(dx)>60?26:8))*F];
+    const col=i%2?"#A8CF7E":"#7FB15B";
+    g.appendChild(r.curve([[tx,ty],mid,end],O({stroke:col,strokeWidth:5,roughness:.5})));
+    for(let j=1;j<7;j++){const u=j/7,a=1-u,
+      x=a*a*tx+2*a*u*mid[0]+u*u*end[0],y=a*a*ty+2*a*u*mid[1]+u*u*end[1],
+      L=15*(1-u*.45),dir=dx>=0?1:-1;
+      g.appendChild(r.line(x,y,x+4*dir,y+L,O({stroke:col,strokeWidth:2.6,roughness:.4})));
+      g.appendChild(r.line(x,y,x-6*dir,y+L*.8,O({stroke:col,strokeWidth:2.6,roughness:.4})));}
+  });
+  [[-14,16],[14,18]].forEach(([dx,dy])=>{const cx=tx+dx,cy=ty+dy;
+    g.appendChild(r.line(tx,ty+4,cx,cy,O({stroke:"#C8752E",strokeWidth:1.6,roughness:.4})));
+    [[0,0],[-5,5],[5,5],[0,10],[-4,15],[4,15],[0,20]].forEach(([ex,ey])=>el("circle",{cx:cx+ex,cy:cy+ey,r:3.6,fill:"#C8752E",stroke:"#7A3E14","stroke-width":.6},g));});
+}
+function newNuzha(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.nuzha;
+  coverTop(g,r,c,[["نزهة المتقين",50,84]],["شرح رياض الصالحين"],"للنووي · شرح د. مصطفى الخن وآخرين");
+  /* a string of pearls falling into an open shell holding one big pearl */
+  const pts=[];for(let j=0;j<=10;j++){const u=j/10;pts.push([60+u*144,168+Math.sin(u*Math.PI)*46]);}
+  g.appendChild(r.curve(pts,O({stroke:"#E9D9BC",strokeWidth:1.2,roughness:.5})));
+  pts.forEach(q=>{el("circle",{cx:q[0],cy:q[1],r:6,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1},g);});
+  const cx=132,cy=330,R=74;
+  const fan=`M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} Q${cx} ${cy+16} ${cx-R} ${cy} Z`;
+  g.appendChild(r.path(fan,O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.8,roughness:.7})));
+  for(let j=1;j<8;j++){const a=Math.PI+j*Math.PI/8;g.appendChild(r.line(cx,cy+4,cx+Math.cos(a)*R*.96,cy+Math.sin(a)*R*.96,O({stroke:"#B59E78",strokeWidth:1.4,roughness:.5})));}
+  g.appendChild(r.rectangle(cx-14,cy-2,28,12,O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.4,roughness:.5})));
+  el("circle",{cx:cx,cy:cy-6,r:20,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1.4},g);
+  el("circle",{cx:cx-7,cy:cy-13,r:5,fill:"#fff"},g);
+}
+function newFiqh(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.fiqh;
+  coverTop(g,r,c,[["الفقه الميسر",54,86]],["في ضوء الكتاب والسنة"],"إعداد نخبة من العلماء");
+  /* one big city gate, doors ajar, brass studs */
+  g.appendChild(r.rectangle(44,176,176,160,O({fill:"#EFE4CF",fillStyle:"solid",stroke:"#33261A",strokeWidth:2,roughness:.8})));
+  for(let k=0;k<6;k++)g.appendChild(r.rectangle(44+k*31,162,18,16,O({fill:"#EFE4CF",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.4,roughness:.6})));
+  const d="M92 336 L92 250 A40 40 0 0 1 172 250 L172 336 Z";
+  g.appendChild(r.path(d,O({fill:"#2F6F73",fillStyle:"solid",stroke:"#33261A",strokeWidth:2,roughness:.6})));
+  g.appendChild(r.path("M132 336 L132 214 A40 40 0 0 1 172 250 L172 336 Z",O({fill:"#3E8A8E",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.6,roughness:.6})));
+  [[112,262],[112,292],[112,318],[152,262],[152,292],[152,318]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:3.2,fill:"#B8862F"},g));
+}
+
+const OLD=[coverWajiz,coverSuwar,coverSahaba,coverNuzha,coverFiqh],NEW=[newWajiz,newSuwar,newSahaba,newNuzha,newFiqh];
+function fill(id,fns){const box=document.getElementById(id);box.textContent="";seed=40;fns.forEach(f=>{const c=document.createElement("div");c.className="cell";const s=el("svg",{viewBox:"0 0 310 410"},c);box.appendChild(c);try{f(s);}catch(e){console.error(e)}});}
+function all(){fill("oldBig",OLD);fill("newBig",NEW);fill("oldSmall",OLD);fill("newSmall",NEW);}
+all();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+</script></body></html>

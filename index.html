@@ -1,0 +1,1941 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>مكتبة مداد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+/* An old reading hall: a pointed arch with the name, a band of star tiles, and one tall cedar bookcase.
+   Books stand face-out on one labelled shelf per section; only finished books are shown, centred, and a section with none is hidden. */
+:root{
+  --night:#141B2E; --wall:#1B2439; --cedar:#5E3B22; --cedar-dark:#3B2414; --cedar-lite:#8A5A33;
+  --gold:#D9B56C; --gold-dim:#9C7F45; --tile:#2E7D7A; --clay:#A4472F; --ivory:#F2E8D1; --mist:#AEB6C8;
+  --f-display:"Aref Ruqaa","Amiri",serif; --f-body:"Amiri","Noto Naskh Arabic",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--night);color:var(--ivory);font-family:var(--f-body);direction:rtl;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 2.5rem}
+.hall{max-width:1080px;margin:0 auto}
+.crown{position:relative;margin-top:1.2rem}
+.crown svg{display:block;width:100%;height:auto}
+.crown .name{position:absolute;inset:auto 0 9%;display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,7.5vw,4.4rem);line-height:1.05;margin:0;color:var(--gold);text-wrap:balance}
+.sub{margin:0;font-size:clamp(.95rem,2.4vw,1.2rem);color:var(--mist)}
+.band{display:block;width:100%;height:34px;margin-top:-2px}
+.case{position:relative;margin-top:14px;background:var(--cedar-dark);border:3px solid #24160C;border-radius:6px 6px 2px 2px;
+  padding:14px clamp(8px,2vw,22px) 18px;box-shadow:inset 0 0 0 6px var(--cedar),inset 0 0 0 8px #24160C}
+.case::before,.case::after{content:"";position:absolute;top:10px;bottom:10px;width:clamp(8px,1.6vw,16px);background:var(--cedar);border-inline:2px solid #24160C}
+.case::before{right:0}.case::after{left:0}
+:root{--n:5}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,2.6vw,30px);align-items:end;justify-items:center;
+  padding:18px clamp(14px,2.6vw,30px) 0;margin-bottom:22px;background:#2A190E}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--cedar-lite);border-top:2px solid #A87444;border-bottom:3px solid #24160C}
+.shelf:last-child{margin-bottom:0}
+.sect{margin-bottom:26px}.sect:last-child{margin-bottom:0}
+.sign{display:table;margin:2px auto 10px;padding:.15rem 1.4rem .3rem;font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.4;
+  color:var(--gold);background:#24160C;border:1.5px solid var(--gold-dim);border-radius:10px 8px 12px 7px;box-shadow:0 2px 0 #120B06;text-wrap:balance}
+.sect .shelf{margin-bottom:0;display:flex;justify-content:center;--gap:clamp(10px,2.6vw,30px);gap:var(--gap)}
+.sect .shelf+.shelf{margin-top:14px}
+.sect .book{flex:0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n))}
+.book{display:block;width:100%;max-width:170px;aspect-ratio:3/4;margin-bottom:12px;color:inherit;position:relative;z-index:1}
+a.book{transition:transform .25s ease;transform-origin:50% 100%}
+.book svg{display:block;width:100%;height:100%;overflow:visible}
+a.book:hover,a.book:focus-visible{transform:translateY(-12px)}
+a.book:focus{outline:none}
+a.book:focus-visible svg{filter:drop-shadow(0 0 10px var(--gold))}
+.plates{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.pgroup h3{margin:0 0 8px;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--gold-dim)}
+.plist{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);flex-wrap:wrap}
+.plate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;min-width:0;max-width:280px;color:inherit;text-decoration:none;
+  padding:.5rem 1rem .6rem;border:1.5px solid var(--gold-dim);border-radius:14px 10px 16px 9px;background:#1E2840}
+.plate b{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--gold);line-height:1.35}
+.plate span{font-size:.95rem;color:var(--mist);line-height:1.45}
+.plate:hover{border-color:var(--gold)}
+.plate:focus{outline:none}.plate:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
+@media (max-width:860px){:root{--n:4}}
+@media (max-width:560px){:root{--n:3}.crown .name{position:static;margin-top:-30px}}
+@media (prefers-reduced-motion:reduce){a.book{transition:none}}
+</style>
+
+<script>
+/* coming back after a refresh: reopen the book the reader was in; coming back with the browser's back button: stay here */
+(function(){try{
+  const nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+  if(nav.type==="back_forward"){sessionStorage.removeItem("lib.pos");return;}
+  const p=JSON.parse(sessionStorage.getItem("lib.pos")||"null");
+  if(p&&typeof p.book==="string"&&/^[a-z0-9-]+$/.test(p.book))location.href=p.book+".html";
+}catch(e){}})();
+addEventListener("pageshow",e=>{if(e.persisted){try{sessionStorage.removeItem("lib.pos");}catch(_){}}});
+</script>
+<div class="hall">
+  <div class="crown">
+    <svg id="arch" viewBox="0 0 1000 300" aria-hidden="true"></svg>
+    <div class="name"><h1>المكتبة</h1><p class="sub">اختر كتابًا من الرف وابدأ رحلته</p></div>
+  </div>
+  <svg class="band" id="band" viewBox="0 0 1000 34" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+  <!-- search:begin -->
+<!-- copied from lib/search by lib/learn/sync_index.py: edit those files, not this block -->
+<style>
+/* Search UI (lib/search/search.js in the books, search_lib.js in the library). Colours come from the learning engine's
+   --lrn-* variables, which take the page's own --paper, --ink, --rust, --f-hand (learn.css); the library sets them dark-gold (dash.css). */
+.srch-fab{min-width:46px;padding:4px 10px 6px;justify-content:center}
+.srch-fab span{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:1.2rem;line-height:1}
+.srch-solo{position:fixed;z-index:64;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px))}
+
+.srch-scrim{position:fixed;inset:0;z-index:72;background:rgba(20,18,24,.32)}
+.srch-sheet{position:fixed;z-index:73;top:0;bottom:0;right:0;width:min(460px,100vw);display:flex;flex-direction:column;direction:rtl;
+  color:var(--lrn-ink);background:var(--lrn-paper);border-left:2.5px solid var(--lrn-ink);font-family:var(--lrn-body);font-size:16px;line-height:1.7;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);
+  box-shadow:-8px 0 0 color-mix(in srgb,var(--lrn-ink) 10%,transparent);-webkit-tap-highlight-color:transparent}
+@media (max-width:560px){.srch-sheet{left:0;width:auto;border-left:0;padding-left:env(safe-area-inset-left,0px);box-shadow:none}}
+.srch-sheet button,.srch-sheet input{font:inherit}
+.srch-head{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+.srch-in{flex:1 1 auto;min-width:0;min-height:46px;padding:6px 14px;font-family:var(--lrn-body)!important;font-size:1.08rem;color:var(--lrn-ink);
+  background:color-mix(in srgb,var(--lrn-paper) 70%,#fff);border:2px solid var(--lrn-ink);border-radius:16px 12px 18px 11px;direction:rtl;-webkit-appearance:none;appearance:none}
+.srch-in::placeholder{color:var(--lrn-soft);opacity:1}
+.srch-in:focus{outline:none;border-color:var(--lrn-acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--lrn-acc) 25%,transparent)}
+.srch-x{cursor:pointer}
+.srch-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 12px 6px}
+.srch-chip{min-height:40px;padding:2px 14px 4px;cursor:pointer;color:var(--lrn-ink);background:transparent;border:1.6px solid var(--lrn-line);
+  border-radius:20px 16px 22px 14px;font-family:var(--lrn-hand)!important;font-size:1.02rem;line-height:1.3}
+.srch-chip:hover{border-color:var(--lrn-ink)}
+.srch-chip[aria-pressed="true"]{background:var(--lrn-ink);color:var(--lrn-paper);border-color:var(--lrn-ink)}
+.srch-status{margin:0;padding:0 14px;min-height:0;font-size:.92rem;color:var(--lrn-soft)}
+.srch-status:empty{display:none}
+.srch-body{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:4px 12px 28px}
+
+/* results (books and library) */
+.srch-sec{margin:10px 0 4px}
+.srch-sh{margin:6px 2px 4px;font-family:var(--lrn-hand);font-size:1.15rem;font-weight:700}
+.srch-n{font-family:var(--lrn-body);font-weight:400;font-size:.9rem;color:var(--lrn-soft)}
+.srch-list{list-style:none;margin:0;padding:0}
+.srch-it{display:flex;flex-direction:column;gap:1px;width:100%;min-height:48px;margin:2px 0;padding:7px 10px;text-align:start;cursor:pointer;
+  color:inherit;background:transparent;text-decoration:none;border:1.5px solid transparent;border-bottom-color:var(--lrn-fill);border-radius:14px 10px 16px 9px;
+  font-family:var(--lrn-body)!important;font-size:1rem;line-height:1.6;overflow-wrap:anywhere;box-sizing:border-box}
+.srch-it:hover{border-color:var(--lrn-line);background:var(--lrn-fill)}
+.srch-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.srch-t{flex:1 1 auto;min-width:0;font-weight:700}
+.srch-kind{flex:none;padding:0 7px;border:1px solid var(--lrn-line);border-radius:9px;font-size:.74rem;line-height:1.6;color:var(--lrn-soft);white-space:nowrap}
+.srch-kind.t1{color:var(--lrn-acc);border-color:color-mix(in srgb,var(--lrn-acc) 45%,transparent)}
+.srch-kind.t2{color:var(--lrn-ok);border-color:color-mix(in srgb,var(--lrn-ok) 45%,transparent)}
+.srch-path{font-size:.84rem;color:var(--lrn-soft);line-height:1.5}
+.srch-snip{font-size:.93rem;line-height:1.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.srch-hit{color:inherit;background:color-mix(in srgb,var(--lrn-mid) 34%,transparent);border-radius:3px;padding:0 1px}
+.srch-more{display:block;min-height:44px;margin:6px auto 0;padding:2px 18px 4px;cursor:pointer;color:var(--lrn-ink);background:transparent;
+  border:1.6px dashed var(--lrn-line);border-radius:20px 16px 22px 14px;font-family:var(--lrn-hand)!important;font-size:1rem}
+.srch-more:hover{border-style:solid;border-color:var(--lrn-ink)}
+.srch-sheet :focus{outline:none}
+.srch-sheet :focus-visible,.srch-lib :focus-visible{outline:2px dashed var(--lrn-acc);outline-offset:2px}
+@media print{.srch-fab,.srch-sheet,.srch-scrim{display:none!important}}
+[class^="srch"][hidden],[class*=" srch"][hidden],.srch-sheet [hidden],.srch-lib [hidden]{display:none!important}
+/* Library search box (lib/index.html, #srchLib): the library's dark-gold world (--night, --gold, --gold-dim, --ivory, --mist).
+   Result rows use search.css with the dark --lrn-* colours from dash.css. */
+.srch-lib{margin-top:14px;padding:12px clamp(12px,3vw,24px) 10px;background:#1E2840;border:1.5px solid var(--gold-dim);border-radius:18px 12px 20px 11px;
+  color:var(--ivory);direction:rtl}
+.srch-lib .srch-lbox{display:flex;align-items:center;gap:8px;max-width:680px;margin:0 auto}
+.srch-lib .srch-lbox>span{flex:none;font-size:1.2rem;line-height:1}
+.srch-lib .srch-in{background:var(--night);color:var(--ivory);border:1.8px solid var(--gold-dim);font-family:var(--f-body)!important;font-size:1.1rem}
+.srch-lib .srch-in::placeholder{color:var(--mist)}
+.srch-lib .srch-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,181,108,.22)}
+.srch-lib .srch-chips{justify-content:center;padding:8px 0 2px}
+.srch-lib .srch-chip{color:var(--ivory);border-color:rgba(217,181,108,.4);font-family:var(--f-display)!important}
+.srch-lib .srch-chip:hover{border-color:var(--gold)}
+.srch-lib .srch-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.srch-lib .srch-status{text-align:center;padding:4px 0 0;color:var(--mist)}
+.srch-lres{max-height:70vh;max-height:70dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin-top:8px;padding:0 2px 6px;
+  border-top:1.5px dashed rgba(217,181,108,.35)}
+.srch-book{margin-top:10px}
+.srch-bh{position:sticky;top:0;z-index:1;margin:0;padding:6px 4px;font-family:var(--f-display);font-weight:700;font-size:1.2rem;color:var(--gold);background:#1E2840;
+  border-bottom:1px solid rgba(217,181,108,.25)}
+.srch-lib .srch-sh{font-family:var(--f-display);font-size:1.05rem;color:var(--gold-dim)}
+.srch-lib .srch-it{font-family:var(--f-body)!important;font-size:1.02rem}
+.srch-lib .srch-it:hover{border-color:var(--gold-dim);background:rgba(242,232,209,.05)}
+.srch-lib .srch-more{color:var(--ivory);border-color:rgba(217,181,108,.4);font-family:var(--f-display)!important}
+.srch-lib .srch-more:hover{border-color:var(--gold)}
+.srch-lib a:focus,.srch-lib button:focus,.srch-lib input:focus{outline:none}
+.srch-lib a:focus-visible,.srch-lib button:focus-visible{outline:2px dashed var(--gold);outline-offset:2px}
+[class^="srch"][hidden],[class*=" srch"][hidden],.srch-sheet [hidden],.srch-lib [hidden]{display:none!important}
+</style>
+<section class="srch-lib" id="srchLib" role="search" aria-label="بحث في الكتب">
+  <div class="srch-lbox"><span aria-hidden="true">🔍</span><input type="search" class="srch-in" dir="rtl" placeholder="ابحث في كل الكتب" aria-label="ابحث في كل الكتب" autocomplete="off" enterkeyhint="search" spellcheck="false"></div>
+  <div class="srch-chips" role="group" aria-label="نوع النتائج"><button type="button" class="srch-chip" data-f="all">الكل</button><button type="button" class="srch-chip" data-f="titles">عناوين</button><button type="button" class="srch-chip" data-f="hadith">أحاديث</button><button type="button" class="srch-chip" data-f="ayah">آيات</button></div>
+  <p class="srch-status" aria-live="polite"></p>
+  <div class="srch-lres" hidden></div>
+</section>
+<script>
+/* Search core: normalization, matching, ranking, snippets. No DOM. Shared by the book pages (lib/search/search.js, inlined by
+   lib/build.py), the library page (lib/search/search_lib.js, copied by lib/learn/sync_index.py) and lib/search/test_search.js.
+   Index files: lib/out/search/<book>.json, made by lib/search/build_index.py (format described there). */
+(function (root) {
+  "use strict";
+  /* ---------- Arabic normalization: the same rules as norm() in build_index.py ----------
+     tashkeel, tatweel and Qur'anic marks removed; أ إ آ ٱ → ا, ة → ه, ى → ي, ؤ → و, ئ → ي; Arabic-Indic digits → 0-9; A-Z → a-z;
+     zero-width marks removed. Each character is dropped or mapped to exactly one character. */
+  var DROP = /[\u0610-\u061A\u064B-\u065F\u0670\u0640\u06D6-\u06ED\u08D3-\u08FF\u200B-\u200F\uFEFF]/;
+  var DROPG = new RegExp(DROP.source, "g");
+  var MAP = { "\u0623": "\u0627", "\u0625": "\u0627", "\u0622": "\u0627", "\u0671": "\u0627", "\u0629": "\u0647", "\u0649": "\u064A", "\u0624": "\u0648", "\u0626": "\u064A" };
+  var MAPG = /[\u0623\u0625\u0622\u0671\u0629\u0649\u0624\u0626]/g;
+  function one(c) {
+    var n = c.charCodeAt(0);
+    if (MAP[c]) return MAP[c];
+    if (n >= 0x660 && n <= 0x669) return String(n - 0x660);
+    if (n >= 0x6F0 && n <= 0x6F9) return String(n - 0x6F0);
+    if (n >= 65 && n <= 90) return String.fromCharCode(n + 32);
+    return c;
+  }
+  function norm(s) {
+    return String(s == null ? "" : s).replace(DROPG, "").replace(MAPG, function (c) { return MAP[c]; })
+      .replace(/[\u0660-\u0669\u06F0-\u06F9A-Z]/g, one);
+  }
+  /* the normalized text with, for each of its characters, the index of the original character it came from */
+  function normMap(s) {
+    s = String(s == null ? "" : s);
+    var out = "", map = [];
+    for (var i = 0; i < s.length; i++) { var c = s.charAt(i); if (DROP.test(c)) continue; out += one(c); map.push(i); }
+    return { n: out, map: map };
+  }
+  function strip(s) { return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+
+  /* ---------- query ---------- */
+  function parse(q) {
+    var words = norm(strip(q)).replace(/[\u00AB\u00BB"'()\[\]{}.,\u060C\u061B:;!?\u061F\u2026\u0640\-\u2013\u2014_*\/\\|]+/g, " ").split(/\s+/).filter(Boolean);
+    var seen = {}; words = words.filter(function (w) { if (seen[w]) return false; seen[w] = 1; return true; });
+    return { words: words, phrase: words.join(" "), len: words.join("").length };
+  }
+  function allIn(words, s) { for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) < 0) return false; return true; }
+  function allIn2(words, a, b) { for (var i = 0; i < words.length; i++) if (a.indexOf(words[i]) < 0 && b.indexOf(words[i]) < 0) return false; return true; }
+  function firstAt(words, s) { var m = -1; for (var i = 0; i < words.length; i++) { var p = s.indexOf(words[i]); if (p >= 0 && (m < 0 || p < m)) m = p; } return m; }
+
+  /* ---------- a loaded index, ready to search ---------- */
+  var LINEWORD = { wajiz: "موضوع", suwar: "سورة", sahaba: "صورة", nuzha: "باب", fiqh: "باب" };
+  function prep(idx) {
+    var bid = String(idx.b || ""), G = idx.g || [], L = idx.l || [], S = idx.s || [], C = idx.c || [];
+    var titles = [], cards = [], ord = 0, stIdx = {}, types = [0, 0, 0];
+    function gp(gi) { return gi >= 0 && G[gi] != null ? [G[gi]] : []; }
+    G.forEach(function (t, gi) { titles.push({ kind: "g", title: t, nt: norm(t), path: [], target: "g:" + gi, type: -1, o: ord++ }); });
+    L.forEach(function (l) { titles.push({ kind: "l", title: l[1], nt: norm(l[1]), path: gp(l[2]), target: "t:" + l[0], type: -1, o: ord++ }); });
+    S.forEach(function (s) {
+      var l = L[s[0]]; if (!l) return; stIdx[s[0] + "/" + s[1]] = s[2];
+      titles.push({ kind: "s", title: s[2], nt: norm(s[2]), path: gp(l[2]).concat([l[1]]), target: "s:" + l[0] + "/" + s[1], type: -1, o: ord++ });
+    });
+    C.forEach(function (c) {
+      var l = L[c[0]]; if (!l) return;
+      var type = +c[5] || 0; types[type]++;
+      cards.push({ kind: "c", title: c[3], nt: norm(c[3]), text: c[4], nx: norm(c[4]), path: gp(l[2]).concat([l[1], stIdx[c[0] + "/" + c[1]] || ""]),
+        target: l[0] + "/" + c[1] + "/" + c[2], type: type, o: ord++ });
+    });
+    return { book: bid, name: idx.n || bid, lineWord: LINEWORD[bid] || "باب", titles: titles, cards: cards, hasHadith: types[1] > 0, hasAyah: types[2] > 0 };
+  }
+
+  /* ---------- search ----------
+     filter: "all" | "titles" | "hadith" | "ayah". Every query word must appear (AND) in the normalized text.
+     «في العناوين»: groups, lines, stations and cards whose TITLE has every word.
+     «في المحتوى»: cards with every word in title + text, that are not already in the titles list.
+     Rank: the exact phrase before "all the words"; in the titles list, groups and lines before stations before cards;
+     in the content list, a card whose title has some of the words first; then the earliest match; then book order. */
+  var KW = { g: 0, l: 0, s: 1, c: 2 };
+  function search(P, q, filter) {
+    var Q = typeof q === "string" ? parse(q) : q, W = Q.words, ph = Q.phrase, tl = [], ct = [];
+    if (!W.length) return { titles: tl, content: ct, q: Q };
+    var want = filter === "hadith" ? 1 : filter === "ayah" ? 2 : -1;
+    function keep(e) { return want < 0 || e.type === want; }
+    function tscore(e) { /* phrase · exact title · level · title starts with the phrase · shorter title */
+      var p = e.nt.indexOf(ph);
+      return (p >= 0 ? 0 : 1000) + (e.nt === ph ? 0 : 100) + KW[e.kind] * 10 + (p === 0 ? 0 : 5) + Math.min(4, Math.floor(e.nt.length / 16));
+    }
+    if (want < 0) P.titles.forEach(function (e) { if (allIn(W, e.nt)) tl.push({ e: e, r: tscore(e) }); });
+    P.cards.forEach(function (e) {
+      if (!keep(e)) return;
+      if (allIn(W, e.nt)) { tl.push({ e: e, r: tscore(e) }); return; }
+      if (filter === "titles" || !allIn2(W, e.nt, e.nx)) return;
+      var inT = 0; W.forEach(function (w) { if (e.nt.indexOf(w) >= 0) inT++; });
+      var pos = e.nx.indexOf(ph), phr = pos >= 0 || e.nt.indexOf(ph) >= 0;
+      if (pos < 0) pos = firstAt(W, e.nx);
+      ct.push({ e: e, r: (phr ? 0 : 1e7) + (inT ? 0 : 1e6) + Math.min(999999, Math.max(0, pos)) });
+    });
+    function by(a, b) { return a.r - b.r || a.e.o - b.e.o; }
+    tl.sort(by); ct.sort(by);
+    return { titles: tl.map(function (x) { return x.e; }), content: ct.map(function (x) { return x.e; }), q: Q };
+  }
+
+  /* ---------- highlight ranges and snippets: [{t: text, hit: true|false}], plain text only (the UI builds text nodes) ---------- */
+  function ranges(s, words) { /* match ranges in the ORIGINAL string, merged; a match takes the marks that follow its last letter */
+    var nm = normMap(s), r = [];
+    words.forEach(function (w) {
+      if (!w) return; var from = 0, p;
+      while ((p = nm.n.indexOf(w, from)) >= 0) {
+        var a = nm.map[p], b = nm.map[p + w.length - 1] + 1;
+        while (b < s.length && DROP.test(s.charAt(b))) b++;
+        r.push([a, b]); from = p + w.length;
+      }
+    });
+    r.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    var m = [];
+    r.forEach(function (x) { var l = m[m.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else m.push([x[0], x[1]]); });
+    return m;
+  }
+  function segs(s, words, from, to) {
+    from = from || 0; to = to == null ? s.length : to;
+    var out = [], at = from;
+    ranges(s, words).forEach(function (x) {
+      var a = Math.max(x[0], from), b = Math.min(x[1], to); if (b <= a) return;
+      if (a > at) out.push({ t: s.slice(at, a), hit: false });
+      out.push({ t: s.slice(a, b), hit: true }); at = b;
+    });
+    if (at < to) out.push({ t: s.slice(at, to), hit: false });
+    return out;
+  }
+  function highlight(s, words) { return segs(String(s || ""), words); }
+  /* one line around the first match: about `before` characters before it and `width` in all, cut at spaces */
+  function snippet(text, words, width, before) {
+    var s = String(text || ""); width = width || 110; before = before == null ? 30 : before;
+    var rs = ranges(s, words), at = rs.length ? rs[0][0] : 0;
+    var a = Math.max(0, at - before), b = Math.min(s.length, a + width);
+    if (b - a < width) a = Math.max(0, b - width);
+    if (a > 0) { var sp = s.indexOf(" ", a); if (sp >= 0 && sp < at) a = sp + 1; }
+    if (b < s.length) { var sp2 = s.lastIndexOf(" ", b); if (sp2 > Math.max(a, rs.length ? rs[0][1] : a)) b = sp2; }
+    var out = segs(s, words, a, b);
+    if (a > 0) out.unshift({ t: "… ", hit: false });
+    if (b < s.length) out.push({ t: " …", hit: false });
+    return out;
+  }
+
+  var API = { norm: norm, normMap: normMap, strip: strip, parse: parse, prep: prep, search: search, highlight: highlight, snippet: snippet, LINEWORD: LINEWORD };
+  if (typeof module === "object" && module.exports) module.exports = API; else root.SearchCore = API;
+})(typeof window !== "undefined" ? window : this);
+
+/* Search results as DOM, shared by the book pages (search.js) and the library (search_lib.js). Uses window.SearchCore.
+   All book text goes in as text nodes (the highlight is <mark> elements holding text nodes); nothing is parsed as HTML. */
+(function () {
+  "use strict";
+  var C = window.SearchCore; if (!C) return;
+  var PAGE = 30;
+  function AR(n) { try { return window.LearnReview && window.LearnReview.AR ? window.LearnReview.AR(n) : String(n); } catch (e) { return String(n); } }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function paint(el, parts) { parts.forEach(function (p) { el.appendChild(p.hit ? mk("mark", "srch-hit", p.t) : document.createTextNode(p.t)); }); return el; }
+  function kindOf(e, lineWord) {
+    if (e.kind === "g") return "كتاب";
+    if (e.kind === "l") return lineWord;
+    if (e.kind === "s") return "محطة";
+    return e.type === 1 ? "حديث" : e.type === 2 ? "آية" : "بطاقة";
+  }
+  /* one result: a button (onPick) or a link (href) */
+  function item(e, words, o, withSnip) {
+    var li = mk("li"), a;
+    if (o.href) { a = mk("a", "srch-it"); a.href = o.href(e); } else { a = mk("button", "srch-it"); a.type = "button"; }
+    a.onclick = function (ev) { if (o.onPick) o.onPick(e, ev); };
+    var top = mk("span", "srch-top");
+    top.appendChild(mk("span", "srch-kind k-" + e.kind + (e.kind === "c" ? " t" + e.type : ""), kindOf(e, o.lineWord || "باب")));
+    top.appendChild(paint(mk("span", "srch-t"), C.highlight(e.title || "", words)));
+    a.appendChild(top);
+    var path = (o.pathPrefix ? [o.pathPrefix] : []).concat(e.path || []).filter(Boolean);
+    if (path.length) a.appendChild(mk("span", "srch-path", path.join(" › ")));
+    if (withSnip && e.text) a.appendChild(paint(mk("span", "srch-snip"), C.snippet(e.text, words)));
+    li.appendChild(a);
+    return li;
+  }
+  function section(title, list, words, o, withSnip) {
+    var sec = mk("section", "srch-sec"), h = mk("h3", "srch-sh");
+    h.appendChild(document.createTextNode(title + " ")); h.appendChild(mk("span", "srch-n", "(" + AR(list.length) + ")"));
+    sec.appendChild(h);
+    var ul = mk("ul", "srch-list"); sec.appendChild(ul);
+    var shown = 0, more = mk("button", "srch-more"); more.type = "button";
+    function add() {
+      var end = Math.min(list.length, shown + PAGE), first = null;
+      for (var i = shown; i < end; i++) { var li = item(list[i], words, o, withSnip); if (!first) first = li; ul.appendChild(li); }
+      var was = shown; shown = end;
+      more.hidden = shown >= list.length; more.textContent = "المزيد (" + AR(list.length - shown) + ")";
+      return was ? first : null;
+    }
+    more.onclick = function () { var f = add(); if (f) { var b = f.querySelector(".srch-it"); try { b.focus({ preventScroll: true }); } catch (e) {} } };
+    add(); sec.appendChild(more);
+    return sec;
+  }
+  /* res = SearchCore.search(...) → appends «في العناوين» and «في المحتوى» to box; returns how many results */
+  function render(box, res, o) {
+    var W = res.q.words, n = res.titles.length + res.content.length;
+    if (res.titles.length) box.appendChild(section("في العناوين", res.titles, W, o, false));
+    if (res.content.length) box.appendChild(section("في المحتوى", res.content, W, o, true));
+    return n;
+  }
+  window.SearchView = { render: render, mk: mk, AR: AR, PAGE: PAGE };
+})();
+
+/* Search across all the books, on the library page (lib/index.html, block #srchLib). Copied there by lib/learn/sync_index.py
+   with search_core.js and search_view.js. Loads search/<book>.json for every book on first use; a result is a link to
+   <book>.html#lrn=<target> (a card id, s:<line>/<station>, t:<line> or g:<group>; see goTarget in lib/learn/learn.js). */
+(function () {
+  "use strict";
+  try {
+    var C = window.SearchCore, V = window.SearchView, box = document.getElementById("srchLib");
+    if (!C || !V || !box) return;
+    var mk = V.mk, AR = V.AR;
+    var input = box.querySelector(".srch-in"), chips = box.querySelector(".srch-chips"), status = box.querySelector(".srch-status"), out = box.querySelector(".srch-lres");
+    var IDS = ["wajiz", "suwar", "sahaba", "nuzha", "fiqh"];
+    function books() { /* the library's own list (BOOKS, in its main script), else the five ids */
+      var L = [];
+      try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) L.push({ id: id, name: b.name, href: b.href }); }); } catch (e) {}
+      return L.length ? L : IDS.map(function (id) { return { id: id, name: id, href: id + ".html" }; });
+    }
+    var P = {}, failed = {}, loading = null, filter = "all", timer = 0, last = null;
+    function load() {
+      if (loading) return loading;
+      var B = books(), done = 0;
+      status.textContent = "يُحمَّل فهرس البحث…";
+      loading = Promise.all(B.map(function (b) {
+        if (P[b.id]) { done++; return null; }
+        return (window.fetch ? fetch("search/" + b.id + ".json", { cache: "no-cache" }) : Promise.reject(new Error("no fetch")))
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) { P[b.id] = C.prep(d); delete failed[b.id]; }, function () { failed[b.id] = b.name; })
+          .then(function () { done++; if (done < B.length) status.textContent = "يُحمَّل فهرس البحث… (" + AR(done) + " من " + AR(B.length) + ")"; });
+      })).then(function () {
+        var hh = false, ha = false; for (var k in P) { hh = hh || P[k].hasHadith; ha = ha || P[k].hasAyah; }
+        chips.querySelector('[data-f="hadith"]').hidden = !hh; chips.querySelector('[data-f="ayah"]').hidden = !ha;
+        if (Object.keys(failed).length) loading = null; /* try the missing ones again next time */
+        status.textContent = "";
+      });
+      return loading;
+    }
+    function setFilter(f) { filter = f; [].forEach.call(chips.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-f") === f ? "true" : "false"); }); }
+    [].forEach.call(chips.children, function (b) { b.onclick = function () { setFilter(b.getAttribute("data-f")); run(true); }; });
+    setFilter("all");
+
+    function run(force) {
+      var Q = C.parse(input.value), key = Q.phrase + "|" + filter;
+      if (!force && key === last) return;
+      if (Q.len < 2) { last = null; out.textContent = ""; out.hidden = true; status.textContent = input.value.trim() ? "اكتب حرفين أو أكثر." : ""; return; }
+      load().then(function () {
+        if (C.parse(input.value).phrase !== Q.phrase) return;
+        last = key; out.textContent = ""; var total = 0;
+        books().forEach(function (b) {
+          var p = P[b.id]; if (!p) return;
+          var res = C.search(p, Q, filter), n = res.titles.length + res.content.length; if (!n) return;
+          total += n;
+          var sec = mk("section", "srch-book"), h = mk("h3", "srch-bh");
+          h.appendChild(document.createTextNode(b.name + " ")); h.appendChild(mk("span", "srch-n", "(" + AR(n) + ")"));
+          sec.appendChild(h);
+          V.render(sec, res, { lineWord: p.lineWord, href: function (e) { return b.href + "#lrn=" + encodeURIComponent(e.target); },
+            onPick: function () { try { sessionStorage.removeItem("lib.pos"); } catch (x) {} } });
+          out.appendChild(sec);
+        });
+        out.hidden = !total;
+        var miss = Object.keys(failed).map(function (k) { return failed[k]; });
+        status.textContent = (total ? AR(total) + " نتيجة" : "لا نتائج. جرّب كلمة أخرى أو اختر «الكل».") +
+          (miss.length ? " · تعذّر تحميل: " + miss.join("، ") : "");
+      }, function () { status.textContent = "تعذّر تحميل فهرس البحث. تحقّق من الاتصال ثم حاول مرة أخرى."; });
+    }
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { run(false); }, 250); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); run(false); }
+      else if (e.key === "Escape" && input.value) { e.preventDefault(); input.value = ""; run(false); }
+    });
+    input.addEventListener("focus", function () { load(); }, { once: true });
+  } catch (e) { try { console.warn("library search:", e); } catch (_) {} }
+})();
+</script>
+<!-- search:end -->
+
+  <!-- topics:begin -->
+<!-- copied from lib/topics by lib/learn/sync_index.py: edit those files, not this block -->
+<style>
+/* «المواضيع» on the library page (lib/index.html, #tpcLib): the library's dark-gold world (--night, --gold, --gold-dim, --ivory, --mist).
+   Station rows and «المزيد» use lib/search/search.css (copied in the search block above), with the dark --lrn-* colours from dash.css. */
+.tpc-lib{margin-top:10px;padding:6px clamp(10px,3vw,24px);background:#1E2840;border:1.5px solid var(--gold-dim);border-radius:18px 12px 20px 11px;
+  color:var(--ivory);direction:rtl;-webkit-tap-highlight-color:transparent}
+.tpc-lib.is-open{padding-bottom:14px}
+.tpc-lib button,.tpc-lib input{font:inherit}
+.tpc-entry{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:4px 6px;cursor:pointer;text-align:start;
+  color:var(--ivory);background:transparent;border:0;border-radius:12px}
+.tpc-ei{flex:none;display:grid;place-items:center;width:34px;height:34px;color:var(--night);background:var(--gold);border-radius:10px 8px 12px 7px;
+  font-family:system-ui,sans-serif;font-size:1.05rem;line-height:1}
+.tpc-et{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;line-height:1.35}
+.tpc-et b{font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--gold)}
+.tpc-et small{font-size:.98rem;color:var(--mist)}
+.tpc-arr{flex:none;font-family:system-ui,sans-serif;font-size:1.3rem;color:var(--gold-dim);transition:transform .2s}
+.tpc-entry[aria-expanded="true"] .tpc-arr{transform:rotate(-90deg)}
+.tpc-entry:hover .tpc-arr{color:var(--gold)}
+.tpc-view{border-top:1.5px dashed rgba(217,181,108,.35);margin-top:4px;padding-top:10px}
+.tpc-fbox{max-width:520px}
+.tpc-lib .srch-in{background:var(--night);color:var(--ivory);border:1.8px solid var(--gold-dim);font-family:var(--f-body)!important;font-size:1.08rem}
+.tpc-lib .srch-in::placeholder{color:var(--mist)}
+.tpc-lib .srch-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,181,108,.22)}
+.tpc-lib .srch-status{text-align:center;padding:6px 0 0;margin:0;color:var(--mist);font-size:.95rem}
+.tpc-grp{margin-top:12px}
+.tpc-gh{margin:0 2px 6px;font-family:var(--f-display);font-weight:700;font-size:1.12rem;color:var(--gold);
+  padding-bottom:3px;border-bottom:1px solid rgba(217,181,108,.22)}
+.tpc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.tpc-lchip{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:44px;padding:3px 12px 5px;cursor:pointer;
+  color:var(--ivory);background:var(--night);border:1.5px solid rgba(217,181,108,.4);border-radius:20px 16px 22px 14px;
+  font-family:var(--f-body);font-size:1.02rem;line-height:1.4;text-align:start}
+.tpc-cn{min-width:0;overflow-wrap:anywhere}
+.tpc-cc{flex:none;min-width:1.7em;padding:0 6px;font-size:.85rem;line-height:1.6;text-align:center;color:var(--night);background:var(--gold-dim);border-radius:9px}
+.tpc-lchip:hover{border-color:var(--gold)}
+.tpc-lchip:hover .tpc-cc{background:var(--gold)}
+.tpc-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.tpc-back{flex:none;min-height:44px;padding:2px 14px 4px;cursor:pointer;color:var(--ivory);background:transparent;border:1.6px solid rgba(217,181,108,.45);
+  border-radius:20px 16px 22px 14px;font-family:var(--f-display)!important;font-size:1rem}
+.tpc-back:hover{border-color:var(--gold)}
+.tpc-tt{flex:1 1 12em;min-width:0;margin:0;font-family:var(--f-display);font-weight:700;font-size:1.4rem;line-height:1.4;color:var(--gold);overflow-wrap:anywhere}
+.tpc-res{margin-top:4px}
+.tpc-lib .tpc-book{margin-top:12px}
+.tpc-lib .tpc-bh{position:sticky;top:0;z-index:1;margin:0;padding:6px 4px;font-family:var(--f-display);font-weight:700;font-size:1.15rem;line-height:1.5;
+  color:var(--gold);background:#1E2840;border-bottom:1px solid rgba(217,181,108,.25)}
+.tpc-lib .srch-it{font-family:var(--f-body)!important;font-size:1.02rem}
+.tpc-lib .srch-it:hover{border-color:var(--gold-dim);background:rgba(242,232,209,.05)}
+.tpc-lib .srch-more{color:var(--ivory);border-color:rgba(217,181,108,.4);font-family:var(--f-display)!important}
+.tpc-lib .srch-more:hover{border-color:var(--gold)}
+.tpc-lib a:focus,.tpc-lib button:focus,.tpc-lib input:focus,.tpc-lib h3:focus{outline:none}
+.tpc-lib a:focus-visible,.tpc-lib button:focus-visible{outline:2px dashed var(--gold);outline-offset:2px}
+.tpc-lib [hidden]{display:none!important}
+</style>
+<section class="tpc-lib" id="tpcLib" aria-label="المواضيع">
+  <button type="button" class="tpc-entry" aria-expanded="false" aria-controls="tpcView"><span class="tpc-ei" aria-hidden="true">#</span><span class="tpc-et"><b>المواضيع</b><small>تصفّح حسب الموضوع</small></span><span class="tpc-arr" aria-hidden="true">‹</span></button>
+  <div class="tpc-view" id="tpcView" hidden></div>
+</section>
+<script>
+/* Subject index («المواضيع»): data and the station list, shared by the book pages (topics_book.js, inlined by lib/build.py)
+   and the library (topics_lib.js, copied into lib/index.html by lib/learn/sync_index.py).
+   Data: topics.json next to the pages (lib/topics/tools.py merge):
+     {"v":1, "groups":[{"g":name,"t":[topic,...]}], "idx":{topic:["<book>:<lineId>/<station>",...]},
+      "b":{book:{"n":book name,"g":[group names],"l":{lineId:[title,groupIndex]},"s":{"lineId/station":title}}}}
+   Everything from the data goes into the page as text (textContent), never as HTML. */
+(function (root) {
+  "use strict";
+  var ORDER = ["wajiz", "suwar", "sahaba", "nuzha", "fiqh"];
+  var loading = null;
+  /* fetched once, on first use; a failure lets the next call try again */
+  function load() {
+    if (loading) return loading;
+    loading = (root.fetch ? root.fetch("topics.json", { cache: "no-cache" }) : Promise.reject(new Error("no fetch")))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(prep, function (e) { loading = null; throw e; });
+    return loading;
+  }
+  function prep(d) {
+    if (!d || typeof d !== "object" || !d.idx) throw new Error("bad topics.json");
+    var B = d.b || {}, idx = {}, byStation = {};
+    Object.keys(d.idx).forEach(function (t) {
+      var seen = {}, L = [];
+      (Array.isArray(d.idx[t]) ? d.idx[t] : []).forEach(function (ref) {
+        var m = /^([a-z0-9_-]+):(.+)\/(\d+)$/i.exec(String(ref)); if (!m || seen[ref]) return; seen[ref] = 1;
+        var b = m[1], line = m[2], s = +m[3], sid = line + "/" + s, e = B[b] || {}, ln = (e.l || {})[line] || [], g = e.g || [];
+        L.push({ b: b, line: line, s: s, sid: sid, title: String((e.s || {})[sid] || "محطة " + (s + 1)),
+          path: [ln[1] >= 0 && g[ln[1]] != null ? String(g[ln[1]]) : "", ln[0] != null ? String(ln[0]) : line].filter(Boolean),
+          target: "s:" + sid });
+        (byStation[b + ":" + sid] = byStation[b + ":" + sid] || []).push(t);
+      });
+      if (L.length) idx[t] = L;
+    });
+    var groups = (Array.isArray(d.groups) ? d.groups : []).map(function (g) {
+      return { g: String(g.g || ""), t: (g.t || []).filter(function (t) { return idx[t]; }).map(String) };
+    }).filter(function (g) { return g.t.length; });
+    return { groups: groups, idx: idx, byStation: byStation, names: function (b) { return (B[b] && B[b].n) || b; } };
+  }
+  function count(P, t) { return P.idx[t] ? P.idx[t].length : 0; }
+  /* the topic's stations grouped by book: [{b, list}], most stations first, then the library's order */
+  function byBook(P, t, skip) {
+    var M = {};
+    (P.idx[t] || []).forEach(function (e) { if (skip && skip(e)) return; (M[e.b] = M[e.b] || []).push(e); });
+    return Object.keys(M).map(function (b) { return { b: b, list: M[b] }; }).sort(function (x, y) {
+      var a = ORDER.indexOf(x.b), c = ORDER.indexOf(y.b);
+      return y.list.length - x.list.length || (a < 0 ? 99 : a) - (c < 0 ? 99 : c);
+    });
+  }
+  function topicsOf(P, b, sid) { return (P.byStation[b + ":" + sid] || []).slice(); }
+
+  /* ---------- DOM: one book's stations, ~20 at a time with «المزيد» (classes from lib/search/search.css) ---------- */
+  var PAGE = 20;
+  function AR(n) { try { return root.LearnReview && root.LearnReview.AR ? root.LearnReview.AR(n) : String(n); } catch (e) { return String(n); } }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* o: {name: book title, note: extra words after it, href(e), onPick(e, ev), hClass} */
+  function bookSection(grp, o) {
+    var sec = mk("section", "tpc-book"), h = mk("h3", o.hClass || "tpc-bh"), list = grp.list;
+    h.appendChild(document.createTextNode(o.name + (o.note ? " " + o.note : "") + " "));
+    h.appendChild(mk("span", "srch-n", "(" + AR(list.length) + ")"));
+    sec.appendChild(h);
+    var ul = mk("ul", "srch-list"), more = mk("button", "srch-more"), shown = 0; more.type = "button";
+    sec.appendChild(ul);
+    function add() {
+      var end = Math.min(list.length, shown + PAGE), first = null;
+      for (var i = shown; i < end; i++) {
+        var e = list[i], li = mk("li"), a = mk("a", "srch-it tpc-it");
+        a.href = o.href(e);
+        a.appendChild(mk("span", "srch-t", e.title));
+        if (e.path.length) a.appendChild(mk("span", "srch-path", e.path.join(" › ")));
+        (function (e) { a.onclick = function (ev) { if (o.onPick) o.onPick(e, ev); }; })(e);
+        li.appendChild(a); ul.appendChild(li); if (!first) first = a;
+      }
+      var was = shown; shown = end;
+      more.hidden = shown >= list.length; more.textContent = "المزيد (" + AR(list.length - shown) + ")";
+      return was ? first : null;
+    }
+    more.onclick = function () { var f = add(); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} };
+    add(); sec.appendChild(more);
+    return sec;
+  }
+
+  var API = { load: load, prep: prep, count: count, byBook: byBook, topicsOf: topicsOf, bookSection: bookSection, mk: mk, AR: AR, PAGE: PAGE, ORDER: ORDER };
+  if (typeof module === "object" && module.exports) module.exports = API; else root.TopicsCore = API;
+})(typeof window !== "undefined" ? window : this);
+
+/* «المواضيع» on the library page (lib/index.html, block #tpcLib, under the search box). Copied there by lib/learn/sync_index.py
+   with topics_core.js. The row «تصفّح حسب الموضوع» opens the view in place: groups as headers, topics as chips with their
+   number of stations (a filter box narrows them, normalized like the search). A topic lists its stations by book (the book
+   with most first, ~20 at a time); each is a link to <book>.html#lrn=s:<lineId>/<station>. topics.json loads on first open. */
+(function () {
+  "use strict";
+  try {
+    var K = window.TopicsCore, box = document.getElementById("tpcLib");
+    if (!K || !box) return;
+    var mk = K.mk, AR = K.AR, SC = window.SearchCore;
+    var norm = SC && SC.norm ? function (s) { return SC.norm(s).replace(/\s+/g, " ").trim(); } : function (s) { return String(s).trim(); };
+    var entry = box.querySelector(".tpc-entry"), view = box.querySelector(".tpc-view");
+    var KEY = "tpc.lib", P = null, built = false, listEl, groupsEl, input, status, topicEl, tTitle, tStatus, res, lastChip = null, timer = 0;
+
+    function books() { /* the library's own list: id → {name, href} */
+      var M = {};
+      try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) M[id] = { name: b.name, href: b.href }; }); } catch (e) {}
+      return M;
+    }
+    function save(o) { try { if (o) sessionStorage.setItem(KEY, JSON.stringify(o)); else sessionStorage.removeItem(KEY); } catch (e) {} }
+
+    function build() {
+      built = true;
+      listEl = mk("div", "tpc-list");
+      var fb = mk("div", "srch-lbox tpc-fbox");
+      input = mk("input", "srch-in tpc-in"); input.type = "search"; input.dir = "rtl"; input.placeholder = "اكتب لتصفية المواضيع";
+      input.setAttribute("aria-label", "تصفية المواضيع"); input.setAttribute("autocomplete", "off"); input.spellcheck = false;
+      fb.appendChild(input);
+      status = mk("p", "srch-status tpc-status"); status.setAttribute("aria-live", "polite");
+      groupsEl = mk("div", "tpc-groups");
+      listEl.appendChild(fb); listEl.appendChild(status); listEl.appendChild(groupsEl);
+
+      topicEl = mk("div", "tpc-topic"); topicEl.hidden = true;
+      var bar = mk("div", "tpc-bar"), back = mk("button", "tpc-back", "→ كل المواضيع"); back.type = "button";
+      back.onclick = function () { showList(true); };
+      tTitle = mk("h3", "tpc-tt"); tTitle.tabIndex = -1;
+      bar.appendChild(back); bar.appendChild(tTitle);
+      tStatus = mk("p", "srch-status tpc-tstatus");
+      res = mk("div", "tpc-res");
+      topicEl.appendChild(bar); topicEl.appendChild(tStatus); topicEl.appendChild(res);
+      view.appendChild(listEl); view.appendChild(topicEl);
+
+      input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(filter, 150); });
+      input.addEventListener("keydown", function (e) { if (e.key === "Escape" && input.value) { e.preventDefault(); input.value = ""; filter(); } });
+      view.addEventListener("keydown", function (e) { if (e.key === "Escape" && !topicEl.hidden) { e.preventDefault(); showList(true); } });
+    }
+    function drawGroups() {
+      groupsEl.textContent = "";
+      P.groups.forEach(function (g) {
+        var sec = mk("section", "tpc-grp"), h = mk("h3", "tpc-gh", g.g), wrap = mk("div", "tpc-chips");
+        sec.__n = norm(g.g);
+        g.t.forEach(function (t) {
+          var b = mk("button", "tpc-lchip"); b.type = "button"; b.__n = norm(t); b.__t = t;
+          b.appendChild(mk("span", "tpc-cn", t)); b.appendChild(mk("span", "tpc-cc", AR(K.count(P, t))));
+          b.setAttribute("aria-label", t + "، " + AR(K.count(P, t)) + " محطة");
+          b.onclick = function () { lastChip = b; showTopic(t, true); };
+          wrap.appendChild(b);
+        });
+        sec.appendChild(h); sec.appendChild(wrap); groupsEl.appendChild(sec);
+      });
+    }
+    function filter() {
+      var q = norm(input.value), W = q ? q.split(" ") : [], shown = 0;
+      function has(s) { for (var i = 0; i < W.length; i++) if (s.indexOf(W[i]) < 0) return false; return true; }
+      [].forEach.call(groupsEl.children, function (sec) {
+        var gHit = W.length && has(sec.__n), n = 0;
+        [].forEach.call(sec.querySelectorAll(".tpc-lchip"), function (b) { var ok = !W.length || gHit || has(b.__n); b.hidden = !ok; if (ok) n++; });
+        sec.hidden = !n; shown += n;
+      });
+      status.textContent = W.length ? (shown ? AR(shown) + " موضوع" : "لا موضوع بهذا الاسم.") : "";
+    }
+    function showList(focus) {
+      topicEl.hidden = true; listEl.hidden = false; res.textContent = "";
+      save({ open: 1 });
+      if (focus) {
+        var c = lastChip && lastChip.isConnected && !lastChip.hidden ? lastChip : input;
+        try { c.focus({ preventScroll: true }); c.scrollIntoView({ block: "center" }); } catch (e) {}
+      }
+    }
+    function showTopic(t, focus) {
+      if (!P.idx[t]) { showList(false); return; }
+      var B = books(), groups = K.byBook(P, t), n = 0;
+      res.textContent = "";
+      tTitle.textContent = t;
+      groups.forEach(function (g) {
+        n += g.list.length;
+        var bk = B[g.b] || { name: P.names(g.b), href: g.b + ".html" };
+        res.appendChild(K.bookSection(g, {
+          name: bk.name, hClass: "tpc-bh",
+          href: function (e) { return bk.href + "#lrn=" + encodeURIComponent(e.target); },
+          onPick: function () { try { sessionStorage.removeItem("lib.pos"); } catch (x) {} }
+        }));
+      });
+      tStatus.textContent = AR(n) + " محطة في " + AR(groups.length) + (groups.length === 1 ? " كتاب" : groups.length === 2 ? " كتابين" : " كتب");
+      listEl.hidden = true; topicEl.hidden = false;
+      save({ open: 1, t: t });
+      if (focus) try { box.scrollIntoView({ block: "start" }); tTitle.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    function setOpen(on) {
+      entry.setAttribute("aria-expanded", on ? "true" : "false");
+      view.hidden = !on; box.classList.toggle("is-open", on);
+    }
+    function open(state) {
+      if (!built) build();
+      setOpen(true);
+      if (P) { if (state && state.t) showTopic(state.t, false); else showList(false); return; }
+      status.textContent = "تُحمَّل المواضيع…";
+      K.load().then(function (d) {
+        P = d; status.textContent = ""; drawGroups(); filter();
+        if (!P.groups.length) status.textContent = "لم تُجهَّز المواضيع بعد.";
+        if (state && state.t) showTopic(state.t, false); else showList(false);
+      }, function () { status.textContent = "تعذّر تحميل المواضيع. تحقّق من الاتصال ثم حاول مرة أخرى."; });
+    }
+    entry.onclick = function () {
+      if (entry.getAttribute("aria-expanded") === "true") { setOpen(false); save(null); }
+      else open(null);
+    };
+    /* back from a book: reopen where the reader was */
+    try { var st = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (st && st.open) open(st); } catch (e) {}
+  } catch (e) { try { console.warn("library topics:", e); } catch (_) {} }
+})();
+</script>
+<!-- topics:end -->
+
+  <main class="case" id="case" aria-label="خزانة الكتب"></main>
+
+  <section class="dash" id="dash" aria-label="رحلة التعلّم"></section>
+
+  <nav class="plates" id="plates" aria-label="الكتب"></nav>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+let seed=11;const O=o=>Object.assign({roughness:1.2,strokeWidth:1.8,seed:seed++},o||{});
+function gen(svg){
+  if(window.rough)return rough.svg(svg);
+  const st=o=>({fill:o.fill||"none",stroke:o.stroke||"none","stroke-width":o.strokeWidth||1,"stroke-dasharray":o.strokeLineDash?o.strokeLineDash.join(" "):"none","stroke-linecap":"round","stroke-linejoin":"round"});
+  const pts=p=>p.map(q=>q.join(",")).join(" ");
+  return{line:(a,b,c,d,o)=>el("line",{x1:a,y1:b,x2:c,y2:d,...st(o)}),rectangle:(x,y,w,h,o)=>el("rect",{x,y,width:w,height:h,...st(o)}),
+    circle:(x,y,d,o)=>el("circle",{cx:x,cy:y,r:d/2,...st(o)}),polygon:(p,o)=>el("polygon",{points:pts(p),...st(o)}),
+    path:(d,o)=>el("path",{d,...st(o)}),curve:(p,o)=>el("polyline",{points:pts(p),...st(o),fill:"none"})};
+}
+function txt(g,x,y,s,size,fill,fam,w){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":"middle","font-family":fam,"font-weight":w||400},g);t.textContent=s;return t;}
+function star(cx,cy,R,n,ri){const p=[];n=n||5;for(let k=0;k<2*n;k++){const a=k*Math.PI/n-Math.PI/2,r=k%2?R*(ri||.45):R;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return p;}
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
+
+/* the pointed arch with its name, lanterns hanging at both sides */
+function arch(svg){
+  const r=gen(svg),g=el("g",{},svg);
+  const outer="M110 300 L110 170 Q110 60 500 14 Q890 60 890 170 L890 300";
+  const inner="M150 300 L150 178 Q150 88 500 50 Q850 88 850 178 L850 300";
+  el("path",{d:inner+" Z",fill:"#1B2439"},g);
+  g.appendChild(r.path(outer,O({stroke:"#D9B56C",strokeWidth:3,roughness:.9})));
+  g.appendChild(r.path(inner,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.8})));
+  for(let k=0;k<13;k++){const t=k/12,x=150+t*700,y=178-Math.sin(Math.PI*t)*118;g.appendChild(r.circle(x,y+12,14,O({stroke:"#9C7F45",strokeWidth:1.2,roughness:.6})));}
+  g.appendChild(r.polygon(star(500,96,22,8,.6),O({fill:"#2E7D7A",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1.6,roughness:.6})));
+  g.appendChild(r.polygon(star(500,96,9,8,.6),O({fill:"#D9B56C",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1,roughness:.4})));
+  [[50,0],[950,0]].forEach(([x])=>{
+    g.appendChild(r.line(x,0,x,60,O({stroke:"#9C7F45",strokeWidth:1.4,roughness:.5})));
+    g.appendChild(r.polygon([[x-16,92],[x,60],[x+16,92]],O({fill:"#9C7F45",fillStyle:"solid",stroke:"#5E4520",strokeWidth:1.2,roughness:.7})));
+    el("circle",{cx:x,cy:118,r:40,fill:"#F6D98A",opacity:.05},g);
+    g.appendChild(r.polygon([[x-18,92],[x+18,92],[x+24,124],[x,150],[x-24,124]],O({fill:"#E9B95A",fillStyle:"solid",stroke:"#5E4520",strokeWidth:1.6,roughness:.8})));
+    [[x-8,104],[x+8,104],[x,124]].forEach(p=>g.appendChild(r.polygon(star(p[0],p[1],5,8,.55),O({fill:"#7A4A1E",fillStyle:"solid",stroke:"#7A4A1E",strokeWidth:.8,roughness:.3}))));
+    g.appendChild(r.line(x,150,x,164,O({stroke:"#5E4520",strokeWidth:1.6,roughness:.4})));
+  });
+}
+/* a band of eight-point star tiles */
+function band(svg){
+  const r=gen(svg);
+  el("rect",{x:0,y:0,width:1000,height:34,fill:"#163C3B"},svg);
+  svg.appendChild(r.line(0,1,1000,1,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.5})));
+  svg.appendChild(r.line(0,33,1000,33,O({stroke:"#D9B56C",strokeWidth:1.6,roughness:.5})));
+  for(let x=17;x<1000;x+=34){svg.appendChild(r.polygon(star(x,17,12,8,.62),O({fill:x%68<34?"#2E7D7A":"#F2E8D1",fillStyle:"solid",stroke:"#D9B56C",strokeWidth:1,roughness:.5})));
+    el("circle",{cx:x,cy:17,r:3,fill:"#A4472F"},svg);}
+}
+function bookBody(g,r,face,spine){
+  el("rect",{x:7,y:7,width:294,height:394,rx:4,fill:"rgba(0,0,0,.45)"},g);
+  g.appendChild(r.rectangle(0,0,292,392,O({fill:face,fillStyle:"solid",stroke:"#120B06",strokeWidth:2.4,roughness:.8})));
+  g.appendChild(r.rectangle(262,0,30,392,O({fill:spine,fillStyle:"solid",stroke:"#120B06",strokeWidth:1.8,roughness:.7})));
+  [40,352].forEach(y=>g.appendChild(r.line(264,y,290,y,O({stroke:"rgba(255,255,255,.5)",strokeWidth:1.4,roughness:.5}))));
+}
+function coverWajiz(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#FBF4E6","#2F5D62");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#B4552B",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,92,"الوجيز",62,"#2F5D62","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,126,"في علوم القرآن العزيز",19,"#5B4636","Amiri, serif");
+  const road=[[238,160],[150,176],[70,206],[64,236],[170,256],[196,290],[110,318],[40,350]];
+  g.appendChild(r.curve(road,O({stroke:"#D9C39C",strokeWidth:16,roughness:.9})));
+  g.appendChild(r.curve(road,O({stroke:"#5B4636",strokeWidth:1.5,strokeLineDash:[6,6]})));
+  [[150,176],[64,236],[196,290],[110,318]].forEach((p,i)=>g.appendChild(r.circle(p[0],p[1],22,O({fill:i<2?"#2F5D62":"#FBF4E6",fillStyle:"solid",stroke:"#2F5D62",strokeWidth:2}))));
+  g.appendChild(r.line(118,236,119,262,O({stroke:"#5B4636",strokeWidth:2.6})));
+  g.appendChild(r.polygon([[94,226],[140,225],[150,234],[140,243],[94,242]],O({fill:"#E3B04B",fillStyle:"solid",stroke:"#5B4636",strokeWidth:1.4})));
+  g.appendChild(r.curve([[214,330],[220,300],[226,276]],O({stroke:"#7A5A44",strokeWidth:3})));
+  [[-40,-6],[-20,-20],[10,-22],[34,-8]].forEach(([dx,dy])=>g.appendChild(r.curve([[226,276],[226+dx*.6,276+dy-6],[226+dx,276+dy+10]],O({stroke:"#5E8C61",strokeWidth:3}))));
+}
+function coverSuwar(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#14213D","#B8902F");
+  for(let i=0;i<46;i++){const x=20+(i*67)%228,y=150+(i*53)%220;el("circle",{cx:x,cy:y,r:i%6?0.9:1.6,fill:"#E9DFC4",opacity:.75},g);}
+  txt(g,132,78,"محتويات",34,"#E5C46B","Amiri, serif",700);
+  txt(g,132,124,"سور القرآن الكريم",30,"#E5C46B","Amiri, serif",700);
+  g.appendChild(r.line(56,142,208,142,O({stroke:"#B8902F",strokeWidth:1.2,roughness:.6})));
+  el("path",{d:"M214 168 a20 20 0 1 0 9 34 a15 15 0 1 1 -9 -34 Z",fill:"#E9DFC4"},g);
+  const c=[[44,206],[92,190],[140,226],[196,214],[180,282],[122,296],[66,330],[134,356]];
+  g.appendChild(r.curve(c,O({stroke:"#E5C46B",strokeWidth:1,roughness:.6,strokeLineDash:[3,4]})));
+  c.forEach((p,i)=>g.appendChild(r.polygon(star(p[0],p[1],i%3?7:11),O({fill:"#E5C46B",fillStyle:"solid",stroke:"#E5C46B",strokeWidth:1,roughness:.5}))));
+}
+function coverSahaba(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#E4EAD0","#2E4F2B");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#3F6B3A",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,86,"صور",58,"#2E4F2B","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,124,"من حياة الصحابة",24,"#5B4636","Amiri, serif",700);
+  el("circle",{cx:204,cy:168,r:18,fill:"#E3B04B",opacity:.85},g);
+  g.appendChild(r.path("M24 352 Q90 330 132 338 T240 330 L240 376 L24 376 Z",O({fill:"#EFE6CC",fillStyle:"solid",stroke:"#9A7B4F",strokeWidth:1.2,roughness:.8})));
+  g.appendChild(r.curve([[30,362],[90,350],[150,356],[236,346]],O({stroke:"#7FA8A8",strokeWidth:5,roughness:.8})));
+  [[70,344,112,1],[140,340,142,1.15],[206,338,96,.9]].forEach(([x,base,top,s])=>{
+    const tx=x+10*s,ty=base-top;
+    g.appendChild(r.curve([[x,base],[x+4*s,base-top*.5],[tx,ty]],O({stroke:"#7A5A44",strokeWidth:5*s,roughness:.7})));
+    [[-46,-4],[-34,-22],[-10,-30],[16,-28],[38,-16],[48,2]].forEach(([dx,dy])=>g.appendChild(r.curve([[tx,ty],[tx+dx*s*.55,ty+(dy-12)*s],[tx+dx*s,ty+(dy+14)*s]],O({stroke:"#3F6B3A",strokeWidth:3.2,roughness:.7}))));
+    [[-5,6],[3,8],[-1,12]].forEach(([dx,dy])=>el("circle",{cx:tx+dx*s,cy:ty+dy*s,r:3*s,fill:"#C8752E"},g));
+  });
+}
+function coverNuzha(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#F1E8D6","#163A4E");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#9C3B2E",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,84,"نزهة المتقين",44,"#163A4E","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,122,"شرح رياض الصالحين",22,"#4E3420","Amiri, serif",700);
+  /* the necklace: a hanging strand of pearls */
+  const pts=[];for(let j=0;j<=16;j++){const u=j/16,x=52+u*160,y=150+Math.sin(u*Math.PI)*92;pts.push([x,y]);}
+  g.appendChild(r.curve(pts,O({stroke:"#4E3420",strokeWidth:1.2,roughness:.5})));
+  pts.forEach((q,j)=>{const big=j===8,rad=big?11:5.5+((j%3)?0:1.5);
+    el("circle",{cx:q[0],cy:q[1],r:rad,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1.1},g);
+    el("circle",{cx:q[0]-rad*.35,cy:q[1]-rad*.35,r:rad*.3,fill:"#fff",opacity:.9},g);});
+  /* the sea and an open shell */
+  g.appendChild(r.path("M24 318 Q60 306 96 318 T168 318 T240 318 L240 376 L24 376 Z",O({fill:"#7FC3C0",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.2,roughness:.8})));
+  [334,352].forEach(y=>g.appendChild(r.curve([[36,y],[70,y-6],[104,y],[138,y-6],[172,y],[206,y-6],[232,y]],O({stroke:"#FFFBF3",strokeWidth:1.3,roughness:.7}))));
+  g.appendChild(r.path("M104 300 Q132 330 160 300 Z",O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#4E3420",strokeWidth:1.4,roughness:.7})));
+  g.appendChild(r.path("M106 296 Q132 262 158 296",O({stroke:"#4E3420",strokeWidth:1.4,roughness:.7})));
+  el("circle",{cx:132,cy:298,r:7,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1},g);
+}
+function coverFiqh(svg){
+  const r=gen(svg),g=el("g",{},svg);bookBody(g,r,"#EFE4CF","#33261A");
+  g.appendChild(r.rectangle(16,16,232,360,O({stroke:"#8C3B2C",strokeWidth:1.4,roughness:.9})));
+  txt(g,132,80,"مدينة الفقه الميسر",30,"#33261A","Aref Ruqaa, Amiri, serif",700);
+  txt(g,132,114,"في ضوء الكتاب والسنة",20,"#8C3B2C","Amiri, serif",700);
+  /* the city wall with three arched gates */
+  g.appendChild(r.rectangle(30,214,204,120,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.6,roughness:.8})));
+  for(let k=0;k<7;k++)g.appendChild(r.rectangle(30+k*30,200,18,16,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.2,roughness:.7})));
+  [[66,"#2F6F73",30,62],[132,"#8C3B2C",40,84],[198,"#2F6F73",30,62]].forEach(([x,c,w,h])=>{
+    const d=`M${x-w/2} 334 L${x-w/2} ${334-h+w/2} A${w/2} ${w/2} 0 0 1 ${x+w/2} ${334-h+w/2} L${x+w/2} 334 Z`;
+    g.appendChild(r.path(d,O({fill:c,fillStyle:"solid",stroke:"#33261A",strokeWidth:1.5,roughness:.6})));
+    el("circle",{cx:x+w/4,cy:334-h/2.4,r:2.4,fill:"#B8862F"},g);});
+  /* a dome and minaret rising behind the wall */
+  g.appendChild(r.path("M104 200 Q132 150 160 200 Z",O({fill:"#B8862F",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.4,roughness:.6})));
+  g.appendChild(r.rectangle(176,148,14,54,O({fill:"#D9C7A4",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.3,roughness:.6})));
+  g.appendChild(r.path("M174 148 L183 132 L192 148 Z",O({fill:"#B8862F",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.2,roughness:.5})));
+  g.appendChild(r.line(24,334,240,334,O({stroke:"#33261A",strokeWidth:1.6})));
+}
+/* New library covers: a full world colour, the real book title large enough to read on a phone,
+   the author small at the bottom, and one big emblem in the middle. Same rough style.
+   Uses the library page helpers: gen, el, O, txt, star, bookBody. */
+const NEWC={
+  wajiz:{face:"#E7D3A8",spine:"#2F5D62",ink:"#2F5D62",sub:"#5B4636",frame:"#B4552B"},
+  suwar:{face:"#14213D",spine:"#B8902F",ink:"#E5C46B",sub:"#E9DFC4",frame:"#B8902F"},
+  sahaba:{face:"#3F6B3A",spine:"#2A4A27",ink:"#FBF7EA",sub:"#E3B04B",frame:"#E3B04B"},
+  nuzha:{face:"#1D6A7A",spine:"#163A4E",ink:"#FFFBF3",sub:"#BFE6E2",frame:"#E9D9BC"},
+  fiqh:{face:"#8C3B2C",spine:"#33261A",ink:"#FFF9EE",sub:"#E8C27A",frame:"#E8C27A"}
+};
+function coverTop(g,r,c,lines,subs,by){
+  /* lines: [text, size, baselineY]; subtitles follow the last line */
+  bookBody(g,r,c.face,c.spine);
+  g.appendChild(r.rectangle(14,14,236,364,O({stroke:c.frame,strokeWidth:1.6,roughness:.8})));
+  let y=0;
+  lines.forEach(([s,size,by0])=>{txt(g,132,by0,s,size,c.ink,"Aref Ruqaa, Amiri, serif",700);y=by0;});
+  subs.forEach(s=>{y+=34;txt(g,132,y,s,25,c.sub,"Amiri, serif",700);});
+  txt(g,132,364,by,17,c.sub,"Amiri, serif",700);
+}
+function newWajiz(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.wajiz;
+  coverTop(g,r,c,[["الوجيز",76,92]],["في علوم القرآن العزيز"],"أ.د. علي بن سليمان العبيد");
+  /* the road winds up to a wooden stand holding an open mushaf; a small signpost points the way */
+  const road=[[24,334],[80,330],[112,326],[132,324]];
+  g.appendChild(r.curve(road,O({stroke:"#C9A86E",strokeWidth:20,roughness:.8})));
+  g.appendChild(r.curve(road,O({stroke:"#5B4636",strokeWidth:1.5,strokeLineDash:[7,7]})));
+  /* the stand: two crossed boards */
+  g.appendChild(r.line(98,236,170,326,O({stroke:"#7A4E2C",strokeWidth:9,roughness:.5})));
+  g.appendChild(r.line(166,236,94,326,O({stroke:"#8A5A33",strokeWidth:9,roughness:.5})));
+  /* the open mushaf resting in the V of the stand */
+  const L=[[132,250],[70,232],[64,192],[132,208]],R=[[132,250],[194,232],[200,192],[132,208]];
+  g.appendChild(r.polygon([[132,254],[66,236],[60,194],[132,212],[204,194],[198,236]],O({fill:"#2F5D62",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.6,roughness:.5})));
+  [L,R].forEach(P=>g.appendChild(r.polygon(P,O({fill:"#FBF4E6",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.6,roughness:.5}))));
+  [[[124,240],[78,226],[74,200],[124,214]],[[140,240],[186,226],[190,200],[140,214]]].forEach(P=>g.appendChild(r.polygon(P,O({stroke:"#C9A55E",strokeWidth:1.6,roughness:.4}))));
+  for(let k=0;k<4;k++){const f=(k+1)/5;
+    g.appendChild(r.line(118,217+f*20,84,206+f*20,O({stroke:"#9C8B76",strokeWidth:1.1,roughness:.3})));
+    g.appendChild(r.line(146,217+f*20,180,206+f*20,O({stroke:"#9C8B76",strokeWidth:1.1,roughness:.3})));}
+  /* small signpost beside the road */
+  g.appendChild(r.line(214,340,214,282,O({stroke:"#5B4636",strokeWidth:4})));
+  g.appendChild(r.polygon([[226,286],[190,284],[180,294],[190,304],[226,302]],O({fill:"#E3B04B",fillStyle:"solid",stroke:"#2B2A33",strokeWidth:1.4})));
+}
+function newSuwar(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.suwar;
+  coverTop(g,r,c,[["محتويات سور",44,70],["القرآن الكريم",44,120]],[],"أحمد بن أحمد الطويل");
+  for(let i=0;i<40;i++){const x=24+(i*67)%226,y=160+(i*53)%170;el("circle",{cx:x,cy:y,r:i%5?1:1.8,fill:"#E9DFC4",opacity:.7},g);}
+  /* a big crescent and one bright constellation */
+  el("path",{d:"M150 170 a62 62 0 1 0 30 112 a48 48 0 1 1 -30 -112 Z",fill:"#E9DFC4"},g);
+  const s=[[190,190],[222,226],[206,272],[236,312]];
+  g.appendChild(r.curve(s,O({stroke:"#E5C46B",strokeWidth:1.2,roughness:.5,strokeLineDash:[3,4]})));
+  s.forEach((p,i)=>g.appendChild(r.polygon(star(p[0],p[1],i===1?13:9),O({fill:"#E5C46B",fillStyle:"solid",stroke:"#E5C46B",strokeWidth:1,roughness:.4}))));
+}
+function newSahaba(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.sahaba;
+  coverTop(g,r,c,[["صور من حياة",38,64],["الصحابة",62,128]],[],"د. عبد الرحمن رأفت الباشا");
+  el("circle",{cx:208,cy:198,r:18,fill:"#E3B04B",opacity:.9},g);
+  g.appendChild(r.path("M22 336 Q90 318 132 326 T246 320 L246 344 L22 344 Z",O({fill:"#EFE6CC",fillStyle:"solid",stroke:"#2A4A27",strokeWidth:1.2,roughness:.8})));
+  /* one big palm: a ringed trunk, drooping feathered fronds, two hanging date clusters */
+  const tx=128,ty=226,base=[118,332],F=.78;
+  g.appendChild(r.curve([base,[114,284],[120,240],[tx,ty]],O({stroke:"#6B4E36",strokeWidth:13,roughness:.6})));
+  for(let k=0;k<9;k++){const u=k/9,x=118-4*Math.sin(u*Math.PI)+(tx-118)*u*u,y=base[1]-(base[1]-ty)*u;
+    g.appendChild(r.line(x-7,y,x+7,y-3,O({stroke:"#3E2B1D",strokeWidth:1.5,roughness:.5})));}
+  const fronds=[[-92,30],[-80,-10],[-46,-42],[0,-56],[46,-42],[80,-10],[92,30]];
+  fronds.forEach(([dx,dy],i)=>{
+    const mid=[tx+dx*.5*F,ty+(dy-(i===3?6:20))*F],end=[tx+dx*F,ty+(dy+(Math.abs(dx)>60?26:8))*F];
+    const col=i%2?"#A8CF7E":"#7FB15B";
+    g.appendChild(r.curve([[tx,ty],mid,end],O({stroke:col,strokeWidth:5,roughness:.5})));
+    for(let j=1;j<7;j++){const u=j/7,a=1-u,
+      x=a*a*tx+2*a*u*mid[0]+u*u*end[0],y=a*a*ty+2*a*u*mid[1]+u*u*end[1],
+      L=15*(1-u*.45),dir=dx>=0?1:-1;
+      g.appendChild(r.line(x,y,x+4*dir,y+L,O({stroke:col,strokeWidth:2.6,roughness:.4})));
+      g.appendChild(r.line(x,y,x-6*dir,y+L*.8,O({stroke:col,strokeWidth:2.6,roughness:.4})));}
+  });
+  [[-14,16],[14,18]].forEach(([dx,dy])=>{const cx=tx+dx,cy=ty+dy;
+    g.appendChild(r.line(tx,ty+4,cx,cy,O({stroke:"#C8752E",strokeWidth:1.6,roughness:.4})));
+    [[0,0],[-5,5],[5,5],[0,10],[-4,15],[4,15],[0,20]].forEach(([ex,ey])=>el("circle",{cx:cx+ex,cy:cy+ey,r:3.6,fill:"#C8752E",stroke:"#7A3E14","stroke-width":.6},g));});
+}
+function newNuzha(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.nuzha;
+  coverTop(g,r,c,[["نزهة المتقين",50,84]],["شرح رياض الصالحين"],"للنووي · شرح د. مصطفى الخن وآخرين");
+  /* a string of pearls falling into an open shell holding one big pearl */
+  const pts=[];for(let j=0;j<=10;j++){const u=j/10;pts.push([60+u*144,168+Math.sin(u*Math.PI)*46]);}
+  g.appendChild(r.curve(pts,O({stroke:"#E9D9BC",strokeWidth:1.2,roughness:.5})));
+  pts.forEach(q=>{el("circle",{cx:q[0],cy:q[1],r:6,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1},g);});
+  const cx=132,cy=330,R=74;
+  const fan=`M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} Q${cx} ${cy+16} ${cx-R} ${cy} Z`;
+  g.appendChild(r.path(fan,O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.8,roughness:.7})));
+  for(let j=1;j<8;j++){const a=Math.PI+j*Math.PI/8;g.appendChild(r.line(cx,cy+4,cx+Math.cos(a)*R*.96,cy+Math.sin(a)*R*.96,O({stroke:"#B59E78",strokeWidth:1.4,roughness:.5})));}
+  g.appendChild(r.rectangle(cx-14,cy-2,28,12,O({fill:"#E9D9BC",fillStyle:"solid",stroke:"#163A4E",strokeWidth:1.4,roughness:.5})));
+  el("circle",{cx:cx,cy:cy-6,r:20,fill:"#FFFBF3",stroke:"#163A4E","stroke-width":1.4},g);
+  el("circle",{cx:cx-7,cy:cy-13,r:5,fill:"#fff"},g);
+}
+function newFiqh(svg){
+  const r=gen(svg),g=el("g",{},svg),c=NEWC.fiqh;
+  coverTop(g,r,c,[["الفقه الميسر",54,86]],["في ضوء الكتاب والسنة"],"إعداد نخبة من العلماء");
+  /* one big city gate, doors ajar, brass studs */
+  g.appendChild(r.rectangle(44,176,176,160,O({fill:"#EFE4CF",fillStyle:"solid",stroke:"#33261A",strokeWidth:2,roughness:.8})));
+  for(let k=0;k<6;k++)g.appendChild(r.rectangle(44+k*31,162,18,16,O({fill:"#EFE4CF",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.4,roughness:.6})));
+  const d="M92 336 L92 250 A40 40 0 0 1 172 250 L172 336 Z";
+  g.appendChild(r.path(d,O({fill:"#2F6F73",fillStyle:"solid",stroke:"#33261A",strokeWidth:2,roughness:.6})));
+  g.appendChild(r.path("M132 336 L132 214 A40 40 0 0 1 172 250 L172 336 Z",O({fill:"#3E8A8E",fillStyle:"solid",stroke:"#33261A",strokeWidth:1.6,roughness:.6})));
+  [[112,262],[112,292],[112,318],[152,262],[152,292],[152,318]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:3.2,fill:"#B8862F"},g));
+}
+
+/* the places still waiting for their books: plain leather covers, a gold frame and a medallion, no words */
+const LEATHER=[["#6B2A22","#4A1C16"],["#2F4A3A","#1E3226"],["#24364F","#172436"],["#5A3A22","#3B2414"],["#3F2A3E","#2A1C2A"],["#7A5A2E","#53391C"],["#1F3B3A","#132726"],["#7E3B24","#562818"]];
+function coverBlank(svg,k){
+  const r=gen(svg),g=el("g",{},svg),[face,spine]=LEATHER[k%LEATHER.length],gold="#C9A55E";
+  bookBody(g,r,face,spine);
+  g.appendChild(r.rectangle(18,18,228,356,O({stroke:gold,strokeWidth:2,roughness:.7})));
+  g.appendChild(r.rectangle(28,28,208,336,O({stroke:gold,strokeWidth:1,roughness:.6})));
+  [[28,28,1,1],[236,28,-1,1],[28,364,1,-1],[236,364,-1,-1]].forEach(([x,y,sx,sy])=>g.appendChild(r.polygon([[x,y],[x+22*sx,y],[x,y+22*sy]],O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4}))));
+  const m=(k+Math.floor(k/3))%3;
+  if(m===0){g.appendChild(r.polygon(star(132,196,46,8,.62),O({stroke:gold,strokeWidth:1.8,roughness:.6})));g.appendChild(r.polygon(star(132,196,18,8,.6),O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4})));}
+  else if(m===1){g.appendChild(r.circle(132,196,96,O({stroke:gold,strokeWidth:1.8,roughness:.6})));for(let j=0;j<8;j++){const a=j*Math.PI/4;g.appendChild(r.circle(132+Math.cos(a)*30,196+Math.sin(a)*30,22,O({stroke:gold,strokeWidth:1.2,roughness:.5})));}g.appendChild(r.circle(132,196,14,O({fill:gold,fillStyle:"solid",stroke:gold,roughness:.4})));}
+  else{g.appendChild(r.polygon([[132,130],[190,196],[132,262],[74,196]],O({stroke:gold,strokeWidth:1.8,roughness:.6})));g.appendChild(r.polygon([[132,160],[160,196],[132,232],[104,196]],O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4})));}
+}
+/* the covers (2026-12-08): a Ramz scene per book, bound in leather with gold; pictures in covers/<id>.webp */
+let GID=0;
+/* a clean bound book (no sketch lines): leather face and spine, gold bands and stars on the spine, the picture set in a double gold rule */
+function leather(svg,url,face,spine,gold){const g=el("g",{},svg),id="g"+(GID++),d=el("defs",{},g);
+  const lg=el("linearGradient",{id:id+"s",x1:0,x2:1,y1:0,y2:0},d);[[0,spine,1],[.35,face,1],[1,spine,1]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},lg));
+  const sh=el("linearGradient",{id:id+"h",x1:0,x2:1,y1:0,y2:0},d);[[0,"#000",.0],[.85,"#000",.0],[1,"#000",.35]].forEach(([o,c,a])=>el("stop",{offset:o,"stop-color":c,"stop-opacity":a},sh));
+  el("rect",{x:7,y:7,width:294,height:394,rx:5,fill:"rgba(0,0,0,.45)"},g);
+  el("rect",{x:0,y:0,width:292,height:392,rx:4,fill:face},g);
+  el("rect",{x:262,y:0,width:30,height:392,rx:3,fill:`url(#${id}s)`},g);
+  el("line",{x1:262,y1:0,x2:262,y2:392,stroke:"rgba(0,0,0,.45)","stroke-width":1.4},g);
+  for(const y of [30,38,354,362])el("line",{x1:265,y1:y,x2:289,y2:y,stroke:gold,"stroke-width":1.4},g);
+  for(const y of [120,196,272])el("polygon",{points:star(277,y,6,8,.55).map(p=>p.join(",")).join(" "),fill:gold},g);
+  el("image",{href:url,x:13,y:13,width:236,height:366,preserveAspectRatio:"xMidYMid slice"},g);
+  el("rect",{x:13,y:13,width:236,height:366,fill:"none",stroke:gold,"stroke-width":1.6},g);
+  el("rect",{x:8,y:8,width:246,height:376,fill:"none",stroke:gold,"stroke-width":.8,opacity:.8},g);
+  for(const [x,y] of [[8,8],[254,8],[8,384],[254,384]])el("circle",{cx:x,cy:y,r:2.2,fill:gold},g);
+  el("rect",{x:0,y:0,width:262,height:392,rx:4,fill:`url(#${id}h)`},g);}
+const BOOKS=[
+  {sec:"quran",href:"wajiz.html",name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>leather(svg,"covers/wajiz.webp","#1F4A4E","#12302F","#D9B56C")},
+  {sec:"quran",href:"suwar.html",name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>leather(svg,"covers/suwar.webp","#3A1F4A","#26132F","#D9B56C")},
+  {sec:"sira",href:"sahaba.html",name:"صور من حياة الصحابة",by:"د. عبد الرحمن رأفت الباشا",stats:"١٠٣ صورة · ٤٥٢ محطة",draw:svg=>leather(svg,"covers/sahaba.webp","#1F2550","#141838","#D9B56C")},
+  {sec:"hadith",href:"nuzha.html",name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ٨٩٩ محطة",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
+  {sec:"fiqh",href:"fiqh.html",name:"الفقه الميسر في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء",stats:"١٠٢ بابًا · ٤٢٦ مسألة",draw:svg=>leather(svg,"covers/fiqh.webp","#5A1E14","#3A120C","#D9B56C")}];
+/* one labelled shelf per section; a section with more books than fit grows another shelf */
+const SECTIONS=[
+  {id:"quran",name:"القرآن وعلومه"},
+  {id:"hadith",name:"الحديث"},
+  {id:"sira",name:"السيرة والتراجم"},
+  {id:"fiqh",name:"الفقه"},
+  {id:"aqida",name:"العقيدة"}];
+let lastN=0;
+function build(){
+  const n=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--n"))||5,box=document.getElementById("case"),nav=document.getElementById("plates");
+  lastN=n;box.textContent="";nav.textContent="";seed=40;
+  let k=0;
+  SECTIONS.forEach(sec=>{
+    const books=BOOKS.filter(b=>b.sec===sec.id),wrap=document.createElement("section");
+    wrap.className="sect";wrap.setAttribute("aria-label",sec.name);box.appendChild(wrap);
+    const sign=document.createElement("h2");sign.className="sign";sign.textContent=sec.name;wrap.appendChild(sign);
+    if(!books.length){wrap.remove();return;}
+    const rows=Math.ceil(books.length/n);
+    for(let s=0;s<rows;s++){
+      const row=document.createElement("div");row.className="shelf";wrap.appendChild(row);
+      for(let c=0;c<n&&s*n+c<books.length;c++,k++){
+        const b=books[s*n+c];let item;
+        if(b){item=document.createElement("a");item.className="book";item.href=b.href;item.setAttribute("aria-label",b.name);item.title=b.name+" · "+b.by;}
+        else{item=document.createElement("div");item.className="book ph";item.setAttribute("aria-hidden","true");}
+        const svg=el("svg",{viewBox:"0 0 300 400","aria-hidden":"true"},item);row.appendChild(item);
+        try{b?b.draw(svg):coverBlank(svg,k);}catch(e){}
+      }
+    }
+    /* the name plates below the case, grouped the same way */
+    if(books.length){
+      const g=document.createElement("div");g.className="pgroup";nav.appendChild(g);
+      const h=document.createElement("h3");h.textContent=sec.name;g.appendChild(h);
+      const list=document.createElement("div");list.className="plist";g.appendChild(list);
+      books.forEach(b=>{const a=document.createElement("a");a.className="plate";a.href=b.href;
+        [["b",b.name],["span",b.by],["span",b.stats]].forEach(([tg,tx])=>{const e=document.createElement(tg);e.textContent=tx;a.appendChild(e);});list.appendChild(a);});
+    }
+  });
+}
+function drawFrame(){[["arch",arch],["band",band]].forEach(([id,fn])=>{const s=document.getElementById(id);s.textContent="";seed=11;try{fn(s);}catch(e){}});}
+drawFrame();build();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawFrame();build();});
+addEventListener("resize",()=>{const n=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--n"))||5;if(n!==lastN)build();});
+</script>
+<!-- learn:begin -->
+<!-- copied from lib/learn by lib/learn/sync_index.py: edit those files, not this block -->
+<style>
+/* Learning engine UI (lib/learn/learn.js + review.js). Fits every book: neutral paper and ink taken from the page's own
+   variables (--paper, --ink, --rust, --f-hand) when they exist. The library page overrides the --lrn-* colours. */
+:root{
+  --lrn-paper:var(--paper,#FBF4E6); --lrn-ink:var(--ink,#2B2A33); --lrn-soft:var(--ink-soft,#6B6461); --lrn-acc:var(--rust,#B4552B);
+  --lrn-line:color-mix(in srgb,var(--lrn-ink) 22%,transparent); --lrn-fill:color-mix(in srgb,var(--lrn-ink) 7%,transparent);
+  --lrn-hand:var(--f-hand,"Aref Ruqaa","Amiri",serif); --lrn-body:var(--f-book,"Noto Naskh Arabic","Amiri","Geeza Pro",serif);
+  --lrn-ok:#3E7B4C; --lrn-mid:#B7862A; --lrn-bad:#A8432F;
+  --lrn-r:20px 16px 22px 14px;
+}
+.lrn-tools,.lrn-notebox,.lrn-end,.lrn-fab,.lrn-panel,.lrn-modal{direction:rtl;-webkit-tap-highlight-color:transparent}
+.lrn-tools button,.lrn-end button,.lrn-panel button,.lrn-modal button,.lrn-fab{font:inherit;cursor:pointer}
+.lrn-tools button:disabled,.lrn-end button:disabled,.lrn-panel button:disabled,.lrn-modal button:disabled{cursor:default}
+
+/* ---- card toolbar (inside the card's own sign: it takes the card's colours) ---- */
+.lrn-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:8px;border-top:1.5px dashed color-mix(in srgb,currentColor 25%,transparent)}
+.lrn-tb{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;
+  background:transparent;color:inherit;border:1.6px solid currentColor;border-color:color-mix(in srgb,currentColor 40%,transparent);
+  border-radius:var(--lrn-r);font-family:var(--lrn-hand)!important;font-size:1.1rem;line-height:1}
+.lrn-tb span{font-family:system-ui,sans-serif;font-size:1.15rem}
+.lrn-tb:hover{border-color:currentColor}
+.lrn-tb.on{border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
+.lrn-mark.on span{color:var(--lrn-mid)}
+.lrn-mem{font-size:1.05rem}
+.lrn-slot{flex:1 1 auto;min-width:0}
+.lrn-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lrn-notebox:empty{display:none}
+.lrn-notebox{margin-top:8px}
+.lrn-note{margin:0;padding:6px 12px;border-inline-start:3px solid var(--lrn-mid);background:color-mix(in srgb,var(--lrn-mid) 10%,transparent);
+  border-radius:4px 12px 12px 4px;font-size:1rem;line-height:1.8;white-space:pre-wrap;cursor:pointer}
+.lrn-ta{display:block;width:100%;min-height:84px;padding:8px 12px;font:inherit;font-size:1rem;line-height:1.8;color:var(--lrn-ink);background:#fff;
+  border:1.8px solid var(--lrn-ink);border-radius:14px 10px 16px 9px;resize:vertical;direction:rtl}
+.lrn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+.lrn-notebox .lrn-row{justify-content:flex-start}
+
+/* ---- buttons (paper and ink) ---- */
+.lrn-btn{min-height:44px;padding:4px 16px 6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--lrn-hand)!important;font-size:1.1rem;line-height:1.35;color:var(--lrn-ink);background:var(--lrn-paper);
+  border:2px solid var(--lrn-ink);border-radius:var(--lrn-r)}
+.lrn-btn:hover:not(:disabled){background:var(--lrn-ink);color:var(--lrn-paper)}
+.lrn-btn.lrn-main{background:var(--lrn-ink);color:var(--lrn-paper)}
+.lrn-btn.lrn-main:hover:not(:disabled){background:var(--lrn-acc);border-color:var(--lrn-acc)}
+.lrn-btn:disabled{opacity:.45}
+html.kbd .lrn-modal :focus-visible,html.kbd .lrn-panel :focus-visible,html.kbd .lrn-tools :focus-visible,html.kbd .lrn-end :focus-visible,html.kbd .lrn-fab:focus-visible
+  {outline:2px dashed var(--lrn-acc);outline-offset:3px}
+
+/* ---- progress bars ---- */
+.lrn-bar-p{display:block;height:8px;border-radius:5px;background:var(--lrn-fill);border:1.2px solid var(--lrn-line);overflow:hidden}
+.lrn-bar-p i{display:block;height:100%;min-width:0;background:var(--lrn-acc);border-radius:4px}
+
+/* ---- end of a station ---- */
+.lrn-end{max-width:620px;margin:70px auto 0;padding:16px 20px 18px;text-align:center;color:var(--lrn-ink);background:var(--lrn-paper);
+  border:2.5px dashed var(--lrn-ink);border-radius:24px 18px 26px 20px;font-family:var(--lrn-body)}
+.lrn-end-t{margin:0 0 8px;font-family:var(--lrn-hand);font-size:1.2rem}
+.lrn-end.is-done{border-style:solid;border-color:var(--lrn-ok)}
+.lrn-done-t{color:var(--lrn-ok);font-size:1.35rem;margin-bottom:2px}
+.lrn-finish{min-height:52px;width:min(100%,340px);font-size:1.3rem}
+.lrn-undo{min-height:44px;min-width:64px;padding:0 14px;margin:0 auto 4px;background:transparent;color:var(--lrn-soft);border:0;
+  font-family:var(--lrn-body)!important;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+.lrn-undo:hover{color:var(--lrn-ink)}
+.lrn-end .lrn-sub{margin:12px 0 6px;font-size:.95rem;color:var(--lrn-soft);overflow-wrap:anywhere}
+.lrn-end .lrn-bar-p{max-width:340px;margin:0 auto}
+.lrn-end .lrn-row{margin-top:14px}
+.lrn-score{margin:12px 0 0;font-size:.98rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.lrn-score i,.lrn-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--lrn-line);flex:none}
+.lv-g i,.lrn-dot.lv-g{background:var(--lrn-ok)}.lv-a i,.lrn-dot.lv-a{background:var(--lrn-mid)}.lv-r i,.lrn-dot.lv-r{background:var(--lrn-bad)}
+.lrn-pill{display:inline-block;padding:0 8px;border-radius:10px;font-family:system-ui,sans-serif;font-size:.78rem;line-height:1.6;font-weight:700;color:#fff;white-space:nowrap;background:var(--lrn-soft)}
+.lrn-pill.lv-g{background:var(--lrn-ok)}.lrn-pill.lv-a{background:var(--lrn-mid)}.lrn-pill.lv-r{background:var(--lrn-bad)}
+
+/* ---- marks on the book's own path bar: a done station, a line's quiz level ---- */
+.stop.lrn-sdone .dw{position:relative}
+.lrn-stick{position:absolute;top:0;inset-inline-end:-7px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+  background:var(--lrn-ok);color:#fff;border:1.5px solid var(--lrn-paper);font:700 10px/1 system-ui,sans-serif;pointer-events:none}
+.lrn-lqd{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;margin-inline-start:2px;border:1.5px solid var(--lrn-paper);background:var(--lrn-line)}
+.lrn-lqd.lv-g{background:var(--lrn-ok)}.lrn-lqd.lv-a{background:var(--lrn-mid)}.lrn-lqd.lv-r{background:var(--lrn-bad)}
+.lrn-ov{pointer-events:none}
+
+/* ---- floating buttons (bottom right; «↑ المكتبة» is top left): «تعلّم» at the right end of the dock, search to its left ---- */
+.lrn-dock{position:fixed;z-index:64;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:row-reverse;align-items:center;gap:10px;direction:ltr;pointer-events:none}
+.lrn-dock>*{pointer-events:auto}
+.lrn-fab{min-height:46px;padding:4px 18px 7px;display:inline-flex;align-items:center;gap:8px;font-family:var(--lrn-hand)!important;font-size:1.15rem;line-height:1.3;
+  color:var(--lrn-ink);background:var(--lrn-paper);border:2px solid var(--lrn-ink);border-radius:20px 16px 22px 14px;
+  box-shadow:3px 4px 0 color-mix(in srgb,var(--lrn-ink) 18%,transparent)}
+.lrn-fab:hover{background:var(--lrn-ink);color:var(--lrn-paper)}
+.lrn-badge{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--lrn-acc);color:#fff;font-family:system-ui,sans-serif;font-size:.8rem;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* ---- panel ---- */
+.lrn-scrim{position:fixed;inset:0;z-index:70;background:rgba(20,18,24,.28)}
+.lrn-panel{position:fixed;z-index:71;top:0;bottom:0;right:0;width:min(400px,100vw);display:flex;flex-direction:column;
+  color:var(--lrn-ink);background:var(--lrn-paper);border-left:2.5px solid var(--lrn-ink);font-family:var(--lrn-body);font-size:16px;line-height:1.7;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);
+  box-shadow:-8px 0 0 color-mix(in srgb,var(--lrn-ink) 10%,transparent)}
+@media (max-width:560px){.lrn-panel{top:auto;left:0;width:auto;max-height:88vh;max-height:88dvh;border-left:0;border-top:2.5px solid var(--lrn-ink);border-radius:26px 20px 0 0;
+  padding-left:env(safe-area-inset-left,0px);box-shadow:0 -6px 0 color-mix(in srgb,var(--lrn-ink) 10%,transparent)}}
+.lrn-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 8px;border-bottom:1.5px dashed var(--lrn-line)}
+.lrn-ph b{font-family:var(--lrn-hand);font-size:1.45rem;font-weight:700}
+.lrn-x{width:44px;height:44px;flex:none;background:transparent;color:inherit;border:1.8px solid var(--lrn-line);border-radius:50% 46% 52% 44%;font-family:system-ui,sans-serif;font-size:1.05rem}
+.lrn-x:hover{border-color:currentColor}
+.lrn-pbody{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 24px}
+.lrn-sum p{margin:0 0 6px}.lrn-sum .lrn-sub{margin:6px 0 0;font-size:.9rem;color:var(--lrn-soft)}
+.lrn-acts{display:flex;flex-direction:column;gap:10px;margin:16px 0 6px}
+.lrn-acts .lrn-btn{width:100%}
+.lrn-go{flex-direction:column;gap:0!important}
+.lrn-go small{font-family:var(--lrn-body);font-size:.85rem;opacity:.85;font-weight:400}
+.lrn-h{margin:18px 0 6px;font-family:var(--lrn-hand);font-size:1.2rem}
+.lrn-lines,.lrn-sts,.lrn-nbk{list-style:none;margin:0;padding:0}
+.lrn-part{margin:14px 0 4px;font-family:var(--lrn-hand);color:var(--lrn-soft);font-size:1.02rem}
+.lrn-line,.lrn-st,.lrn-nbi{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:start;
+  min-height:44px;padding:6px 10px;margin:2px 0;color:inherit;background:transparent;border:1.5px solid transparent;border-radius:14px 10px 16px 9px}
+.lrn-line:hover,.lrn-st:hover,.lrn-nbi:hover,.lrn-line.open{border-color:var(--lrn-line);background:var(--lrn-fill)}
+.lrn-line{grid-template-columns:1fr auto auto}
+.lrn-line.here{border-color:var(--lrn-line)}
+.lrn-line .lrn-bar-p{grid-column:1/-1;height:6px}
+.lrn-lrow{display:flex;align-items:stretch;gap:6px}
+.lrn-lrow .lrn-line{flex:1 1 auto;min-width:0}
+.lrn-qz{flex:none;min-width:58px;min-height:44px;margin:2px 0;padding:0 8px;color:inherit;background:transparent;border:1.5px dashed var(--lrn-line);
+  border-radius:14px 10px 16px 9px;font-family:var(--lrn-hand)!important;font-size:.98rem}
+.lrn-qz:hover{border-style:solid;border-color:var(--lrn-ink);background:var(--lrn-fill)}
+.lrn-lq{flex-direction:column;gap:0!important}
+.lrn-lq small{font-family:var(--lrn-body);font-size:.85rem;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrn-st.done .lrn-ln{color:var(--lrn-ok);font-weight:700}
+.lrn-lt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrn-ln{font-size:.85rem;color:var(--lrn-soft);white-space:nowrap}
+.lrn-sts{margin:2px 14px 8px 0;border-inline-start:2px dotted var(--lrn-line);padding-inline-start:6px}
+.lrn-st{grid-template-columns:1fr auto auto;font-size:.95rem}
+.lrn-nbi{grid-template-columns:1fr;gap:2px}
+.lrn-nbt{font-weight:700}.lrn-nbi small{color:var(--lrn-soft);font-size:.85rem}
+.lrn-nbi .lrn-note{cursor:inherit;font-size:.95rem}
+.lrn-back{margin-bottom:12px}
+.lrn-empty,.lrn-hint{color:var(--lrn-soft);font-size:.95rem;margin:6px 0}
+
+/* ---- question sessions and memorize mode ---- */
+.lrn-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(20,18,24,.45);
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lrn-sheet{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;color:var(--lrn-ink);background:var(--lrn-paper);
+  border:2.5px solid var(--lrn-ink);border-radius:26px 18px 28px 20px;font-family:var(--lrn-body);font-size:17px;line-height:1.85;
+  box-shadow:6px 8px 0 color-mix(in srgb,var(--lrn-ink) 20%,transparent);overflow:hidden}
+.lrn-mh{display:flex;align-items:center;gap:10px;padding:10px 14px 6px 10px}
+.lrn-mt{flex:1 1 auto;min-width:0;font-family:var(--lrn-hand);font-size:1.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrn-count{font-size:.9rem;color:var(--lrn-soft);white-space:nowrap}
+.lrn-prog{height:5px;margin:0 14px;border-radius:3px;background:var(--lrn-fill);overflow:hidden}
+.lrn-prog i{display:block;height:100%;background:var(--lrn-acc);transition:width .3s}
+.lrn-mb{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 10px}
+.lrn-mf{padding:10px 14px 14px;border-top:1.5px dashed var(--lrn-line);display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.lrn-mf:empty{display:none}
+.lrn-mf>.lrn-btn{width:100%}
+.lrn-ctx{margin:0 0 8px;font-size:.85rem;color:var(--lrn-soft)}
+.lrn-q{margin:0 0 12px;font-size:1.15rem;font-weight:700;line-height:1.9}
+.lrn-a{padding:10px 14px;border-inline-start:4px solid var(--lrn-ok);background:color-mix(in srgb,var(--lrn-ok) 9%,transparent);border-radius:4px 14px 14px 4px;white-space:pre-wrap}
+.lrn-choices{display:flex;flex-direction:column;gap:8px}
+.lrn-choice,.lrn-chip{min-height:46px;width:100%;padding:6px 14px;text-align:start;font-family:var(--lrn-body)!important;font-size:1.02rem;line-height:1.6;
+  color:var(--lrn-ink);background:transparent;border:1.8px solid var(--lrn-line);border-radius:16px 12px 18px 11px}
+.lrn-choice:hover:not(:disabled),.lrn-chip:hover:not(:disabled){border-color:var(--lrn-ink)}
+.lrn-chip.sel{border-color:var(--lrn-acc);background:color-mix(in srgb,var(--lrn-acc) 12%,transparent)}
+.lrn-chip.on{border-color:var(--lrn-ink);background:var(--lrn-fill)}
+.lrn-modal .ok{border-color:var(--lrn-ok)!important;background:color-mix(in srgb,var(--lrn-ok) 14%,transparent)!important;opacity:1}
+.lrn-modal .bad{border-color:var(--lrn-bad)!important;background:color-mix(in srgb,var(--lrn-bad) 14%,transparent)!important;opacity:1}
+.lrn-modal button.ok:disabled,.lrn-modal button.bad:disabled{color:var(--lrn-ink)}
+.lrn-choice:disabled:not(.ok):not(.bad){opacity:.55}
+.lrn-ans{margin:0 0 10px;padding-inline-start:28px;min-height:30px;display:flex;flex-direction:column;gap:6px}
+.lrn-ans li::marker{color:var(--lrn-soft)}
+.lrn-right{border:1.5px dashed var(--lrn-ok);border-radius:14px;padding:8px 32px 8px 10px}
+.lrn-pool{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1.5px dotted var(--lrn-line)}
+.lrn-pool:empty{display:none}
+.lrn-match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lrn-match>div{display:flex;flex-direction:column;gap:8px}
+.lrn-match .lrn-chip{font-size:.95rem;padding:6px 10px}
+.lrn-cloze{font-weight:400}
+.lrn-blank{display:inline;min-height:0;padding:0 8px;margin:0 2px;font:inherit;color:var(--lrn-acc);background:var(--lrn-fill);
+  border:0;border-bottom:2px dashed var(--lrn-acc);border-radius:6px 6px 0 0;line-height:1.7}
+.lrn-blank.open{color:var(--lrn-ok);border-bottom-style:solid;border-color:var(--lrn-ok);font-weight:700}
+.lrn-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
+.lrn-grades .lrn-btn{padding-inline:6px}
+.lrn-grades .g0{border-color:var(--lrn-bad)}.lrn-grades .g0:hover{background:var(--lrn-bad);border-color:var(--lrn-bad)}
+.lrn-grades .g3{border-color:var(--lrn-ok)}.lrn-grades .g3:hover{background:var(--lrn-ok);border-color:var(--lrn-ok)}
+.lrn-verdict{margin:0;text-align:center;font-family:var(--lrn-hand);font-size:1.2rem}
+.lrn-verdict.ok{color:var(--lrn-ok)}.lrn-verdict.bad{color:var(--lrn-bad)}
+.lrn-verdict.ok,.lrn-verdict.bad{background:none!important;border:0!important}
+.lrn-right-t{margin:-4px 0 0;text-align:center;font-size:.98rem;color:var(--lrn-ink)}
+/* an ayah above a question: a quiet box, the text in the book's Qur'an font (--f-quran on every book page; serif Arabic elsewhere) */
+.lrn-ayah{margin:0 0 12px;padding:10px 14px 8px;text-align:center;background:var(--lrn-fill);border:1.5px solid var(--lrn-line);border-radius:14px 10px 16px 9px}
+.lrn-ayah-t{margin:0;font-family:var(--f-quran,"Amiri Quran","Amiri","Traditional Arabic","Noto Naskh Arabic",serif);font-size:1.3rem;line-height:2.2;font-weight:400}
+.lrn-orn{color:var(--lrn-acc);margin:0 .2em}
+.lrn-ayah-ref{margin:2px 0 0;font-family:var(--lrn-body);font-size:.82rem;color:var(--lrn-soft)}
+/* a blank in the stem: an underlined gap, filled with the right choice after the answer */
+.lrn-gap{display:inline-block;min-width:4.5em;height:1.2em;margin:0 3px;vertical-align:-.15em;border-bottom:2.5px solid var(--lrn-acc);border-radius:2px}
+.lrn-gap.filled{min-width:0;height:auto;vertical-align:baseline;padding:0 6px;border-radius:6px 6px 2px 2px;line-height:1.7}
+.lrn-gap.ok{color:var(--lrn-ok);border-color:var(--lrn-ok);background:color-mix(in srgb,var(--lrn-ok) 12%,transparent)}
+.lrn-gap.fix{border-color:var(--lrn-ok);background:color-mix(in srgb,var(--lrn-ok) 12%,transparent)}
+.lrn-gap.fix .lrn-gap-r{color:var(--lrn-ok)}
+.lrn-gap-w{color:var(--lrn-bad);font-weight:400;text-decoration-thickness:2px}
+.lrn-endbox{text-align:center;padding:20px 6px}
+.lrn-endbox b{display:block;font-family:var(--lrn-hand);font-size:1.6rem;margin-bottom:6px}
+.lrn-endbox.lv-g b{color:var(--lrn-ok)}.lrn-endbox.lv-a b{color:var(--lrn-mid)}.lrn-endbox.lv-r b{color:var(--lrn-bad)}
+.lrn-memitem{margin-bottom:14px}
+.lrn-memtext{margin:0;font-size:1.2rem;line-height:2.3}
+.lrn-memli{margin-bottom:6px}.lrn-memno{color:var(--lrn-soft);font-size:.95rem}
+.lrn-w{cursor:pointer;border-radius:4px}
+.lrn-w>span{display:none}.lrn-w i{display:inline-block;height:.25em;vertical-align:-.1em;border-bottom:2px dotted var(--lrn-soft)}
+[data-level="0"] .lrn-w .w-full,[data-level="1"] .lrn-w:not(.peek) .w-first,[data-level="2"] .lrn-w:not(.peek) .w-none,.lrn-w.peek .w-full{display:inline}
+[data-level="2"] .lrn-w:not(.peek) .w-none i{border-bottom:2px solid var(--lrn-line)}
+.lrn-w.peek{background:color-mix(in srgb,var(--lrn-mid) 18%,transparent)}
+.lrn-tip{text-align:center;margin-top:10px}
+@media (max-width:420px){.lrn-sheet{font-size:16px}.lrn-mb{padding:12px 14px 8px}.lrn-match{gap:8px}.lrn-match .lrn-chip{font-size:.9rem;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.lrn-prog i{transition:none}}
+@media print{.lrn-dock,.lrn-fab,.lrn-tools,.lrn-end,.lrn-panel,.lrn-scrim,.lrn-modal,.lrn-ov,.lrn-stick,.lrn-lqd{display:none!important}}
+/* phone fix: long hadith source lines (fiqh, nuzha) must wrap, or the card grows wider than the screen */
+.qband .src{white-space:normal;overflow-wrap:anywhere}
+/* The learning dashboard on the library page: the library's dark-gold world (its --night, --gold, --ivory, --mist ...).
+   Also recolours the shared question sessions (learn.css .lrn-*) for the dark page. */
+:root{--lrn-paper:#1E2840;--lrn-ink:var(--ivory,#F2E8D1);--lrn-soft:var(--mist,#AEB6C8);--lrn-acc:var(--gold,#D9B56C);
+  --lrn-hand:var(--f-display,"Aref Ruqaa","Amiri",serif);--lrn-body:var(--f-body,"Amiri",serif);
+  --lrn-ok:#7CC48F;--lrn-mid:#E2B456;--lrn-bad:#E8846C;--lrn-line:rgba(217,181,108,.35);--lrn-fill:rgba(242,232,209,.07)}
+.lrn-btn.lrn-main{background:var(--gold,#D9B56C);border-color:var(--gold,#D9B56C);color:var(--night,#141B2E)}
+.lrn-btn.lrn-main:hover:not(:disabled){background:var(--ivory,#F2E8D1);border-color:var(--ivory,#F2E8D1);color:var(--night,#141B2E)}
+.dash{margin-top:22px;padding:14px clamp(14px,3vw,28px) 18px;background:#1E2840;border:1.5px solid var(--gold-dim);border-radius:18px 12px 20px 11px}
+.dash-t{display:table;margin:0 auto 12px;padding:.15rem 1.4rem .3rem;font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.4;
+  color:var(--gold);background:#24160C;border:1.5px solid var(--gold-dim);border-radius:10px 8px 12px 7px;box-shadow:0 2px 0 #120B06}
+.dash-empty{margin:4px auto 2px;max-width:560px;text-align:center;color:var(--mist);font-size:1.08rem;line-height:1.9}
+.dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.dash-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 14px 14px;text-align:center;
+  background:var(--night);border:1.5px solid var(--gold-dim);border-radius:16px 11px 18px 10px}
+.dash-k{color:var(--mist);font-size:1rem}
+.dash-n{font-family:var(--f-display);font-size:2.4rem;line-height:1.1;color:var(--gold)}
+.dash-n0{font-size:1.5rem;line-height:1.6}
+.dash-s{color:var(--mist);font-size:.95rem;line-height:1.7}
+.dash-go{margin-top:4px}
+.dash-heat{direction:rtl;display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;margin-top:4px}
+.dash-heat i,.dash-key i{display:block;width:13px;height:13px;border-radius:3px;background:rgba(242,232,209,.07);border:1px solid rgba(217,181,108,.22)}
+.dash-heat i.today{outline:1.5px solid var(--ivory);outline-offset:1px}
+.dash-heat .h1,.dash-key .h1{background:rgba(217,181,108,.32);border-color:transparent}
+.dash-heat .h2,.dash-key .h2{background:rgba(217,181,108,.56);border-color:transparent}
+.dash-heat .h3,.dash-key .h3{background:rgba(217,181,108,.8);border-color:transparent}
+.dash-heat .h4,.dash-key .h4{background:#F3D58E;border-color:transparent}
+.dash-key{display:flex;align-items:center;gap:3px;font-size:.8rem;color:var(--mist)}
+.dash-key span{margin-inline:4px}
+.dash-h{margin:18px 0 6px;font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--gold-dim);text-align:center}
+.dash-books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 18px}
+.dash-books a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;min-height:44px;color:inherit;text-decoration:none;
+  border:1.5px solid transparent;border-radius:12px 9px 14px 8px}
+.dash-books a:hover{border-color:var(--gold-dim)}
+.dash-bn{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-bc{color:var(--mist);font-size:.9rem;white-space:nowrap}
+.dash-bar{grid-column:1/-1;display:block;height:8px;border-radius:5px;background:rgba(242,232,209,.08);border:1px solid rgba(217,181,108,.3);overflow:hidden}
+.dash-bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.dash-nb{margin-top:14px;border-top:1.5px dashed rgba(217,181,108,.35);padding-top:8px}
+.dash-nb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--gold)}
+.dash-nb summary span{color:var(--mist);font-family:var(--f-body);font-size:.95rem;font-weight:400}
+.dash-nb ul{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 14px}
+.dash-nb a{display:flex;flex-direction:column;gap:2px;padding:8px 12px;min-height:44px;color:inherit;text-decoration:none;background:var(--night);
+  border:1.5px solid rgba(217,181,108,.3);border-radius:12px 9px 14px 8px}
+.dash-nb a:hover{border-color:var(--gold)}
+.dash-nt{font-weight:700}
+.dash-note{font-size:.95rem;line-height:1.7;border-inline-start:3px solid var(--gold-dim);padding-inline-start:8px;white-space:pre-wrap}
+.dash a:focus,.dash button:focus,.dash summary:focus,.lrn-modal button:focus{outline:none}
+.dash a:focus-visible,.dash button:focus-visible,.dash summary:focus-visible,.lrn-modal button:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
+</style>
+<script>
+/* LearnStore: the ONE place the learning state lives (lib/learn/SPEC.md).
+   Shared by every book page (inlined by lib/build.py) and by the library page (copied into lib/index.html by lib/learn/sync_index.py).
+
+   Data, one object per key:
+     "<book>"  {v:1, cards:{"<cid>":CardRec}, st:{"<topicId>/<station>":StRec}, lq:{"<topicId>":LineQuizRec}, mig, updatedAt}
+               CardRec {h, b:1 bookmarked, n:"note", m:memorizedAt, q:{"<qi>":QState}, updatedAt}   (old data may also hold r:readAt)
+               StRec   {d: doneAt ms, or 0 once undone, updatedAt}   the progress unit is the station
+               LineQuizRec {score, of, at, best, bestOf, updatedAt}  the quiz is per line (topic)
+               QState  {ease, ivl(days), reps, lapses, due(ms), last(ms)}
+               mig     1 once old per-card read records were turned into stations (see migrate)
+               (old data may hold quiz:{"<topicId>/<station>":…} from v1 station quizzes; it is kept but unused)
+     "meta"    {v:1, days:{"YYYY-MM-DD":{s,r,q,m,n}}, last:{book,cid,at}, pos:{"<book>":{cid,at}},
+               books:{"<book>":{total(cards), stations, updatedAt}}, updatedAt}
+   Backend: localStorage keys learn.v1.<book> / learn.v1.meta. A future db backend only has to provide
+   {load(key)->obj|null|Promise, save(key,obj), list()->[keys]|Promise, watch?(fn(key,obj))} and be passed to
+   LearnStore.useBackend(); remote copies are merged card by card (newest updatedAt wins), then subscribers are told. */
+(function (root) {
+  "use strict";
+  if (root.LearnStore) return;
+  var PFX = "learn.v1.", DAY = 864e5, MIN = 6e4;
+  var NEW_PER_DAY = 20;
+
+  /* ---------- backends ---------- */
+  function memBackend() {
+    var m = {};
+    return { load: function (k) { return m[k] ? JSON.parse(m[k]) : null; },
+             save: function (k, o) { m[k] = JSON.stringify(o); },
+             list: function () { return Object.keys(m); } };
+  }
+  function lsBackend() {
+    var ls = null;
+    try { ls = root.localStorage; var t = PFX + "_t"; ls.setItem(t, "1"); ls.removeItem(t); } catch (e) { ls = null; }
+    if (!ls) return memBackend();
+    return {
+      load: function (k) { try { var s = ls.getItem(PFX + k); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+      save: function (k, o) { try { ls.setItem(PFX + k, JSON.stringify(o)); } catch (e) {} },
+      list: function () {
+        var out = [];
+        try { for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (k && k.indexOf(PFX) === 0 && k !== PFX + "_t") out.push(k.slice(PFX.length)); } } catch (e) {}
+        return out;
+      },
+      watch: function (fn) {
+        try { root.addEventListener("storage", function (e) {
+          if (e.key && e.key.indexOf(PFX) === 0) { var o = null; try { o = e.newValue ? JSON.parse(e.newValue) : null; } catch (_) {} fn(e.key.slice(PFX.length), o); }
+        }); } catch (e) {}
+      }
+    };
+  }
+
+  /* ---------- helpers ---------- */
+  function now() { return Date.now(); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function dayKey(ms) { var d = new Date(ms == null ? now() : ms); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function addDays(key, n) { var p = key.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2] + n, 12); return dayKey(d.getTime()); }
+  function hash(s) { /* short stable hash of a card title (djb2, base36) */
+    s = String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function emptyBook() { return { v: 1, cards: {}, st: {}, lq: {}, quiz: {}, mig: 0, updatedAt: 0 }; }
+  function emptyMeta() { return { v: 1, days: {}, last: null, pos: {}, books: {}, updatedAt: 0 }; }
+  function fix(key, o) {
+    var d = key === "meta" ? emptyMeta() : emptyBook();
+    if (!o || typeof o !== "object") return d;
+    for (var k in d) if (o[k] == null || typeof o[k] !== typeof d[k] || (typeof d[k] === "object" && Array.isArray(o[k]))) o[k] = d[k];
+    if (key !== "meta") for (var m in { cards: 1, st: 1, lq: 1 }) for (var id in o[m]) if (!o[m][id] || typeof o[m][id] !== "object") delete o[m][id];
+    return o;
+  }
+
+  /* ---------- scheduler: SM-2-lite ----------
+     grades 0 نسيت · 1 صعب · 2 تمام · 3 سهل
+     new ease 2.5; intervals 1d, 3d, then ivl×ease; نسيت → 10 minutes and back to the start (ease −0.2);
+     صعب → ivl×1.2 (ease −0.15); سهل → the تمام interval ×1.3 (ease +0.15). Ease stays in [1.3, 3.0]. */
+  function schedule(st, g, t) {
+    t = t == null ? now() : t;
+    var s = st || {}, ease = s.ease || 2.5, ivl = s.ivl || 0, reps = s.reps || 0, lapses = s.lapses || 0, due;
+    var good = reps === 0 ? 1 : reps === 1 ? 3 : Math.round(ivl * ease);
+    if (g <= 0) { lapses++; reps = 0; ivl = 0; ease = Math.max(1.3, ease - 0.2); due = t + 10 * MIN; }
+    else {
+      if (g === 1) { ivl = reps === 0 ? 1 : Math.max(1, Math.round(ivl * 1.2)); ease = Math.max(1.3, ease - 0.15); }
+      else if (g === 2) ivl = good;
+      else { ivl = Math.max(good + 1, Math.round(good * 1.3)); ease = Math.min(3, ease + 0.15); }
+      reps++; due = t + ivl * DAY;
+    }
+    return { ease: Math.round(ease * 100) / 100, ivl: ivl, reps: reps, lapses: lapses, due: due, last: t };
+  }
+
+  /* ---------- merging two copies (other device / db) ---------- */
+  function newer(a, b) { if (!a) return b; if (!b) return a; return (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a; }
+  function mergeMap(a, b) { var out = {}, k; a = a || {}; b = b || {}; for (k in a) out[k] = a[k]; for (k in b) out[k] = newer(out[k], b[k]); return out; }
+  function frac(s, o) { return o ? s / o : -1; }
+  function mergeLQ(a, b) { /* line quizzes: newest wins for the last score, but the best score is the best of both */
+    var out = mergeMap(a, b), k;
+    for (k in out) {
+      var x = (a || {})[k], y = (b || {})[k]; if (!x || !y) continue;
+      var bx = frac(x.best, x.bestOf), by = frac(y.best, y.bestOf), w = by > bx ? y : x, r = {}, f;
+      for (f in out[k]) r[f] = out[k][f];
+      if (w.bestOf) { r.best = w.best; r.bestOf = w.bestOf; }
+      out[k] = r;
+    }
+    return out;
+  }
+  function merge(a, b) { /* two book objects → one; record by record, newest wins */
+    a = fix("x", a); b = fix("x", b);
+    return { v: 1, cards: mergeMap(a.cards, b.cards), st: mergeMap(a.st, b.st), lq: mergeLQ(a.lq, b.lq), quiz: mergeMap(a.quiz, b.quiz),
+      mig: Math.max(a.mig || 0, b.mig || 0), updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0) };
+  }
+  function mergeMeta(a, b) {
+    a = fix("meta", a); b = fix("meta", b);
+    var days = {}, k, f;
+    [a.days, b.days].forEach(function (D) { for (k in D) { var x = D[k] || {}, y = days[k] || (days[k] = {}); for (f in x) y[f] = Math.max(y[f] || 0, x[f] || 0); } });
+    var pos = {}; [a.pos, b.pos].forEach(function (P) { for (k in P) if (!pos[k] || (P[k] && P[k].at > pos[k].at)) pos[k] = P[k]; });
+    var last = !a.last ? b.last : !b.last ? a.last : (b.last.at > a.last.at ? b.last : a.last);
+    return { v: 1, days: days, last: last, pos: pos, books: mergeMap(a.books, b.books), updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0) };
+  }
+
+  /* ---------- streak ---------- */
+  function activity(d) { return d ? (d.s || 0) + (d.r || 0) + (d.q || 0) + (d.m || 0) : 0; }
+  function active(d) { return activity(d) > 0; }
+  function streak(meta, t) { /* consecutive active days ending today (or yesterday, if today has nothing yet) */
+    var days = (meta && meta.days) || {}, k = dayKey(t), n = 0;
+    if (!active(days[k])) k = addDays(k, -1);
+    while (active(days[k])) { n++; k = addDays(k, -1); }
+    return n;
+  }
+
+  /* ---------- the store ---------- */
+  var backend = lsBackend(), cache = {}, subs = [];
+  function emit(key) { subs.slice().forEach(function (f) { try { f(key); } catch (e) {} }); }
+  function get(key) {
+    if (!cache[key]) { var o = null; try { o = backend.load(key); } catch (e) {} cache[key] = fix(key, o && !o.then ? o : null); }
+    return cache[key];
+  }
+  function set(key, obj) { cache[key] = fix(key, obj); try { backend.save(key, cache[key]); } catch (e) {} emit(key); return cache[key]; }
+  function update(key, fn) { var o = get(key); try { fn(o); } catch (e) {} o.updatedAt = now(); return set(key, o); }
+  function subscribe(fn) { subs.push(fn); return function () { subs = subs.filter(function (f) { return f !== fn; }); }; }
+  function remote(key, obj) { /* a copy came from elsewhere: merge it in */
+    if (!obj) return;
+    var mine = get(key);
+    cache[key] = key === "meta" ? mergeMeta(mine, obj) : merge(mine, obj);
+    try { backend.save(key, cache[key]); } catch (e) {}
+    emit(key);
+  }
+  function useBackend(b) { /* swap the backend (e.g. db); merges what it holds with what we have */
+    backend = b; var keys;
+    try { keys = b.list(); } catch (e) { keys = []; }
+    return Promise.resolve(keys).then(function (ks) {
+      var all = {}; (ks || []).concat(Object.keys(cache)).forEach(function (k) { all[k] = 1; });
+      return Promise.all(Object.keys(all).map(function (k) { return Promise.resolve(b.load(k)).then(function (o) { remote(k, o || {}); }, function () {}); }));
+    }).then(function () { if (b.watch) b.watch(remote); });
+  }
+  function books() { /* every book with stored state or a known total */
+    var out = {}, ks = []; try { ks = backend.list(); } catch (e) {}
+    (ks || []).forEach(function (k) { if (k !== "meta" && k.charAt(0) !== "_") out[k] = 1; });
+    Object.keys(get("meta").books).forEach(function (k) { out[k] = 1; });
+    Object.keys(cache).forEach(function (k) { if (k !== "meta") out[k] = 1; });
+    return Object.keys(out);
+  }
+
+  /* ---------- card helpers ---------- */
+  function card(bid, cid) { return get(bid).cards[cid] || null; }
+  function patchCard(bid, cid, fn, t) {
+    t = t == null ? now() : t;
+    var o = get(bid), c = o.cards[cid] || (o.cards[cid] = {});
+    fn(c); c.updatedAt = t; o.updatedAt = t; set(bid, o); return c;
+  }
+  function logDay(field, n, t) { update("meta", function (m) { var k = dayKey(t), d = m.days[k] || (m.days[k] = {}); d[field] = (d[field] || 0) + (n || 1); pruneDays(m, t); }); }
+  function pruneDays(m, t) { var cut = addDays(dayKey(t), -120); for (var k in m.days) if (k < cut) delete m.days[k]; }
+  /* ---------- stations: the progress unit. key = "<topicId>/<stationIndex>" ---------- */
+  function stKey(cid) { var i = String(cid).lastIndexOf("/"); return i > 0 ? String(cid).slice(0, i) : ""; }
+  function isDone(bid, key) { var r = get(bid).st[key]; return !!(r && r.d); }
+  function doneAt(bid, key) { var r = get(bid).st[key]; return r && r.d ? r.d : 0; }
+  function setDone(bid, key, on, t) { /* returns true if it changed. Undo keeps the record (d:0) so a sync knows it is newer */
+    t = t == null ? now() : t;
+    if (isDone(bid, key) === !!on) return false;
+    var o = get(bid); o.st[key] = { d: on ? t : 0, updatedAt: t }; o.updatedAt = t; set(bid, o);
+    if (on) logDay("s", 1, t);
+    return true;
+  }
+  function doneCount(bid, prefix) { /* stations done in a book, or in one line with prefix "<topicId>/" */
+    var st = get(bid).st, n = 0;
+    for (var k in st) if (st[k] && st[k].d && (!prefix || k.indexOf(prefix) === 0)) n++;
+    return n;
+  }
+  /* old data: per-card read records (c.r). Run once per book: a station whose cards were ALL read becomes done
+     (at the time of its last read). groups = [{key, cids:[...]}] from the book's own structure. Never throws. */
+  function migrate(bid, groups) {
+    try {
+      var o = get(bid); if (o.mig) return 0;
+      var n = 0, t = now();
+      (groups || []).forEach(function (g) {
+        if (!g || !g.key || !g.cids || !g.cids.length || o.st[g.key]) return;
+        var last = 0;
+        for (var i = 0; i < g.cids.length; i++) { var c = o.cards[g.cids[i]], r = c && +c.r; if (!r) return; if (r > last) last = r; }
+        o.st[g.key] = { d: last, updatedAt: t }; n++;
+      });
+      o.mig = 1; o.updatedAt = t; set(bid, o);
+      return n;
+    } catch (e) { return 0; }
+  }
+  function setPos(bid, cid, t) {
+    t = t == null ? now() : t;
+    update("meta", function (m) { m.pos[bid] = { cid: cid, at: t }; m.last = { book: bid, cid: cid, at: t }; });
+  }
+  /* title: the card's title, kept on bookmarked/noted cards so the library's «دفتري» can show it */
+  function label(c, h, title) { if (h && !c.h) c.h = h; if (title) c.t = String(title).slice(0, 140); }
+  function toggleMark(bid, cid, h, title) { var on; patchCard(bid, cid, function (c) { c.b = c.b ? 0 : 1; on = c.b; label(c, h, title); }); return on; }
+  function setNote(bid, cid, text, h, title) { patchCard(bid, cid, function (c) { text = String(text || "").trim(); if (text) c.n = text.slice(0, 2000); else delete c.n; label(c, h, title); }); }
+  function gradeQ(bid, cid, qi, g, t) {
+    t = t == null ? now() : t; var fresh = false;
+    patchCard(bid, cid, function (c) { c.q = c.q || {}; fresh = !c.q[qi]; c.q[qi] = schedule(c.q[qi], g, t); }, t);
+    update("meta", function (m) { var d = m.days[dayKey(t)] || (m.days[dayKey(t)] = {}); d.q = (d.q || 0) + 1; if (fresh) d.n = (d.n || 0) + 1; pruneDays(m, t); });
+  }
+  function memorized(bid, cid, qis, h, t) {
+    t = t == null ? now() : t;
+    patchCard(bid, cid, function (c) {
+      c.m = t; if (h && !c.h) c.h = h; c.q = c.q || {};
+      (qis || []).forEach(function (qi) { if (!c.q[qi]) c.q[qi] = schedule(null, 2, t); });
+    }, t);
+    logDay("m", 1, t);
+  }
+  /* the line quiz: last score, and the best one so far */
+  function setLineQuiz(bid, lineId, score, of, t) {
+    t = t == null ? now() : t;
+    update(bid, function (o) {
+      var p = o.lq[lineId] || {}, r = { score: score, of: of, at: t, best: p.best, bestOf: p.bestOf, updatedAt: t };
+      if (!p.bestOf || frac(score, of) > frac(p.best, p.bestOf) || (frac(score, of) === frac(p.best, p.bestOf) && of > p.bestOf)) { r.best = score; r.bestOf = of; }
+      o.lq[lineId] = r;
+    });
+  }
+  function lineQuiz(bid, lineId) { return get(bid).lq[lineId] || null; }
+  /* totals saved when a book opens, so the library can show progress: cards and stations */
+  function setTotal(bid, total, stations) {
+    var m = get("meta"), b = m.books[bid];
+    if (b && b.total === total && (stations == null || b.stations === stations)) return;
+    update("meta", function (m) { var r = { total: total, updatedAt: now() }; if (stations != null) r.stations = stations; else if (b && b.stations != null) r.stations = b.stations; m.books[bid] = r; });
+  }
+  function started(bid) { /* the reader has done something in this book that can bring reviews */
+    var o = get(bid); if (doneCount(bid)) return true;
+    for (var k in o.cards) { var c = o.cards[k]; if (c.m || (c.q && Object.keys(c.q).length)) return true; }
+    return false;
+  }
+  function dropCard(bid, cid) { var o = get(bid); if (o.cards[cid]) { delete o.cards[cid]; o.updatedAt = now(); set(bid, o); } }
+
+  /* questions that are due. qcards = the book's questions file .cards ({cid:[q,...]}).
+     A question joins the schedule once its STATION is marked done (first review the day after), once its card is
+     memorized, or once it was answered in a line quiz (it then has a schedule of its own).
+     Returns {due:[...], fresh:[...]} of {bid,cid,qi,q}; due = scheduled and due now, fresh = never graded yet. */
+  function dueItems(bid, qcards, t) {
+    t = t == null ? now() : t;
+    var o = get(bid), due = [], fresh = [], today = dayKey(t);
+    if (!qcards) return { due: due, fresh: fresh };
+    for (var cid in qcards) {
+      var qs = qcards[cid], c = o.cards[cid]; if (!Array.isArray(qs)) continue;
+      var sd = o.st[stKey(cid)], joined = sd && sd.d ? sd.d : 0;
+      if (!joined && !(c && c.q)) continue;
+      for (var i = 0; i < qs.length; i++) {
+        var st = c && c.q && c.q[i], item = { bid: bid, cid: cid, qi: i, q: qs[i] };
+        if (st) { if (st.due <= t) due.push(item); }
+        else if (joined && dayKey(joined) < today) fresh.push(item);
+      }
+    }
+    due.sort(function (a, b) { return get(a.bid).cards[a.cid].q[a.qi].due - get(b.bid).cards[b.cid].q[b.qi].due; });
+    return { due: due, fresh: fresh };
+  }
+  /* today's session from one or more books' lists: everything due, plus new ones up to the daily cap */
+  function today(lists, t) {
+    var due = [], fresh = [], d = get("meta").days[dayKey(t)] || {}, left = Math.max(0, NEW_PER_DAY - (d.n || 0));
+    (lists || []).forEach(function (l) { due = due.concat(l.due); fresh = fresh.concat(l.fresh); });
+    return due.concat(fresh.slice(0, left));
+  }
+
+  var api = {
+    VERSION: 1, DAY: DAY, NEW_PER_DAY: NEW_PER_DAY,
+    get: get, set: set, update: update, subscribe: subscribe, useBackend: useBackend, remote: remote, books: books,
+    card: card, patchCard: patchCard, setPos: setPos, toggleMark: toggleMark, setNote: setNote,
+    stKey: stKey, isDone: isDone, doneAt: doneAt, setDone: setDone, doneCount: doneCount, migrate: migrate,
+    gradeQ: gradeQ, memorized: memorized, setLineQuiz: setLineQuiz, lineQuiz: lineQuiz, setTotal: setTotal, started: started, dropCard: dropCard,
+    logDay: logDay, dueItems: dueItems, today: today,
+    schedule: schedule, merge: merge, mergeMeta: mergeMeta, streak: streak, activity: activity, dayKey: dayKey, addDays: addDays, hash: hash,
+    _memBackend: memBackend
+  };
+  root.LearnStore = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  try { if (backend.watch) backend.watch(remote); } catch (e) {}
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* LearnReview: the question session (review or line quiz), one question at a time.
+   Shared by the book pages (inlined by lib/build.py) and the library page (copied by lib/learn/sync_index.py).
+   Needs LearnStore. Styles: lib/learn/learn.css (.lrn-modal …).
+   LearnReview.open({items:[{bid,cid,qi,q}], title, mode:"review"|"quiz", context:fn(item)->string,
+                     onDone:fn({n,right,total,finished}), again:fn() (quiz: shows «أعد الاختبار» at the end)})
+   Questions v2 (lib/learn/Q2.md) are all mcq: graded automatically (right → تمام, wrong → نسيت), with blanks in the stem
+   filled after the answer and an optional ayah box above it. The old v1 types (recall, order, cloze, match) still render.
+   Quiz answers also feed the spaced review: a question never scheduled starts its schedule (right → تمام, wrong → نسيت);
+   one already scheduled is graded only when it is due, or when the answer was wrong. */
+(function (root) {
+  "use strict";
+  /* ---------- pure helpers (no DOM; also loaded by test_store.js under node) ----------
+     Questions v2 (lib/learn/Q2.md): every question is mcq. The stem may hold one or two blanks «______»; with two blanks each
+     choice gives the parts in blank order, split by «، ». An optional ayah {k, text, ref} (verified text put in by the build)
+     shows above the stem, exactly as given. */
+  var BLANK = /_{4,}/;
+  function qtype(q) { return q && (q.type || (Array.isArray(q.choices) ? "mcq" : "")); }
+  /* the stem cut at its blanks: ["text", "text", ...]; blanks = pieces − 1 */
+  function stemParts(s) { return String(s == null ? "" : s).split(BLANK); }
+  /* what goes into each of n blanks for a choice: one blank takes the whole choice; two take its «، » parts in order.
+     A choice that does not split into n parts goes whole into the first blank. */
+  function fillParts(choice, n) {
+    choice = String(choice == null ? "" : choice);
+    if (n <= 1) return [choice];
+    var p = choice.split(/\s*،\s+/);
+    if (p.length === n) return p;
+    var out = [choice]; while (out.length < n) out.push("");
+    return out;
+  }
+  function ayahOf(q) { var a = q && q.ayah; return a && typeof a === "object" && typeof a.text === "string" && a.text.trim() ? a : null; }
+  /* is a question usable? (a bad one in a file must never break the session) */
+  function valid(q) {
+    if (!q || typeof q !== "object") return false;
+    switch (qtype(q)) {
+      case "recall": return !!(q.q && q.a);
+      case "mcq": return !!q.q && Array.isArray(q.choices) && q.choices.length >= 2 && typeof q.answer === "number" && q.answer >= 0 && q.answer < q.choices.length &&
+        q.choices.every(function (c) { return typeof c === "string" || typeof c === "number"; });
+      case "order": return Array.isArray(q.items) && q.items.length >= 2;
+      case "cloze": return typeof q.text === "string" && /\{\{[^}]+\}\}/.test(q.text);
+      case "match": return Array.isArray(q.pairs) && q.pairs.length >= 2 && q.pairs.every(function (p) { return Array.isArray(p) && p.length === 2; });
+    }
+    return false;
+  }
+  var PURE = { valid: valid, qtype: qtype, stemParts: stemParts, fillParts: fillParts, ayahOf: ayahOf };
+  if (typeof module !== "undefined" && module.exports) module.exports = PURE;
+  if (root.LearnReview || typeof document === "undefined") return;
+  var AR = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  /* a counted noun in Arabic: forms = [for 1, for 2, plural for 3–10, singular for 0 and 11+] (give them in the case the sentence needs) */
+  function num(n, forms) { return n === 1 ? forms[0] : n === 2 ? forms[1] : AR(n) + " " + (n >= 3 && n <= 10 ? forms[2] : forms[3]); }
+  var CARDS = ["بطاقة واحدة", "بطاقتين", "بطاقات", "بطاقة"], STATIONS = ["محطة واحدة", "محطتين", "محطات", "محطة"],
+    QS = ["سؤالًا واحدًا", "سؤالين", "أسئلة", "سؤالًا"];
+  function esc(s) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function shuffledIdx(n) { var idx = []; for (var i = 0; i < n; i++) idx.push(i); if (n < 2) return idx; var s; do { s = shuffle(idx); } while (s.every(function (v, i) { return v === i; })); return s; }
+  var GRADES = [["نسيت", 0], ["صعب", 1], ["تمام", 2], ["سهل", 3]];
+
+  var openNow = null;
+  function open(opt) {
+    if (openNow) openNow.close();
+    var items = (opt.items || []).filter(function (it) { return valid(it.q); }), quiz = opt.mode === "quiz";
+    var pos = 0, right = 0, done = 0, requeued = {}, lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "lrn-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", opt.title || "مراجعة");
+    m.innerHTML = '<div class="lrn-sheet"><header class="lrn-mh"><b class="lrn-mt"></b><span class="lrn-count"></span>' +
+      '<button type="button" class="lrn-x" aria-label="إغلاق">✕</button></header><div class="lrn-prog"><i></i></div>' +
+      '<div class="lrn-mb" aria-live="polite"></div><footer class="lrn-mf"></footer></div>';
+    document.body.appendChild(m);
+    var body = m.querySelector(".lrn-mb"), foot = m.querySelector(".lrn-mf");
+    m.querySelector(".lrn-mt").textContent = opt.title || (quiz ? "اختبار" : "مراجعة");
+    function close() {
+      if (!m.parentNode) return;
+      m.remove(); openNow = null; document.removeEventListener("keydown", onKey, true);
+      try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+      if (opt.onDone) try { opt.onDone({ n: done, right: right, total: items.length, finished: pos >= items.length }); } catch (e) {}
+    }
+    function onKey(e) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); } }
+    document.addEventListener("keydown", onKey, true);
+    m.querySelector(".lrn-x").onclick = close;
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    openNow = { close: close };
+
+    function btn(label, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "lrn-btn" + (cls ? " " + cls : ""); b.textContent = label; b.onclick = fn; return b; }
+    function focusFirst() { setTimeout(function () { var b = m.querySelector(".lrn-mb button:not([disabled]),.lrn-mf button:not([disabled])"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30); }
+
+    function finish(item, g, ok) { /* g: grade 0..3; ok: counts as right in a quiz */
+      done++; if (ok) right++;
+      if (!quiz) {
+        try { LearnStore.gradeQ(item.bid, item.cid, item.qi, g); } catch (e) {}
+        var key = item.bid + "|" + item.cid + "|" + item.qi;
+        if (g === 0 && !requeued[key]) { requeued[key] = 1; items.push(item); }
+      } else try {
+        var c = LearnStore.card(item.bid, item.cid), st = c && c.q && c.q[item.qi];
+        if (!st || !ok || st.due <= Date.now()) LearnStore.gradeQ(item.bid, item.cid, item.qi, ok ? 2 : 0);
+      } catch (e) {}
+      pos++; show();
+    }
+    function gradeRow(item) {
+      foot.textContent = "";
+      var row = document.createElement("div"); row.className = "lrn-grades";
+      if (quiz) {
+        row.appendChild(btn("لم أعرفها", "g0", function () { finish(item, 0, false); }));
+        row.appendChild(btn("عرفتها", "g2", function () { finish(item, 2, true); }));
+      } else GRADES.forEach(function (gr) { row.appendChild(btn(gr[0], "g" + gr[1], function () { finish(item, gr[1], gr[1] > 0); })); });
+      foot.appendChild(row); focusFirst();
+    }
+    function autoNext(item, ok, rightText) {
+      foot.textContent = "";
+      var p = document.createElement("p"); p.className = "lrn-verdict " + (ok ? "ok" : "bad"); p.textContent = ok ? "✓ أحسنت" : "✗ ليست صحيحة";
+      foot.appendChild(p);
+      if (rightText) { var r = document.createElement("p"); r.className = "lrn-right-t"; r.textContent = "الصواب: " + rightText; foot.appendChild(r); } foot.appendChild(btn("التالي ←", "lrn-main", function () { finish(item, ok ? 2 : 0, ok); })); focusFirst();
+    }
+
+    function show() {
+      body.textContent = ""; foot.textContent = "";
+      var n = items.length;
+      m.querySelector(".lrn-count").textContent = n ? AR(Math.min(pos + 1, n)) + " / " + AR(n) : "";
+      m.querySelector(".lrn-prog i").style.width = (n ? Math.round(pos / n * 100) : 100) + "%";
+      if (pos >= n) return end();
+      var item = items[pos], q = item.q;
+      var ctx = opt.context ? opt.context(item) : "";
+      if (ctx) { var c = document.createElement("p"); c.className = "lrn-ctx"; c.textContent = ctx; body.appendChild(c); }
+      if (ayahOf(q)) ayahBox(ayahOf(q));
+      ({ recall: recall, mcq: mcq, order: order, cloze: cloze, match: match })[qtype(q)](item, q);
+      focusFirst();
+    }
+    function qline(text) { var p = document.createElement("p"); p.className = "lrn-q"; p.innerHTML = esc(text); body.appendChild(p); return p; }
+    /* the ayah above the stem: its verified text exactly as the file gives it (textContent, never parsed or changed),
+       between ornate brackets, in the page's Qur'an font (--f-quran, set by every book page; a serif Arabic font elsewhere) */
+    function ayahBox(a) {
+      var f = document.createElement("figure"); f.className = "lrn-ayah";
+      var t = document.createElement("p"); t.className = "lrn-ayah-t"; t.setAttribute("lang", "ar");
+      var o = document.createElement("span"), x = document.createElement("span"), c = document.createElement("span");
+      o.className = c.className = "lrn-orn"; o.setAttribute("aria-hidden", "true"); c.setAttribute("aria-hidden", "true");
+      o.textContent = "﴿"; x.textContent = a.text; c.textContent = "﴾";
+      t.appendChild(o); t.appendChild(x); t.appendChild(c); f.appendChild(t);
+      if (a.ref) { var r = document.createElement("figcaption"); r.className = "lrn-ayah-ref"; r.textContent = String(a.ref); f.appendChild(r); }
+      body.appendChild(f);
+    }
+    /* a stem with blanks: each «______» becomes an empty underlined slot; returns the slots */
+    function stemLine(text) {
+      var p = document.createElement("p"); p.className = "lrn-q"; body.appendChild(p);
+      var parts = stemParts(text), gaps = [];
+      parts.forEach(function (s, i) {
+        if (i) { var g = document.createElement("span"); g.className = "lrn-gap"; g.setAttribute("role", "img"); g.setAttribute("aria-label", "فراغ"); p.appendChild(g); gaps.push(g); }
+        if (s) p.appendChild(document.createTextNode(plain(s)));
+      });
+      return gaps;
+    }
+    /* fill the slots with the right choice: green when the reader picked it; else the reader's pick struck out beside it */
+    function fillGaps(gaps, right, picked, ok) {
+      var R = fillParts(right, gaps.length), W = ok ? null : fillParts(picked, gaps.length);
+      gaps.forEach(function (g, i) {
+        g.textContent = ""; g.classList.add("filled", ok ? "ok" : "fix"); g.removeAttribute("role");
+        if (W && W[i] && W[i] !== R[i]) { var s = document.createElement("s"); s.className = "lrn-gap-w"; s.textContent = W[i]; g.appendChild(s); g.appendChild(document.createTextNode(" ")); }
+        var b = document.createElement("span"); b.className = "lrn-gap-r"; b.textContent = R[i] || "…"; g.appendChild(b);
+        g.setAttribute("aria-label", (W && W[i] && W[i] !== R[i] ? "اخترت: " + W[i] + "، والصواب: " : "") + (R[i] || ""));
+      });
+    }
+
+    function recall(item, q) {
+      qline(q.q);
+      var a = document.createElement("div"); a.className = "lrn-a"; a.hidden = true; a.innerHTML = esc(q.a); body.appendChild(a);
+      foot.appendChild(btn("أظهر الجواب", "lrn-main", function () { a.hidden = false; gradeRow(item); }));
+    }
+    /* multiple choice, graded automatically: right → تمام, wrong → نسيت (the right choice is shown before «التالي»).
+       The choices are shuffled on screen every time; each button keeps its index in the file (data-ci). */
+    function mcq(item, q) {
+      var gaps = stemLine(q.q);
+      var box = document.createElement("div"); box.className = "lrn-choices"; body.appendChild(box);
+      shuffledIdx(q.choices.length).forEach(function (ci) {
+        var b = btn(plain(q.choices[ci]), "lrn-choice", function () {
+          var ok = ci === q.answer;
+          [].forEach.call(box.children, function (x) { x.disabled = true; if (+x.dataset.ci === q.answer) x.classList.add("ok"); });
+          if (!ok) b.classList.add("bad");
+          if (gaps.length) fillGaps(gaps, plain(q.choices[q.answer]), plain(q.choices[ci]), ok);
+          autoNext(item, ok, ok ? "" : plain(q.choices[q.answer]));
+        });
+        b.dataset.ci = ci; box.appendChild(b);
+      });
+    }
+    function order(item, q) {
+      qline(q.q || "رتّب ما يلي");
+      var ans = document.createElement("ol"); ans.className = "lrn-ans"; body.appendChild(ans);
+      var pool = document.createElement("div"); pool.className = "lrn-pool"; body.appendChild(pool);
+      var picked = [];
+      var hint = document.createElement("p"); hint.className = "lrn-hint"; hint.textContent = "اضغط العناصر بالترتيب الصحيح."; body.insertBefore(hint, ans);
+      function render() {
+        ans.textContent = ""; pool.textContent = "";
+        picked.forEach(function (ii, k) {
+          var li = document.createElement("li"); li.appendChild(btn(plain(q.items[ii]), "lrn-chip on", function () { picked.splice(k, 1); render(); })); ans.appendChild(li);
+        });
+        order0.forEach(function (ii) { if (picked.indexOf(ii) < 0) pool.appendChild(btn(plain(q.items[ii]), "lrn-chip", function () { picked.push(ii); render(); if (picked.length === q.items.length) check(); })); });
+        foot.textContent = "";
+      }
+      function check() {
+        var ok = picked.every(function (ii, k) { return ii === k; });
+        [].forEach.call(ans.querySelectorAll("button"), function (b, k) { b.disabled = true; b.classList.add(picked[k] === k ? "ok" : "bad"); });
+        if (!ok) {
+          var p = document.createElement("p"); p.className = "lrn-hint"; p.textContent = "الترتيب الصحيح:"; body.appendChild(p);
+          var ol = document.createElement("ol"); ol.className = "lrn-ans lrn-right";
+          q.items.forEach(function (x) { var li = document.createElement("li"); li.textContent = plain(x); ol.appendChild(li); }); body.appendChild(ol);
+        }
+        autoNext(item, ok);
+      }
+      var order0 = shuffledIdx(q.items.length);
+      render();
+    }
+    function cloze(item, q) {
+      var p = document.createElement("p"); p.className = "lrn-q lrn-cloze"; body.appendChild(p);
+      var parts = q.text.split(/(\{\{[^}]*\}\})/), blanks = [];
+      parts.forEach(function (s) {
+        var mm = /^\{\{([^}]*)\}\}$/.exec(s);
+        if (!mm) { p.appendChild(document.createTextNode(plain(s))); return; }
+        var b = btn("…………", "lrn-blank", function () { b.textContent = plain(mm[1]); b.classList.add("open"); b.disabled = true; left(); });
+        b.setAttribute("aria-label", "كلمة مخفية: اضغط لإظهارها"); blanks.push(b); p.appendChild(b);
+      });
+      if (q.q) { var qq = document.createElement("p"); qq.className = "lrn-hint"; qq.textContent = plain(q.q); body.insertBefore(qq, p); }
+      else { var h = document.createElement("p"); h.className = "lrn-hint"; h.textContent = "تذكّر الكلمات المخفية، ثم اضغطها لتتأكد."; body.insertBefore(h, p); }
+      function left() { if (blanks.every(function (b) { return b.disabled; })) gradeRow(item); }
+      foot.appendChild(btn("أظهر الكل", "lrn-main", function () { blanks.forEach(function (b) { if (!b.disabled) b.click(); }); }));
+    }
+    function match(item, q) {
+      qline(q.q || "صِل كل عنصر بما يناسبه");
+      var grid = document.createElement("div"); grid.className = "lrn-match"; body.appendChild(grid);
+      var L = document.createElement("div"), R = document.createElement("div"); grid.appendChild(L); grid.appendChild(R);
+      var sel = null, mistakes = 0, matched = 0;
+      shuffledIdx(q.pairs.length).forEach(function (i) {
+        var b = btn(plain(q.pairs[i][0]), "lrn-chip", function () { if (b.disabled) return; if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); });
+        b.dataset.i = i; L.appendChild(b);
+      });
+      shuffledIdx(q.pairs.length).forEach(function (i) {
+        var b = btn(plain(q.pairs[i][1]), "lrn-chip", function () {
+          if (!sel || b.disabled) return;
+          if (+sel.dataset.i === i) {
+            sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel.disabled = b.disabled = true; sel = null;
+            if (++matched === q.pairs.length) autoNext(item, mistakes === 0);
+          } else {
+            mistakes++; var s = sel; [s, b].forEach(function (x) { x.classList.add("bad"); });
+            setTimeout(function () { [s, b].forEach(function (x) { x.classList.remove("bad"); }); }, 650);
+          }
+        });
+        R.appendChild(b);
+      });
+      var h = document.createElement("p"); h.className = "lrn-hint"; h.textContent = "اضغط عنصرًا من العمود الأول، ثم ما يقابله."; body.insertBefore(h, grid);
+    }
+    function plain(s) { var d = document.createElement("div"); d.innerHTML = esc(s); return d.textContent; }
+
+    function end() {
+      m.querySelector(".lrn-count").textContent = "";
+      var box = document.createElement("div"); box.className = "lrn-endbox";
+      var b = document.createElement("b"), p = document.createElement("p");
+      if (!items.length) { b.textContent = "لا أسئلة الآن"; p.textContent = quiz ? "لم تُكتب أسئلة هذا الباب بعد." : "لا شيء مستحق للمراجعة. عُد غدًا."; }
+      else if (quiz) {
+        var pct = right / Math.max(1, done);
+        box.classList.add(pct >= .8 ? "lv-g" : pct >= .5 ? "lv-a" : "lv-r");
+        b.textContent = "نتيجتك " + AR(right) + " من " + AR(done) + " (" + AR(Math.round(pct * 100)) + "٪)";
+        p.textContent = pct >= .8 ? "أحسنت، أتقنت هذا الباب." : pct >= .5 ? "جيد، وتحتاج إلى مراجعة يسيرة." : "أعد قراءة محطات الباب ثم جرّب مرة أخرى.";
+      } else { b.textContent = "انتهت مراجعة اليوم"; p.textContent = "راجعت " + num(done, QS) + ". بارك الله فيك."; }
+      box.appendChild(b); box.appendChild(p); body.appendChild(box);
+      if (quiz && items.length && opt.again) foot.appendChild(btn("أعد الاختبار", "lrn-main", function () { close(); try { opt.again(); } catch (e) {} }));
+      foot.appendChild(btn("إغلاق", quiz && items.length && opt.again ? "" : "lrn-main", close)); focusFirst();
+    }
+    show();
+    return openNow;
+  }
+  root.LearnReview = { open: open, valid: valid, qtype: qtype, stemParts: stemParts, fillParts: fillParts, AR: AR, esc: esc, num: num, CARDS: CARDS, STATIONS: STATIONS, QS: QS };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* The learning dashboard on the library page (lib/index.html, block #dash). Copied there by lib/learn/sync_index.py
+   together with store.js and review.js. Reads the same LearnStore as the books; book names come from the page's BOOKS list. */
+(function () {
+  "use strict";
+  try {
+    var S = window.LearnStore, RV = window.LearnReview, box = document.getElementById("dash");
+    if (!S || !RV || !box) return;
+    var AR = RV.AR, esc = RV.esc;
+    var LIST = []; /* [{id, name, href}] */
+    try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (id) LIST.push({ id: id, name: b.name, href: b.href }); }); } catch (e) {}
+    S.books().forEach(function (id) { if (!LIST.some(function (b) { return b.id === id; })) LIST.push({ id: id, name: id, href: id + ".html" }); });
+    function nameOf(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i].name; return id; }
+    function hrefOf(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i].href; return id + ".html"; }
+
+    /* question files: fetched once per book the reader has started (a station done, a card memorized or quizzed);
+       a missing file just means no questions for that book yet */
+    var Q = {}, pending = {};
+    function loadQ(ids) {
+      return Promise.all(ids.map(function (id) {
+        if (id in Q) return Q[id];
+        if (pending[id]) return pending[id];
+        if (!window.fetch) { Q[id] = null; return null; }
+        return (pending[id] = fetch("learn/q/" + id + ".json", { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { Q[id] = (d && d.cards) || null; }, function () { Q[id] = null; }));
+      }));
+    }
+    function started() { return LIST.filter(function (b) { return S.started(b.id); }).map(function (b) { return b.id; }); }
+    function todayItems() { var ids = started(); return S.today(ids.filter(function (id) { return Q[id]; }).map(function (id) { return S.dueItems(id, Q[id]); })); }
+
+    function notebook() {
+      var out = [];
+      LIST.forEach(function (b) { var cs = S.get(b.id).cards; for (var cid in cs) { var c = cs[cid]; if (c.b || c.n) out.push({ bid: b.id, cid: cid, c: c }); } });
+      out.sort(function (a, b) { return (b.c.updatedAt || 0) - (a.c.updatedAt || 0); });
+      return out;
+    }
+    function heat(meta) {
+      var today = S.dayKey(), cells = "", key, d, n, lv;
+      for (var i = 34; i >= 0; i--) {
+        key = S.addDays(today, -i); d = meta.days[key] || {}; n = S.activity(d);
+        lv = n === 0 ? 0 : n < 5 ? 1 : n < 15 ? 2 : n < 30 ? 3 : 4;
+        var p = key.split("-"), when = new Date(+p[0], +p[1] - 1, +p[2]);
+        var lab; try { lab = when.toLocaleDateString("ar", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { lab = key; }
+        cells += '<i class="h' + lv + (i === 0 ? " today" : "") + '" title="' + esc(lab) + " · " + (n ? "نشاطك: " + AR(n) : "لا نشاط") + '"></i>';
+      }
+      return '<div class="dash-heat" role="img" aria-label="نشاطك في آخر خمسة أسابيع">' + cells + "</div>" +
+        '<div class="dash-key" aria-hidden="true"><span>أقل</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>أكثر</span></div>';
+    }
+    function bar(a, b) { var p = b ? Math.min(100, Math.round(a / b * 100)) : 0; return '<span class="dash-bar"><i style="width:' + p + '%"></i></span>'; }
+
+    function render() {
+      var meta = S.get("meta"), ids = started(), nb = notebook(), days = Object.keys(meta.days).length;
+      if (!ids.length && !nb.length && !days) {
+        box.innerHTML = '<h2 class="dash-t">رحلة التعلّم</h2><p class="dash-empty">لم تبدأ بعد. اختر كتابًا من الرف واقرأ أول محطة فيه، ' +
+          "وستجد هنا تقدّمك، ومراجعة كل يوم، وأيامك المتتالية.</p>";
+        return;
+      }
+      var loaded = ids.every(function (id) { return id in Q; }), due = loaded ? todayItems().length : -1, streak = S.streak(meta);
+      var h = '<h2 class="dash-t">رحلة التعلّم</h2><div class="dash-tiles">';
+      h += '<div class="dash-tile dash-rev"><span class="dash-k">مراجعة اليوم</span><b class="dash-n"' + (due === 0 ? ' aria-label="لا شيء"' : "") + ">" + (due < 0 ? "…" : due === 0 ? "✓" : AR(due)) + "</b>" +
+        (due > 0 ? '<button type="button" class="lrn-btn lrn-main dash-go">ابدأ المراجعة</button>'
+          : '<span class="dash-s">' + (due < 0 ? "نحسب ما يستحق المراجعة…" : "لا شيء مستحق الآن. أتمّ محطة جديدة، وتأتيك أسئلتها غدًا.") + "</span>") + "</div>";
+      h += '<div class="dash-tile"><span class="dash-k">أيام متتالية</span>' + (streak ? '<b class="dash-n">' + AR(streak) + "</b>" : '<b class="dash-n dash-n0">ابدأ اليوم</b>') + heat(meta) + "</div></div>";
+      h += '<h3 class="dash-h">تقدّمك في الكتب</h3><ul class="dash-books">';
+      /* progress counts stations: done ones out of the total the book saved when it last opened */
+      LIST.forEach(function (b) {
+        var d = S.doneCount(b.id), info = meta.books[b.id], tot = info && info.stations;
+        if (!d && !info) return;
+        h += '<li><a href="' + esc(b.href) + '"><span class="dash-bn">' + esc(b.name) + '</span><span class="dash-bc">' +
+          (tot ? "أتممت " + AR(Math.min(d, tot)) + " من " + RV.num(tot, RV.STATIONS) : d ? "أتممت " + RV.num(d, RV.STATIONS) : "لم تُتمّ محطة بعد") + "</span>" +
+          bar(d, tot || 0) + "</a></li>";
+      });
+      var unopened = LIST.filter(function (b) { return !S.doneCount(b.id) && !meta.books[b.id]; });
+      h += "</ul>";
+      if (unopened.length) h += '<p class="dash-s">لم تفتح بعد: ' + unopened.map(function (b) { return esc(b.name); }).join("، ") + ".</p>";
+      h += '<details class="dash-nb"' + (nb.length && nb.length <= 6 ? " open" : "") + '><summary>دفتري <span>(' + AR(nb.length) + ")</span></summary>";
+      if (!nb.length) h += '<p class="dash-s">دفترك فارغ. اضغط ☆ على أي بطاقة لتحفظها هنا، أو ✎ لتكتب ملاحظة.</p>';
+      else {
+        h += "<ul>";
+        nb.forEach(function (it) {
+          h += '<li><a href="' + esc(hrefOf(it.bid)) + "#lrn=" + encodeURIComponent(it.cid) + '"><span class="dash-nt">' + (it.c.b ? "★ " : "✎ ") + esc(it.c.t || "بطاقة") + "</span>" +
+            '<span class="dash-s">' + esc(nameOf(it.bid)) + "</span>" + (it.c.n ? '<span class="dash-note">' + esc(it.c.n) + "</span>" : "") + "</a></li>";
+        });
+        h += "</ul>";
+      }
+      box.innerHTML = h + "</details>";
+      var go = box.querySelector(".dash-go");
+      if (go) go.onclick = function () {
+        RV.open({ items: todayItems(), mode: "review", title: "مراجعة اليوم", context: function (it) { return nameOf(it.bid); }, onDone: render });
+      };
+      if (!loaded) loadQ(ids).then(render);
+    }
+    var t = 0;
+    S.subscribe(function () { clearTimeout(t); t = setTimeout(render, 150); });
+    addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+    render();
+  } catch (e) { try { console.warn("learn dashboard:", e); } catch (_) {} }
+})();
+</script>
+<!-- learn:end -->
+</body></html>
