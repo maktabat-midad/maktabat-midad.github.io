@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap"><title>مدينة الفقه الميسر</title>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"><title>مدينة الفقه الميسر</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16042,10 +16042,157 @@ addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb
 if(window.rough){lastLand=innerWidth/innerHeight>=1.05;drawBook();document.fonts&&document.fonts.ready.then(()=>{if(!busy&&view==="book")drawBook();});}
 try{const p=JSON.parse(sessionStorage.getItem("lib.pos")||"null");if(p&&p.book==="fiqh"&&p.depth>0&&!/[#&]lrn=/.test(location.hash)&&TOPICS[p.T]&&!TOPICS[p.T].locked){if(typeof goGroup==="function"){const P=goGroup(TOPICS[p.T].part);if(p.depth>=2)P.then(()=>goTopic(p.T)).then(()=>{if(p.depth===3&&p.i>=0)openPage(p.i);});}else if(p.v==="book"&&p.depth===1&&p.i>=0&&typeof skyPage==="function")skyPage(p.T,p.i);else{const go=()=>{if(p.depth===2&&p.i>=0)openPage(p.i);},r=goTopic(p.T);if(r&&r.then)r.then(go);else{let n=0;const w=()=>{if(view==="topic"&&!busy)go();else if(n++<50)setTimeout(w,100);};setTimeout(w,150);}}}}catch(e){}
 </script>
+<style id="krfCss">
+/* ===== «كرافت وتيكتات» (client 2026-12-15) ===== */
+body.krf{--kdesk:#C9AD84;--kpaper:#F4ECDD;--kink:#3A2D22;--ksoft:#75624f;--kacc:#A9573A;--kkraft:#C6A579;--kmark:rgba(233,180,90,.5);--kshadow:rgba(60,40,15,.28);
+  --kdeskbg:repeating-linear-gradient(90deg,rgba(90,60,25,.05) 0 2px,transparent 2px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 5px),#C9AD84;
+  background:var(--kdeskbg)!important}
+body.krf.tfG{--tf:"Aref Ruqaa",serif;--tw:700;--tz:1;--th:1}
+body.krf #opLamp,body.krf #bgx,body.krf #grLay{display:none!important}
+body.krf #inside,body.krf #toc{background:var(--kdeskbg)!important}
+body.krf #land{background:transparent!important}
+/* the sheet */
+body.krf #content{box-sizing:border-box;max-width:1060px!important;width:auto!important;margin:12px auto 70px!important;padding:44px 56px 50px!important;background:var(--kpaper)!important;
+  border-radius:6px!important;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 44px var(--kshadow)!important;color:var(--kink);font-family:"Noto Naskh Arabic",Amiri,serif;font-size:17px;line-height:1.95}
+/* chapter head */
+body.krf.bgN #content .hero.op{position:relative;background:none!important;box-shadow:none!important;max-width:none!important;margin:0 0 6px!important;padding:6px 90px 18px!important;border-radius:0!important;text-align:center;color:var(--kink)!important}
+body.krf.bgN #content .hero.op::before{content:"";position:absolute;top:0;left:10px;width:86px;height:86px;margin:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M8%2062C26%2046%2040%2028%2060%208%27%2F%3E%3Cpath%20d%3D%27M20%2050c-7-2-11-8-11-15%207%201%2011%207%2011%2015z%27%2F%3E%3Cpath%20d%3D%27M29%2040c-7-3-10-9-9-16%207%202%2010%208%209%2016z%27%2F%3E%3Cpath%20d%3D%27M38%2030c-6-3-8-9-7-15%206%202%208%208%207%2015z%27%2F%3E%3Cpath%20d%3D%27M26%2047c6-5%2013-5%2019-1-6%205-13%205-19%201z%27%2F%3E%3Cpath%20d%3D%27M35%2037c6-5%2012-5%2018-1-6%205-12%205-18%201z%27%2F%3E%3Cpath%20d%3D%27M44%2027c5-4%2010-4%2015-1-5%204-10%204-15%201z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.krf.bgN #content .hero.op::after{content:"";position:absolute;top:0;right:10px;width:86px;height:86px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M35%208C26%2022%2018%2032%2018%2043a17%2017%200%200%200%2034%200C52%2032%2044%2022%2035%208z%27%2F%3E%3Cpath%20d%3D%27M27%2044a8%208%200%200%200%207%208%27%2F%3E%3Cpath%20d%3D%27M58%2018c-3%205-6%208-6%2012a6%206%200%200%200%2012%200c0-4-3-7-6-12z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.krf #content .hero.op .ktag{display:inline-block;position:relative;background:var(--kkraft);color:#2E2216;font-family:"Aref Ruqaa",serif;font-size:1.05rem;line-height:1.6;padding:1px 26px 1px 16px;border-radius:3px}
+body.krf #content .hero.op .ktag::before{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--kpaper);transform:translateY(-50%)}
+body.krf.bgN #content .hero.op h2{color:var(--kink)!important;font-size:clamp(2.2rem,5vw,3.2rem)!important;margin:.15em 0 0!important;line-height:1.4!important;text-shadow:none!important}
+body.krf.bgN #content .hero.op .tline{color:var(--ksoft)!important;font-family:"Noto Naskh Arabic",Amiri,serif!important;font-size:.9rem;letter-spacing:0;margin:0}
+/* station head */
+body.krf.bgN .opsec{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:none!important;margin:46px 0 4px!important;padding:0 0 0 64px!important;text-align:start!important;background:none!important;box-shadow:none!important;border:0!important;position:relative}
+body.krf.bgN .opsec::after{content:""!important;display:block!important;position:absolute;left:0;top:-4px;width:54px;height:54px;margin:0!important;border:0!important;opacity:1!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M8%2062C26%2046%2040%2028%2060%208%27%2F%3E%3Cpath%20d%3D%27M20%2050c-7-2-11-8-11-15%207%201%2011%207%2011%2015z%27%2F%3E%3Cpath%20d%3D%27M29%2040c-7-3-10-9-9-16%207%202%2010%208%209%2016z%27%2F%3E%3Cpath%20d%3D%27M38%2030c-6-3-8-9-7-15%206%202%208%208%207%2015z%27%2F%3E%3Cpath%20d%3D%27M26%2047c6-5%2013-5%2019-1-6%205-13%205-19%201z%27%2F%3E%3Cpath%20d%3D%27M35%2037c6-5%2012-5%2018-1-6%205-12%205-18%201z%27%2F%3E%3Cpath%20d%3D%27M44%2027c5-4%2010-4%2015-1-5%204-10%204-15%201z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat!important}
+body.krf.bgN .opsec:nth-of-type(even)::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M35%208C26%2022%2018%2032%2018%2043a17%2017%200%200%200%2034%200C52%2032%2044%2022%2035%208z%27%2F%3E%3Cpath%20d%3D%27M27%2044a8%208%200%200%200%207%208%27%2F%3E%3Cpath%20d%3D%27M58%2018c-3%205-6%208-6%2012a6%206%200%200%200%2012%200c0-4-3-7-6-12z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+body.krf.bgN .opsec::before{display:none!important}
+body.krf.bgN .opsec .stn{order:0;display:inline-grid;place-items:center;background:var(--kacc)!important;color:#FFF6EA!important;border:0!important;border-radius:999px;padding:2px 14px 3px;margin:0;font-size:.85rem;letter-spacing:0}
+body.krf.bgN .opsec h2{order:1;position:relative;margin:0!important;color:#2E2216!important;background:var(--kkraft);padding:0 22px 0 30px;border-radius:3px;transform:rotate(-.5deg);font-size:clamp(1.5rem,3.4vw,1.9rem)!important;line-height:1.6!important}
+body.krf.bgN .opsec h2::before{content:"";position:absolute;right:9px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--kpaper);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12);transform:translateY(-50%)}
+body.krf.bgN .opsec .range{order:2;margin:0!important;color:var(--ksoft);opacity:1;font-size:.82rem}
+body.krf.bgN .opsec .intro{order:3;flex:1 1 100%;margin:4px 0 0!important;max-width:none!important;color:var(--ksoft)}
+/* the station's cards with the side column */
+body.krf .krst{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;margin-top:14px}
+body.krf .krcue{position:sticky;top:calc(var(--opbar,120px) + 6px);align-self:start;font-size:.86rem;line-height:1.65;padding-inline-end:14px;border-inline-end:1.5px solid rgba(120,90,60,.25)}
+body.krf .krcue .kch{font-family:"Aref Ruqaa",serif;color:var(--kacc);font-size:1rem;margin-bottom:4px}
+body.krf .krcue ol{margin:0;padding:0;list-style:none;counter-reset:c}body.krf .krcue li{counter-increment:c;margin:4px 0}
+body.krf .krcue a{display:flex;gap:6px;text-decoration:none;color:var(--ksoft)}body.krf .krcue a::before{content:counter(c,arabic-indic) ".";color:var(--kacc);flex:none}
+body.krf .krcue a:hover{color:var(--kink)}
+/* a card */
+body.krf.bgN .inside .stepx,body.krf.bgN.gr .inside .stepx{display:flow-root!important;grid-template-columns:none!important;max-width:none!important;width:auto!important;margin:0!important;padding:8px 0 22px!important;background:none!important;box-shadow:none!important;border:0!important;position:relative;scroll-margin-top:calc(var(--opbar,120px) + 10px)}
+body.krf.bgN .inside .stepx::before,body.krf.bgN .inside .stepx::after{display:none!important}
+body.krf.bgN .inside .stepx+.stepx{border-top:1.5px dashed rgba(120,90,60,.28)!important;padding-top:24px!important}
+body.krf.bgN .inside .stepx .pic,body.krf.bgN .inside .stepx .pic.rz{float:left;position:relative;width:44%!important;max-width:none!important;height:auto!important;aspect-ratio:auto!important;margin:4px 0 12px 22px!important;padding:8px 8px 10px;background:#FBF6EC!important;box-shadow:0 6px 16px var(--kshadow)!important;transform:rotate(-1.2deg);overflow:visible!important;border-radius:0!important}
+body.krf.bgN .inside .stepx:nth-child(even) .pic{transform:rotate(1deg)}
+body.krf.bgN .inside .stepx .pic::after{display:none!important}
+body.krf.bgN .inside .stepx .pic::before{content:""!important;display:block!important;position:absolute;top:-11px;left:50%;right:auto;bottom:auto;inset:auto;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg);background:var(--kkraft)!important;opacity:.92!important;z-index:2;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important}
+body.krf.bgN .inside .stepx .pic canvas,body.krf.bgN .inside .stepx .pic img,body.krf.bgN .inside .stepx .pic svg[data-vig],
+body.krf.bgN .inside .stepx .pic img.rzimg{display:block;position:static!important;width:100%!important;height:auto!important;aspect-ratio:9/5!important;object-fit:cover;border-radius:0!important;box-shadow:none!important;margin:0!important;transform:none!important}
+body.krf.bgN .inside .stepx .sign{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;text-align:start!important;color:var(--kink)}
+body.krf.bgN .inside .stepx .sign .sh{display:flex!important;align-items:center;gap:8px;justify-content:flex-start!important;margin:0 0 4px}
+body.krf.bgN .inside .stepx .sign .num{display:inline-grid!important;place-items:center;flex:none;width:28px!important;height:28px!important;border-radius:50%!important;background:var(--kkraft)!important;color:#2E2216!important;border:0!important;font-family:"Aref Ruqaa",serif;font-size:1rem!important;line-height:1}
+body.krf.bgN[class*="tf"] .inside .stepx .sign h3{font-family:"Noto Naskh Arabic",Amiri,serif!important;font-weight:700!important;zoom:1;color:var(--kacc)!important;font-size:1.3rem!important;margin:0!important;line-height:1.5!important;text-align:start}
+body.krf.bgN .inside .stepx .sign .sh .pg{display:none!important}
+body.krf.bgN .inside .stepx .sign>p,body.krf.bgN .inside .stepx .fawa>p{margin:0 0 6px;color:var(--kink);text-align:start;font-size:17px;line-height:1.95}
+body.krf.bgN .inside .stepx .sign .opsrc{display:block!important;text-align:left;font-size:.72rem!important;color:var(--ksoft)!important;margin:6px 0 0!important;letter-spacing:0}
+/* evidence: index cards */
+body.krf .inside .stepx .qband{display:flow-root;position:relative;margin:12px 0!important;padding:42px 16px 10px!important;background:#FCF8F0!important;border:0!important;border-top:4px solid var(--kacc)!important;border-radius:2px!important;box-shadow:0 3px 10px var(--kshadow)!important;text-align:start!important;color:var(--kink)}
+body.krf .inside .stepx .qband::before{content:"الدليل من القرآن";position:absolute;top:8px;right:14px;padding-right:36px;line-height:28px;font-family:"Aref Ruqaa",serif;font-size:1rem;color:var(--kacc);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%2714%27%20fill%3D%27%23C6A579%27%2F%3E%3Cg%20transform%3D%27translate%284.5%204.5%29%20scale%28.8%29%27%20fill%3D%27none%27%20stroke%3D%27%232E2216%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%205.5c3-1.2%206-1%209%201%203-2%206-2.2%209-1v13c-3-1.2-6-1-9%201-3-2-6-2.2-9-1z%27%2F%3E%3Cpath%20d%3D%27M12%206.5v13%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center/28px 28px no-repeat}
+body.krf .inside .stepx .qband.hadith{border-top-color:#C08A2E!important}
+body.krf .inside .stepx .qband.hadith::before{content:"الدليل من السنة";color:#9A6B1C;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%2714%27%20fill%3D%27%23C6A579%27%2F%3E%3Cg%20transform%3D%27translate%284.5%204.5%29%20scale%28.8%29%27%20fill%3D%27none%27%20stroke%3D%27%232E2216%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%207c-3%201-5%203.2-5%207v3h5v-5H7.2c.2-1.8%201.2-2.9%202.8-3.6z%27%2F%3E%3Cpath%20d%3D%27M19%207c-3%201-5%203.2-5%207v3h5v-5h-2.8c.2-1.8%201.2-2.9%202.8-3.6z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+body.krf .inside .stepx .qband .hl{background:none!important;color:inherit}
+body.krf .inside .stepx .qband .n{color:var(--kacc)}
+body.krf .inside .stepx .qband .src{display:block;margin-top:2px;font-size:.78rem!important;color:var(--ksoft)!important;white-space:normal!important;font-family:"Noto Naskh Arabic",serif}
+/* lists */
+body.krf .inside .stepx ul.chips{list-style:none!important;display:block!important;padding:0!important;margin:10px 0!important;counter-reset:kq;columns:auto!important}
+body.krf .inside .stepx ul.chips li{counter-increment:kq;display:flex!important;gap:10px;align-items:flex-start;margin:6px 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--kink);font-size:inherit!important;line-height:1.85;text-align:start}
+body.krf .inside .stepx ul.chips li::before{content:counter(kq,arabic-indic);flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:2px;background:var(--kkraft);color:#2E2216;border-radius:3px;font-family:"Aref Ruqaa",serif;line-height:1}
+body.krf .inside .stepx ul.chips:has(>li>b:first-child){position:relative;padding:42px 16px 10px!important;background:#FCF8F0!important;border-top:4px solid var(--kacc);box-shadow:0 3px 10px var(--kshadow);border-radius:2px}
+body.krf .inside .stepx ul.chips:has(>li>b:first-child)::before{content:"معاني الكلمات";position:absolute;top:8px;right:14px;padding-right:36px;line-height:28px;font-family:"Aref Ruqaa",serif;color:var(--kacc);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%2714%27%20fill%3D%27%23C6A579%27%2F%3E%3Cg%20transform%3D%27translate%284.5%204.5%29%20scale%28.8%29%27%20fill%3D%27none%27%20stroke%3D%27%232E2216%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2012V4h8l10%2010-8%208z%27%2F%3E%3Ccircle%20cx%3D%277.5%27%20cy%3D%278.5%27%20r%3D%271.4%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center/28px 28px no-repeat}
+body.krf .inside .stepx ul.chips:has(>li>b:first-child) li::before{display:none}
+body.krf .inside .stepx ul.chips li b{background:linear-gradient(transparent 58%,var(--kmark) 58%);flex:none}
+body.krf .inside .stepx .qw{background:#FCF8F0;border-top:4px solid var(--kacc);box-shadow:0 3px 10px var(--kshadow);padding:8px 16px;margin:12px 0}
+body.krf .inside .stepx details.more summary{color:var(--kacc);cursor:pointer}
+body.krf .inside .stepx .xfer{background:var(--kkraft)!important;color:#2E2216!important;border:0!important;border-radius:3px!important}
+/* «دليل آخر» under the card, «تنبيه» a sticky note */
+body.krf.bgN .inside .stepx .fawa{display:flow-root;clear:none;margin:16px 0 6px!important;padding:2px 16px 4px 0!important;border:0!important;border-inline-start:3px solid var(--kkraft)!important;background:none!important;box-shadow:none!important;border-radius:0!important;text-align:start!important;transform:none!important}
+body.krf.bgN .inside .stepx .fawa .ftag{display:inline-block;position:static;padding:0 36px 0 0;line-height:28px;font-family:"Aref Ruqaa",serif;font-size:1rem;color:#7A5A3A;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%2714%27%20fill%3D%27%23C6A579%27%2F%3E%3Cg%20transform%3D%27translate%284.5%204.5%29%20scale%28.8%29%27%20fill%3D%27none%27%20stroke%3D%27%232E2216%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%2012H5M11%206l-6%206%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center/28px 28px no-repeat!important;border:0;border-radius:0;transform:none}
+body.krf.bgN .inside .stepx .fawa .sh .num{display:none!important}
+body.krf.bgN[class*="tf"] .inside .stepx .fawa h3{font-size:1.12rem!important;color:#7A5A3A!important}
+body.krf.bgN .inside .stepx .fawa .opsrc{display:block!important}
+body.krf.bgN .inside .stepx .fawa.warn{background:#F2D98A!important;border:0!important;padding:12px 16px 10px!important;box-shadow:3px 5px 10px var(--kshadow)!important;transform:rotate(-.6deg)!important;color:#3A2C08}
+body.krf.bgN .inside .stepx .fawa.warn .ftag{color:#5A4210;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%2714%27%20fill%3D%27%23A9573A%27%2F%3E%3Cg%20transform%3D%27translate%284.5%204.5%29%20scale%28.8%29%27%20fill%3D%27none%27%20stroke%3D%27%23FFF6EA%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5l9.5%2017h-19z%27%2F%3E%3Cpath%20d%3D%27M12%2010v5M12%2017.8v.4%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+body.krf.bgN[class*="tf"] .inside .stepx .fawa.warn h3{color:#5A4210!important}
+body.krf .inside .stepx.flash{outline:3px solid var(--kmark);outline-offset:6px}
+/* end of the باب */
+body.krf.bgN .endsign{background:var(--kkraft)!important;color:#2E2216!important;border:0!important;border-radius:3px!important;box-shadow:0 6px 16px var(--kshadow)!important;margin:40px auto 10px!important}
+body.krf .endsign p{color:#2E2216!important}
+body.krf .endsign .go button{background:var(--kpaper)!important;color:var(--kink)!important;border:0!important;border-radius:3px!important;padding:6px 16px!important;font-family:"Noto Naskh Arabic",serif!important;font-size:1rem!important;cursor:pointer}
+body.krf .endsign .go button.next{background:var(--kacc)!important;color:#FFF6EA!important}
+body.krf #content .small{color:var(--ksoft)!important;font-size:.78rem!important;line-height:1.7;margin-top:30px}
+/* the top bar */
+body.krf #inside .bar{background:rgba(201,173,132,.95)!important;backdrop-filter:blur(6px);border:0!important;box-shadow:0 2px 0 rgba(90,60,25,.12)!important;color:#2E2216}
+body.krf #inside .bar *{--c:#A9573A}
+body.krf #inside .metro.op button{background:var(--kkraft)!important;color:#2E2216!important;border:0!important;border-radius:3px!important;font-family:"Aref Ruqaa",serif;font-size:.95rem!important;padding:2px 12px 3px!important;transform:rotate(-1deg)}
+body.krf #inside .metro.op button:nth-child(even){transform:rotate(1deg)}
+body.krf #inside .metro.op button b{color:var(--kacc)!important}
+body.krf #inside .metro.op button.on{background:var(--kpaper)!important;box-shadow:0 2px 0 var(--kacc)}
+body.krf #inside .metro.op button.on b{color:var(--kacc)!important}
+body.krf #opProg{background:rgba(255,255,255,.35)!important}body.krf #opProg i{background:var(--kacc)!important}
+body.krf #opPct{color:#4E3B28!important}
+@media (max-width:760px){
+ body.krf #content{margin:6px 8px 50px!important;padding:26px 16px 36px!important;font-size:16.5px}
+ body.krf.bgN #content .hero.op{padding:4px 40px 14px!important}
+ body.krf.bgN #content .hero.op::before,body.krf.bgN #content .hero.op::after{width:50px;height:50px;left:0}
+ body.krf.bgN #content .hero.op::after{left:auto;right:0}
+ body.krf.bgN .opsec{padding:0!important}body.krf.bgN .opsec::after{display:none!important}
+ body.krf .krst{display:block}body.krf .krcue{display:none}
+ body.krf.bgN .inside .stepx .pic,body.krf.bgN .inside .stepx .pic.rz,body.krf.bgN .inside .stepx:nth-child(even) .pic{float:none;width:auto!important;margin:14px 4px 16px!important}
+}
+/* ===== the front matter ===== */
+body.krf #toc{padding:24px max(12px,env(safe-area-inset-left,0px)) 120px!important}
+body.krf #toc .krhome{max-width:1060px;margin:0 auto;background:var(--kpaper);border-radius:6px;box-shadow:0 18px 44px var(--kshadow);padding:40px 48px 54px;color:var(--kink);font-family:"Noto Naskh Arabic",Amiri,serif}
+body.krf #toc .krttl{position:relative;text-align:center;padding:0 90px}
+body.krf #toc .krttl::before,body.krf #toc .krttl::after{content:"";position:absolute;top:0;width:84px;height:84px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M8%2062C26%2046%2040%2028%2060%208%27%2F%3E%3Cpath%20d%3D%27M20%2050c-7-2-11-8-11-15%207%201%2011%207%2011%2015z%27%2F%3E%3Cpath%20d%3D%27M29%2040c-7-3-10-9-9-16%207%202%2010%208%209%2016z%27%2F%3E%3Cpath%20d%3D%27M38%2030c-6-3-8-9-7-15%206%202%208%208%207%2015z%27%2F%3E%3Cpath%20d%3D%27M26%2047c6-5%2013-5%2019-1-6%205-13%205-19%201z%27%2F%3E%3Cpath%20d%3D%27M35%2037c6-5%2012-5%2018-1-6%205-12%205-18%201z%27%2F%3E%3Cpath%20d%3D%27M44%2027c5-4%2010-4%2015-1-5%204-10%204-15%201z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.krf #toc .krttl::before{left:0}body.krf #toc .krttl::after{right:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2070%2070%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23A9573A%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M35%208C26%2022%2018%2032%2018%2043a17%2017%200%200%200%2034%200C52%2032%2044%2022%2035%208z%27%2F%3E%3Cpath%20d%3D%27M27%2044a8%208%200%200%200%207%208%27%2F%3E%3Cpath%20d%3D%27M58%2018c-3%205-6%208-6%2012a6%206%200%200%200%2012%200c0-4-3-7-6-12z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+body.krf #toc .krttl h1{margin:0;font-family:"Aref Ruqaa",serif!important;font-weight:700!important;zoom:1;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.4;color:var(--kink)}
+body.krf #toc .krttl p{margin:0;color:var(--ksoft)}body.krf #toc .krttl .by{font-size:.9rem}
+body.krf #toc .krttl .note{display:inline-block;margin-top:10px;background:var(--kkraft);color:#2E2216;padding:0 16px;border-radius:3px;font-size:.88rem;transform:rotate(-1deg)}
+body.krf #toc .krcovers{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:28px 0 8px}
+body.krf #toc .cv{position:relative;aspect-ratio:1/1;border:0;border-radius:4px 10px 10px 4px;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;cursor:pointer;font:inherit;
+  background:repeating-linear-gradient(90deg,rgba(80,50,20,.07) 0 2px,transparent 2px 7px),#B8966A;color:#2E2216;box-shadow:inset 7px 0 0 rgba(0,0,0,.08),0 6px 14px var(--kshadow);transition:transform .2s}
+body.krf #toc .cv:hover,body.krf #toc .cv:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+body.krf #toc .cv .lb{width:100%;background:var(--kpaper);color:var(--kink);font-family:"Aref Ruqaa",serif;font-size:1.02rem;line-height:1.5;padding:7px 8px;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+body.krf #toc .cv .n{font-size:.78rem;opacity:.85}
+body.krf #toc .krpart{margin-top:40px;scroll-margin-top:16px}
+body.krf #toc .krpart h2{display:inline-block;position:relative;margin:0 0 14px;font-family:"Aref Ruqaa",serif!important;font-weight:700!important;zoom:1;font-size:1.7rem;line-height:1.6;color:#2E2216;background:var(--kkraft);padding:0 24px 0 32px;border-radius:3px;transform:rotate(-.5deg)}
+body.krf #toc .krpart h2::before{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--kpaper);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12);transform:translateY(-50%)}
+body.krf #toc .krpart h2 small{font-family:"Noto Naskh Arabic",serif;font-size:.55em;font-weight:400;margin-inline-start:8px;opacity:.8}
+body.krf #toc .krgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:22px 18px}
+body.krf #toc .en{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;width:auto;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--kink);text-align:start}
+body.krf #toc .en .th{position:relative;display:block;width:auto!important;height:auto!important;aspect-ratio:9/5;background:#E9DFCB center/cover no-repeat;border:7px solid #FBF6EC;border-bottom-width:9px;box-shadow:0 5px 12px var(--kshadow)!important;border-radius:0!important;transform:rotate(-1deg);transition:transform .2s}
+body.krf #toc .en:nth-child(even) .th{transform:rotate(1deg)}
+body.krf #toc .en .th::before{content:"";position:absolute;top:-14px;left:50%;width:58px;height:16px;transform:translateX(-50%) rotate(-3deg);background:var(--kkraft);opacity:.9}
+body.krf #toc .en:hover .th,body.krf #toc .en:focus-visible .th{transform:rotate(0) translateY(-3px)}
+body.krf #toc .en .nm{display:block;font-family:"Noto Naskh Arabic",Amiri,serif!important;font-weight:700;font-size:1.02rem;line-height:1.55;color:var(--kink)}
+body.krf #toc .en:hover .nm{color:var(--kacc)}
+body.krf #toc .en .pn{display:block;font-size:.76rem;color:var(--ksoft);text-align:start;min-width:0;font-family:"Noto Naskh Arabic",serif}
+body.krf #toc .en .ld{display:none}
+@media (max-width:760px){
+ body.krf #toc{padding:14px 8px 110px!important}
+ body.krf #toc .krhome{padding:26px 14px 36px}
+ body.krf #toc .krttl{padding:0 46px}body.krf #toc .krttl::before,body.krf #toc .krttl::after{width:46px;height:46px}
+ body.krf #toc .krcovers{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ body.krf #toc .cv .lb{font-size:.86rem;padding:5px 4px}
+ body.krf #toc .krgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ body.krf #toc .en .nm{font-size:.92rem}
+}
+</style>
 <script>
 /* ===== one-page companion (sample, 2026-12-07) ===== */
 (function(){
-let OP=false,secObs=null,picObs=null;
+let OP=false,secObs=null,picObs=null;document.body.classList.add("krf");
 function stepHTML(tp,st,i,k){
   return `<section class="stepx" id="s${i}k${k}"><div class="pic"><svg viewBox="0 0 240 170" data-vig="${st.vig}" aria-hidden="true"></svg></div><div class="sign">`+
     `<div class="sh"><span class="num">${AR(k+1)}</span><h3>${st.t}</h3><span class="pg">ص ${st.p}</span></div>`+(st.q?quote(st.q):"")+`<p>${st.body}</p>`+
@@ -16074,7 +16221,7 @@ function openAll(){
   const m=$("metro");m.classList.add("op");m.style.setProperty("--c",tp.col);
   m.innerHTML=tp.stations.map((s,i)=>`<button type="button" data-i="${i}"><b>${AR(i+1)}</b>${s.title}</button>`).join("");
   const nCards=tp.stations.reduce((a,s)=>a+s.steps.filter((x,k)=>!(k&&x.att)).length,0);/* (Fiqh) a card with "att" hangs under the one before it, without its picture */
-  let h=`<header class="hero op"><p class="tline">${PARTS[tp.part].title} · ${AR(tp.stations.length)} محطات · ${AR(nCards)} صورة</p><h2>${tp.title}</h2></header>`;
+  let h=`<header class="hero op"><span class="ktag">${PARTS[tp.part].title.split(" · ")[0]}</span><h2>${tp.title}</h2><p class="tline">${AR(tp.stations.length)} محطات · ${AR(nCards)} صورة</p></header>`;
   tp.stations.forEach((s,i)=>{
     h+=`<div class="opsec" id="op${i}" data-i="${i}" style="--st:${s.col}"><span class="stn">المحطة ${AR(i+1)}</span><h2>${s.title}</h2><p class="range">${s.pages} من الكتاب</p><p class="intro">${s.intro}</p></div>`;
     s.steps.forEach((st,k)=>{h+=stepHTML(tp,st,i,k).replace('<section class="stepx"',`<section style="--st:${s.col};--stw:${s.wash}" class="stepx"`);});});
@@ -16085,6 +16232,7 @@ function openAll(){
   ct.innerHTML=h;ins.scrollTop=0;
   ct.querySelectorAll(".stepx .pic").forEach(p=>{p.classList.add("rz");p.style.setProperty("--ar",((360+330)/200).toFixed(3));});
   tp.stations.forEach((s,i)=>links(i));
+  ct.querySelectorAll(".opsec").forEach(hd=>{const list=[];let n=hd.nextElementSibling;while(n&&n.classList.contains("stepx")){list.push(n);n=n.nextElementSibling;}if(!list.length)return;const box=document.createElement("div");box.className="krst";const cue=document.createElement("aside");cue.className="krcue";const cards=document.createElement("div");cards.className="krcards";hd.after(box);box.append(cue,cards);list.forEach(e=>cards.appendChild(e));cue.innerHTML='<div class="kch">في هذه المحطة</div><ol>'+list.map(e=>{const h3=e.querySelector(".sign>.sh h3");return `<li><a href="#" data-s="${e.id}">${h3?h3.innerHTML:""}</a></li>`;}).join("")+"</ol>";cue.onclick=ev=>{const a=ev.target.closest("a[data-s]");if(!a)return;ev.preventDefault();const x=document.getElementById(a.dataset.s);if(x)x.scrollIntoView({behavior:"smooth",block:"start"});};});
   /* pictures: drawn only when the card comes near the screen */
   if(picObs)picObs.disconnect();
   picObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){picObs.unobserve(e.target);drawPic(e.target);}}),{root:ins,rootMargin:"900px 0px"});
@@ -16467,21 +16615,19 @@ function shelfBuild(){let sh=$("shelf");if(sh)return sh;sh=document.createElemen
 const ORN=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'><g fill='none' stroke='#7A2E1E' stroke-width='1.4'><path d='M6 15H86M154 15H234'/><path d='M86 15l12-11h44l12 11-12 11h-44z' fill='#7A2E1E' fill-opacity='.10'/><circle cx='120' cy='15' r='5'/><path d='M22 9l6 6-6 6-6-6zM218 9l6 6-6 6-6-6z' fill='#7A2E1E' fill-opacity='.35'/></g></svg>`;
 const ORNU=`url("data:image/svg+xml,${encodeURIComponent(ORN)}")`;
 function firstPage(tp){const m=((tp.stations[0]||{}).pages||"").match(/[٠-٩0-9]+/);return m?m[0]:"";}
-function tocBuild(){let tc=$("toc");if(tc)return tc;tc=document.createElement("div");tc.id="toc";$("app").appendChild(tc);document.documentElement.style.setProperty("--orn2",ORNU);
-  let h=`<section class="sp title"><div class="tp"><img class="orn" alt="" src="data:image/svg+xml,${encodeURIComponent(ORN)}"><h1>الفقه الميسر</h1><div class="by">في ضوء الكتاب والسنة</div><div class="by" style="font-size:.95rem;margin-top:8px;opacity:.85">إعداد نخبة من العلماء · تقديم الشيخ صالح بن عبد العزيز آل الشيخ</div><img class="orn" alt="" src="data:image/svg+xml,${encodeURIComponent(ORN)}"></div><div class="tp blank"><div><img class="orn" alt="" src="data:image/svg+xml,${encodeURIComponent(ORN)}"><div class="by" style="margin-top:10px">الفهرس في الصفحات التالية</div></div></div></section>`;
-  /* the contents (Fiqh): columns of about 15 lines, two to a spread; a كتاب that does not fit goes on in the next column under «(تابع)» */
-  const PER=15,cols=[];let col=[],n=0;
-  PARTS.forEach(P=>{const ids=P.ids.filter(id=>TOPICS.some(t=>t.id===id)),name=P.title.split(" · ")[0];if(!ids.length)return;
-    if(n&&n+2+Math.min(3,ids.length)>PER){cols.push(col);col=[];n=0;}
-    col.push({h:name});n+=2;
-    ids.forEach(id=>{if(n>=PER){cols.push(col);col=[{h:name,more:1}];n=2;}col.push({id});n++;});n+=.6;});
-  if(col.length)cols.push(col);
-  const colHTML=c=>`<div class="tcol">`+c.map(x=>x.h?`<div class="ph${x.more?" more":""}">${x.h}${x.more?' <small>(تابع)</small>':""}</div>`:(()=>{const k=TOPICS.findIndex(t=>t.id===x.id),tp=TOPICS[k];return `<button type="button" class="en" data-k="${k}" data-id="${x.id}"><span class="th"></span><span class="nm">${tp.title}</span><span class="ld"></span><span class="pn">${firstPage(tp)}</span></button>`;})()).join("")+`</div>`;
-  for(let s=0;s<cols.length;s+=2){h+=`<section class="sp"><div class="tcols">`+(s===0?`<div class="ph tt">الفهرس</div>`:"")+colHTML(cols[s])+(cols[s+1]?colHTML(cols[s+1]):`<div class="tcol"></div>`)+`</div></section>`;}
-  tc.innerHTML=h;tc.onclick=e=>{const b=e.target.closest(".en");if(b)goTopic(+b.dataset.k);};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const u=thumb(e.target.dataset.id);if(u)e.target.querySelector(".th").style.backgroundImage=`url(${u})`;}),{root:tc,rootMargin:"300px 0px"});
+function tocBuild(){let tc=$("toc");if(tc)return tc;tc=document.createElement("div");tc.id="toc";$("app").appendChild(tc);
+  const nb=n=>n===1?"باب واحد":n===2?"بابان":n<=10?AR(n)+" أبواب":AR(n)+" بابًا";
+  const parts=PARTS.map((P,pi)=>({P,pi,name:P.title.split(" · ")[0],ks:P.ids.map(id=>TOPICS.findIndex(t=>t.id===id)).filter(k=>k>=0)})).filter(x=>x.ks.length);
+  let h=`<section class="krhome"><header class="krttl"><h1>الفقه الميسر</h1><p>في ضوء الكتاب والسنة</p><p class="by">إعداد نخبة من العلماء · تقديم الشيخ صالح بن عبد العزيز آل الشيخ</p><div class="note">${AR(TOPICS.length)} بابًا في ${AR(parts.length)} كتابًا</div></header>`;
+  h+=`<nav class="krcovers">`+parts.map(x=>`<button type="button" class="cv" data-p="${x.pi}"><span class="lb">${x.name}</span><span class="n">${nb(x.ks.length)}</span></button>`).join("")+`</nav>`;
+  parts.forEach(x=>{h+=`<section class="krpart" id="kp${x.pi}"><h2>${x.name}<small>${nb(x.ks.length)}</small></h2><div class="krgrid">`+
+    x.ks.map(k=>{const tp=TOPICS[k];return `<button type="button" class="en" data-k="${k}" data-id="${tp.id}"><span class="th"></span><span class="nm">${tp.title}</span><span class="pn">${(tp.stations[0]||{}).pages||""}</span></button>`;}).join("")+`</div></section>`;});
+  h+=`</section>`;
+  tc.innerHTML=h;tc.onclick=e=>{const c=e.target.closest(".cv");if(c){const s=document.getElementById("kp"+c.dataset.p);if(s)s.scrollIntoView({behavior:"smooth",block:"start"});return;}const b=e.target.closest(".en");if(b)goTopic(+b.dataset.k);};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const u=thumb(e.target.dataset.id);if(u)e.target.querySelector(".th").style.backgroundImage=`url(${u})`;}),{root:tc,rootMargin:"400px 0px"});
   tc.querySelectorAll(".en").forEach(b=>io.observe(b));return tc;}
-function bgBuild(){if(!OP||!BGK)return;const G=bgGeo(),L=bgLayer(G);({A:bgSky,B:bgMap,C:bgMs,D:bgPalms,E:bgThread,F:bgSteps,G:bgDay,H:bgScroll,I:bgStars,J:bgPlace,K:bgGallery,L:bgJournal,M:bgTent,N:bgBook,O:bgPaper})[BGK](G,L);}
+function bgKraft(G,L){L.innerHTML="";L.style.background="transparent";L.style.height="0px";}
+function bgBuild(){if(!OP||!BGK)return;const G=bgGeo(),L=bgLayer(G);({A:bgSky,B:bgMap,C:bgMs,D:bgPalms,E:bgThread,F:bgSteps,G:bgDay,H:bgScroll,I:bgStars,J:bgPlace,K:bgGallery,L:bgJournal,M:bgTent,N:bgKraft,O:bgPaper})[BGK](G,L);}
 let bgT=0;function bgLater(){clearTimeout(bgT);bgT=setTimeout(bgBuild,160);}
 function bgSet(k){BGK=k==="now"?"":k;["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O"].forEach(x=>document.body.classList.toggle("bg"+x,BGK===x));try{localStorage.setItem("opBg",k);}catch(e){}
   const sw=$("lookSw");if(sw)sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.b===k));const L=$("bgx");if(L&&!BGK){L.innerHTML="";}if(BGK==="N")tocBuild();if(OP){try{drawBg();}catch(e){}bgBuild();}}
