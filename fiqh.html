@@ -958,9 +958,8 @@ function reveal(){if(io)io.disconnect();const els=document.querySelectorAll("#ma
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -5% 0px",threshold:.05});
   els.forEach(e=>io.observe(e));}
 (function(){const parts=[];BOOK.forEach(c=>{let g=parts.find(x=>x.p===c.part);if(!g)parts.push(g={p:c.part,cs:[]});g.cs.push(c);});
-  document.getElementById("tabs").innerHTML=BOOK.length<4?BOOK.map((c,k)=>`<a href="#${c.id}" data-v="${c.id}"><b>${AR(k+1)}</b>${esc(c.bab)}</a>`).join("")
-   :`<label class="bsel"><span>الباب:</span><select id="babsel"><option value="fihris">فهرس الكتاب</option>${parts.map(g=>`<optgroup label="${esc(g.p)}">${g.cs.map(c=>`<option value="${c.id}">${esc(c.babno)}: ${esc(c.bab)}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
-  const s=document.getElementById("babsel");if(s)s.onchange=()=>{location.hash=s.value;};})();
+  /* the باب list was removed (client 2026-12-18: the side-menu contents replaces it) */
+  document.getElementById("tabs").innerHTML=BOOK.length<4?BOOK.map((c,k)=>`<a href="#${c.id}" data-v="${c.id}"><b>${AR(k+1)}</b>${esc(c.bab)}</a>`).join(""):"";})();
 const nextPrev=()=>{const i=BOOK.indexOf(CH),a=BOOK[i-1],b=BOOK[i+1];if(!a&&!b)return"";
   return `<nav class="nxt">${a?`<a href="#${a.id}">→ ${esc(a.bab)}</a>`:"<span></span>"}<button type="button" class="nxf" onclick="drawerOpen()">الفهرس</button>${b?`<a href="#${b.id}">${esc(b.bab)} ←</a>`:"<span></span>"}</nav>`;};
 function render(){
