@@ -696,12 +696,101 @@ body.hlmode #main .lf,body.hlmode #main section.st{touch-action:pan-y;-webkit-us
 #hlPop .sw{width:32px;height:32px;border-radius:50%;border:2px solid rgb(0 0 0 / .12);cursor:pointer;padding:0}
 #hlPop .sw.on{outline:3px solid var(--ink);outline-offset:2px}
 #hlPop .tl{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--red);font:700 .82rem/1 "Noto Naskh Arabic",serif;cursor:pointer}
+
+/* ---------- فهرس الكتاب ---------- */
+.fhn{margin:6px 0 0;text-align:center!important;font-weight:700;color:var(--soft)}
+.fhk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0;max-width:640px}
+.fhk a{padding:4px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bar);color:var(--ink);text-decoration:none;font-weight:700;font-size:.82em}
+.fhk a:hover{border-color:var(--red);color:var(--red)}
+.fk .mh{margin-bottom:10px}
+.fbl{list-style:none;margin:0;padding:0}
+.fbl>li{padding:10px 0 8px;border-bottom:1px dashed var(--rule)}
+.fbl>li:last-child{border-bottom:0}
+.fbr{display:flex;align-items:baseline;gap:8px}
+.fbr a{display:flex;gap:10px;align-items:baseline;flex:0 1 auto;min-width:0;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.04em;line-height:1.6}
+.fbr a b{flex:none;color:var(--red);font-weight:700;font-size:.8em}
+.fbr a:hover span{color:var(--red)}
+.fbr>i{flex:1 1 20px;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--rule) 85%,transparent);transform:translateY(-6px)}
+.fbr em,.fms em{flex:none;font-style:normal;color:var(--soft);font-size:.82em;white-space:nowrap}
+.fbl details{margin:4px 0 0}
+.fbl summary{display:inline-block;padding:1px 12px 2px;border-radius:999px;background:color-mix(in srgb,var(--indigo,var(--gold)) 13%,transparent);color:var(--indigo,var(--gold));font-weight:700;font-size:.78em;cursor:pointer;list-style:none;user-select:none}
+.fbl summary::-webkit-details-marker{display:none}
+.fbl summary::after{content:" ▾"}.fbl details[open] summary::after{content:" ▴"}
+.fms{list-style:none;margin:6px 0 4px;padding:0;padding-inline-start:1.2em;border-inline-start:2px solid color-mix(in srgb,var(--indigo,var(--gold)) 30%,transparent)}
+.fms a{display:flex;align-items:baseline;gap:8px;padding:3px 0;text-decoration:none;color:var(--ink);font-size:.9em;line-height:1.6}
+.fms a span{flex:0 1 auto;min-width:0}
+.fms a:hover span{color:var(--red)}
+.fms i{flex:1 1 14px;min-width:12px;border-bottom:1px dotted var(--rule);transform:translateY(-5px)}
+.nxt .nxf{background:var(--paper)}
+#fhBtn{font-weight:700}
+body.fihris #hlBtn{display:none}
+@media (max-width:640px){.fbr>i,.fms i{display:none}.fbr{flex-wrap:wrap;column-gap:10px}.fbr em{margin-inline-start:auto}.fms a{flex-wrap:wrap;column-gap:8px}.fms em{margin-inline-start:auto}}
+
+/* ---------- الفهرس الجانبي ---------- */
+#fhBtn svg{width:15px;height:15px;vertical-align:-3px;margin-inline-end:4px}
+#scrim{position:fixed;inset:0;z-index:69;background:rgb(10 10 20 / .38);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;z-index:70;top:0;bottom:0;inset-inline-start:0;width:min(400px,90vw);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);
+  box-shadow:0 0 40px rgb(0 0 0 / .35);transform:translateX(105%);transition:transform .28s cubic-bezier(.3,.7,.2,1);font-family:"Noto Naskh Arabic",serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#drawer.open{transform:none}
+.dwh{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.dwh b{font:700 1.15rem/1.4 "Aref Ruqaa","Noto Naskh Arabic",serif;color:var(--red)}
+.dwp{flex:1;font-size:.82rem;color:var(--soft);font-weight:700}
+.dwx{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--bar);color:var(--ink);cursor:pointer;font-size:.95rem}
+.dwbar{display:block;height:4px;margin:0 16px 8px;border-radius:4px;background:color-mix(in srgb,var(--rule) 45%,transparent);overflow:hidden}
+.dwbar b,.pb b{display:block;height:100%;background:var(--indigo,var(--gold));border-radius:4px}
+.dwb{flex:1;overflow:auto;padding:4px 10px 24px;overscroll-behavior:contain}
+.dk{border-bottom:1px dashed var(--rule)}
+.dkh{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;padding:11px 8px 9px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:start;font:700 1rem/1.5 "Noto Naskh Arabic",serif}
+.dkh span::before{content:"◂ ";color:var(--soft);font-size:.8em;display:inline-block;transition:transform .2s}
+.dkh[aria-expanded="true"] span::before{transform:rotate(-90deg)}
+.dkh em{font-style:normal;font-size:.78rem;color:var(--soft);align-self:center}
+.dkh .pb{grid-column:1 / -1}
+.pb{display:block;height:3px;border-radius:3px;background:color-mix(in srgb,var(--rule) 40%,transparent);overflow:hidden}
+.dk.done .dkh span{color:var(--indigo,var(--gold))}
+.dbl,.dml{list-style:none;margin:0;padding:0}
+.dbl{padding:0 4px 8px}
+.db{border-radius:10px}
+.db.cur{background:color-mix(in srgb,var(--indigo,var(--gold)) 9%,transparent)}
+.dbr{display:flex;align-items:center;gap:8px;padding:6px 6px}
+.dbr a{flex:1;min-width:0;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.55}
+.dbr a small{display:block;font-size:.72rem;color:var(--red);font-weight:700}
+.db.cur .dbr a{color:var(--indigo,var(--red))}
+.dbr em{font-style:normal;font-size:.74rem;color:var(--soft);white-space:nowrap}
+.ex{width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font-size:.9rem;transition:transform .2s}
+.ex[aria-expanded="true"]{transform:rotate(180deg)}
+.dml{padding:0 0 8px;padding-inline-start:20px;margin-inline-start:16px;border-inline-start:2px solid color-mix(in srgb,var(--indigo,var(--gold)) 25%,transparent)}
+.dm{display:flex;align-items:flex-start;gap:8px;padding:4px 0}
+.dm a{flex:1;text-decoration:none;color:var(--ink);font-size:.86rem;line-height:1.6}
+.dm.done a{color:var(--soft)}
+.ck{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--soft) 55%,transparent);background:transparent;color:transparent;cursor:pointer}
+.ck svg{width:14px;height:14px}
+.ck.on{background:var(--indigo,var(--gold));border-color:var(--indigo,var(--gold));color:#fff}
+.ck.half{border-color:var(--indigo,var(--gold));background:linear-gradient(90deg,transparent 50%,color-mix(in srgb,var(--indigo,var(--gold)) 35%,transparent) 50%)}
+body.night .ck.on{color:var(--paper)}
+/* «قريت المسألة دي» */
+.rdm{display:flex;justify-content:center;margin:16px 0 4px}
+.rdb{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--indigo,var(--gold)) 55%,transparent);background:transparent;color:var(--indigo,var(--gold));font:700 .86rem/1.3 "Noto Naskh Arabic",serif;cursor:pointer}
+.rdb.on{border-style:solid;background:var(--indigo,var(--gold));color:#fff}
+body.night .rdb.on{color:var(--paper)}
+.rdb svg{width:15px;height:15px}
+.rdb.pop{animation:rdpop .4s ease}
+@keyframes rdpop{50%{transform:scale(1.08)}}
+/* the cover */
+.cover .cvp{max-width:320px;margin:10px auto 0;text-align:center!important;font-weight:700;color:var(--indigo,var(--gold));font-size:.9em}
+.cover .cvp .pb{margin-top:6px;height:5px}
+.cvb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.cvgo,.cvfh{display:inline-block;padding:10px 20px;border-radius:999px;font:700 .95rem/1.3 "Noto Naskh Arabic",serif;text-decoration:none;cursor:pointer}
+.cvgo{background:var(--indigo,var(--red));color:#fff;border:0}
+body.night .cvgo{color:var(--paper)}
+.cvfh{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
 </style>
 
 <header class="top"><div class="in">
   <div class="r1">
     <nav class="tabs" id="tabs"></nav>
-    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="hlBtn" aria-pressed="false" title="ظلّل بالقلم أو بصباعك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/></svg>تظليل</button><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
+    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="fhBtn" aria-label="افتح الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>الفهرس</button><button type="button" id="hlBtn" aria-pressed="false" title="ظلّل بالقلم أو بصباعك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/></svg>تظليل</button><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
   </div>
 </div><div class="prog"><i id="prog"></i></div></header>
 <main id="main"></main>
@@ -804,7 +893,7 @@ function A(){const ms=CH.masail;
     <nav class="fh rv">${corners()}<h3>مسائل الباب</h3><ol>${ms.map((M,i)=>!M.title?"":`<li data-i="${i}"><a href="#${CH.id}-s${i+1}"><span class="n">${AR(TN(ms)[i])}</span><span>${esc(splitT(M.title)[1])}</span><i></i><em>${esc(M.pages)}</em></a></li>`).join("")}</ol></nav>`;
   ms.forEach((M,i)=>{const [eb,tt]=splitT(M.title);
     h+=`<section class="st" id="${CH.id}-s${i+1}" data-i="${i%6}"><div class="rv"><span class="cn">${ROSB}<b>${AR(i+1)}</b></span><div class="cart"><svg class="cf" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><polygon class="o" points="0,10 5,0 95,0 100,10 95,20 5,20"/><polygon class="i" points="1.6,10 5.9,1.8 94.1,1.8 98.4,10 94.1,18.2 5.9,18.2"/></svg>${eb?`<span class="eyb">${esc(eb)}</span>`:""}<h2 class="${tt.length<=26?"":tt.length<=48?"m":"l"}">${esc(tt)}</h2></div></div>
-      <p class="pgs">${esc(M.pages)}</p>${M.blocks.map((b,k)=>`<i class="ba" data-b="${i}-${k}"></i>`+(b.t==="p"?`<div class="rv">${blk(b)}</div>`:blk(b))).join("")}</section>`;});
+      <p class="pgs">${esc(M.pages)}</p>${M.blocks.map((b,k)=>`<i class="ba" data-b="${i}-${k}"></i>`+(b.t==="p"?`<div class="rv">${blk(b)}</div>`:blk(b))).join("")}${rdBtn(CH.id,i)}</section>`;});
   h+=`<div class="fin rv">${FLO}<h2>تمّ باب ${esc(CH.bab)}</h2></div>${nextPrev()}</div>`;
   return h;}
 
@@ -845,7 +934,7 @@ function B(){const ms=CH.masail;
     L.push(`<article class="lf" id="${CH.id}-s${i+1}"><div class="rh"><span>${esc(CH.part)}</span><b>${esc(CH.babno)}: ${esc(CH.bab)}</b><span class="pp">${esc(M.pages)}</span></div>
       <div class="tb">${tt?`<h2 class="mh${tt.length>48?" l":""}">${eb?`<small>${esc(eb)}</small>`:""}${esc(tt)}</h2>`:""}${body}${i===ms.length-1?`<p class="end">تمّ باب ${esc(CH.bab)}</p>`:""}</div>
       ${FN.length?`<ol class="fns">${FN.map((s,k)=>`<li><b>(${AR(k+1)})</b><span>${esc(s)}</span></li>`).join("")}</ol>`:""}
-      <div class="cw"><span>${esc(M.pages)}</span><em>${nx?esc(firstWord(nx)):""}</em></div></article>`);});
+      ${rdBtn(CH.id,i)}<div class="cw"><span>${esc(M.pages)}</span><em>${nx?esc(firstWord(nx)):""}</em></div></article>`);});
   const W=L.map(x=>`<div class="lw">${x}</div>`);
   if(paper==="cotton"||paper==="taped")return ch+W.join("");
   if(paper==="border")return ch+`<div class="sheet3">${W.join("")}</div>`;
@@ -870,16 +959,87 @@ function reveal(){if(io)io.disconnect();const els=document.querySelectorAll("#ma
   els.forEach(e=>io.observe(e));}
 (function(){const parts=[];BOOK.forEach(c=>{let g=parts.find(x=>x.p===c.part);if(!g)parts.push(g={p:c.part,cs:[]});g.cs.push(c);});
   document.getElementById("tabs").innerHTML=BOOK.length<4?BOOK.map((c,k)=>`<a href="#${c.id}" data-v="${c.id}"><b>${AR(k+1)}</b>${esc(c.bab)}</a>`).join("")
-   :`<label class="bsel"><span>الباب:</span><select id="babsel">${parts.map(g=>`<optgroup label="${esc(g.p)}">${g.cs.map(c=>`<option value="${c.id}">${esc(c.babno)}: ${esc(c.bab)}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+   :`<label class="bsel"><span>الباب:</span><select id="babsel"><option value="fihris">فهرس الكتاب</option>${parts.map(g=>`<optgroup label="${esc(g.p)}">${g.cs.map(c=>`<option value="${c.id}">${esc(c.babno)}: ${esc(c.bab)}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
   const s=document.getElementById("babsel");if(s)s.onchange=()=>{location.hash=s.value;};})();
 const nextPrev=()=>{const i=BOOK.indexOf(CH),a=BOOK[i-1],b=BOOK[i+1];if(!a&&!b)return"";
-  return `<nav class="nxt">${a?`<a href="#${a.id}">→ ${esc(a.bab)}</a>`:"<span></span>"}${b?`<a href="#${b.id}">${esc(b.bab)} ←</a>`:"<span></span>"}</nav>`;};
+  return `<nav class="nxt">${a?`<a href="#${a.id}">→ ${esc(a.bab)}</a>`:"<span></span>"}<button type="button" class="nxf" onclick="drawerOpen()">الفهرس</button>${b?`<a href="#${b.id}">${esc(b.bab)} ←</a>`:"<span></span>"}</nav>`;};
 function render(){
   document.body.className=(look==="old"?"bk f-"+paper:"va")+(night?" night":"")+(inkOn?" ink":"");
   document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===CH.id));const bs=document.getElementById("babsel");if(bs)bs.value=CH.id;
   const rv=document.getElementById("rev");rv.hidden=!CH.review;if(CH.review)rv.href=CH.review;
   document.getElementById("main").innerHTML=look==="old"?B()+nextPrev():A();document.title=CH.bab+" · الفقه الميسر";
-  reveal();scrollTo(0,0);prog();formInit();if(typeof hlApply==='function')setTimeout(hlApply,0);}
+  reveal();scrollTo(0,0);prog();formInit();if(typeof hlApply==='function')setTimeout(hlApply,0);readMarks();try{localStorage.setItem('fq.last',CH.id);}catch(e){}drawerDraw();}
+
+/* ---------- فهرس الكتاب (2026-12-18): every كتاب with its أبواب and their مسائل, the page the book opens on ---------- */
+const nMas=n=>n===1?"مسألة واحدة":n===2?"مسألتان":`${AR(n)} ${n%100>=3&&n%100<=10?"مسائل":"مسألة"}`;
+function fihrisHTML(){const parts=[];BOOK.forEach(c=>{let g=parts.find(x=>x.p===c.part);if(!g)parts.push(g={p:c.part,cs:[]});g.cs.push(c);});
+  const isM=M=>/^المسألة/.test(M.title||"");const nM=BOOK.reduce((a,c)=>a+c.masail.filter(isM).length,0);const nB=BOOK.filter(c=>c.id!=="k00").length;const nK=parts.filter(g=>g.cs.some(c=>c.id!=="k00")).length;
+  const orn=`<svg class="orn" viewBox="0 0 260 14" aria-hidden="true"><path d="M0 7H100M160 7H260" stroke="currentColor" stroke-width="1"/><path d="M130 0l7 7-7 7-7-7z M112 7l5-4 5 4-5 4z M138 7l5-4 5 4-5 4z" fill="currentColor"/></svg>`;
+  const head=g=>{const k=g.cs.find(c=>c.kitab_head);return k?k.kitab_head.split("\n")[0]:g.p;};
+  const row=c=>{const ms=c.masail.map((M,i)=>[M,i]).filter(([M])=>M.title);
+    return `<li><div class="fbr"><a href="#${c.id}"><b>${esc(c.id==="k00"?"":c.babno)}</b><span>${esc(c.bab)}</span></a><i></i><em>${esc(c.pages)}</em></div>${ms.length?`<details><summary>${nMas(ms.length)}</summary><ol class="fms">${ms.map(([M,i])=>`<li><a href="#${c.id}-s${i+1}"><span>${esc(M.title)}</span><i></i><em>${esc(M.pages)}</em></a></li>`).join("")}</ol></details>`:""}</li>`;};
+  let h=`<div class="lw"><article class="lf tp fh0" id="fihris-top"><div class="tb"><p class="kt">فهرس الكتاب</p><h1>الفقه الميسر</h1><p class="fl">في ضوء الكتاب والسنة</p>${orn}
+    <p class="fhn">${AR(nK)} كتابًا، و${AR(nB)} بابًا، و${nMas(nM)}</p>
+    <nav class="fhk" aria-label="الكتب">${parts.map((g,i)=>`<a href="#fk-${i}">${esc(g.p)}</a>`).join("")}</nav></div></article></div>`;
+  parts.forEach((g,i)=>{h+=`<div class="lw"><article class="lf fk" id="fk-${i}"><div class="tb"><h2 class="mh">${head(g)!==g.p?`<small>${esc(head(g))}</small>`:""}${esc(g.p)}</h2><ol class="fbl">${g.cs.map(row).join("")}</ol></div></article></div>`;});
+  return h;}
+function showFihris(){cur="fihris";document.body.className=(look==="old"?"bk f-"+paper:"va")+(night?" night":"")+(inkOn?" ink":"")+" fihris";
+  const bs=document.getElementById("babsel");if(bs)bs.value="fihris";
+  const rv=document.getElementById("rev");if(rv)rv.hidden=true;
+  document.getElementById("main").innerHTML=coverHTML();document.title="الفقه الميسر";
+  const fb=document.querySelector("#main .cvfh");if(fb)fb.onclick=drawerOpen;
+  reveal();scrollTo(0,0);prog();readMarks();if(typeof edgesSoon==="function")edgesSoon();}
+/* ---------- الفهرس الجانبي وتعليم المقروء (2026-12-18) ----------
+   Read marks on this device: localStorage "fq.read.v1" {bab: [section indexes]}; the last باب opened: "fq.last".
+   Progress counts the titled sections (مسائل) of a باب; a باب with none counts its sections. */
+let RD={};try{RD=JSON.parse(localStorage.getItem("fq.read.v1")||"{}")||{};}catch(e){RD={};}
+const rdSave=()=>{try{localStorage.setItem("fq.read.v1",JSON.stringify(RD));}catch(e){}};
+const secsOf=c=>{const t=c.masail.map((M,i)=>M.title?i:-1).filter(i=>i>=0);return t.length?t:c.masail.map((M,i)=>i);};
+const isRead=(b,i)=>(RD[b]||[]).includes(i);
+function setRead(b,i,on){const a=new Set(RD[b]||[]);on?a.add(i):a.delete(i);RD[b]=[...a].sort((x,y)=>x-y);if(!RD[b].length)delete RD[b];rdSave();}
+const babProg=c=>{const s=secsOf(c);return [s.filter(i=>isRead(c.id,i)).length,s.length];};
+function toggleBab(c){const [d,n]=babProg(c),on=d<n;secsOf(c).forEach(i=>setRead(c.id,i,on));}
+const PARTS=(()=>{const P=[];BOOK.forEach(c=>{let g=P.find(x=>x.p===c.part);if(!g)P.push(g={p:c.part,cs:[]});g.cs.push(c);});return P;})();
+const partProg=g=>g.cs.reduce((a,c)=>{const [d,n]=babProg(c);return [a[0]+d,a[1]+n];},[0,0]);
+const allProg=()=>PARTS.reduce((a,g)=>{const [d,n]=partProg(g);return [a[0]+d,a[1]+n];},[0,0]);
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const openK=new Set(),openB=new Set();
+function drawerHTML(){const [D,N]=allProg();
+  return `<div class="dwh"><b>فهرس الكتاب</b><span class="dwp">قريت ${AR(D)} من ${AR(N)}</span><button type="button" class="dwx" aria-label="اقفل الفهرس">✕</button></div>
+  <i class="dwbar"><b style="width:${N?Math.round(100*D/N):0}%"></b></i>
+  <div class="dwb">${PARTS.map((g,gi)=>{const [d,n]=partProg(g),op=openK.has(gi);
+    return `<section class="dk${d&&d===n?" done":""}"><button type="button" class="dkh" data-k="${gi}" aria-expanded="${op}"><span>${esc(g.p)}</span><em>${AR(d)} من ${AR(n)}</em><i class="pb"><b style="width:${n?Math.round(100*d/n):0}%"></b></i></button>
+    <ol class="dbl"${op?"":" hidden"}>${g.cs.map(c=>{const [bd,bn]=babProg(c),ob=openB.has(c.id),ms=c.masail.map((M,i)=>[M,i]).filter(([M])=>M.title);
+      return `<li class="db${c.id===CH.id&&cur!=="fihris"?" cur":""}${bd&&bd===bn?" done":""}"><div class="dbr"><button type="button" class="ck${bd&&bd===bn?" on":bd?" half":""}" data-bab="${c.id}" aria-label="علّم الباب كله مقروء">${CK}</button>
+        <a href="#${c.id}"><small>${esc(c.id==="k00"?"":c.babno)}</small>${esc(c.bab)}</a><em>${AR(bd)} من ${AR(bn)}</em>${ms.length?`<button type="button" class="ex" data-b="${c.id}" aria-expanded="${ob}" aria-label="مسائل الباب">▾</button>`:""}</div>
+        ${ms.length?`<ol class="dml"${ob?"":" hidden"}>${ms.map(([M,i])=>`<li class="dm${isRead(c.id,i)?" done":""}"><button type="button" class="ck${isRead(c.id,i)?" on":""}" data-bab="${c.id}" data-i="${i}" aria-label="علّم المسألة مقروءة">${CK}</button><a href="#${c.id}-s${i+1}">${esc(M.title)}</a></li>`).join("")}</ol>`:""}</li>`;}).join("")}</ol></section>`;}).join("")}</div>`;}
+function drawerDraw(){const d=document.getElementById("drawer");if(!d)return;const st=d.querySelector(".dwb")?d.querySelector(".dwb").scrollTop:0;d.innerHTML=drawerHTML();const b=d.querySelector(".dwb");if(b)b.scrollTop=st;}
+function drawerOpen(){let d=document.getElementById("drawer");
+  if(!d){d=document.createElement("aside");d.id="drawer";d.setAttribute("aria-label","فهرس الكتاب");document.body.appendChild(d);const s=document.createElement("div");s.id="scrim";document.body.appendChild(s);s.onclick=drawerClose;
+    d.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+      if(t.classList.contains("dwx")){drawerClose();return;}
+      if(t.classList.contains("dkh")){const k=+t.dataset.k;openK.has(k)?openK.delete(k):openK.add(k);drawerDraw();return;}
+      if(t.classList.contains("ex")){const b=t.dataset.b;openB.has(b)?openB.delete(b):openB.add(b);drawerDraw();return;}
+      if(t.classList.contains("ck")){const c=BOOK.find(x=>x.id===t.dataset.bab);if(!c)return;if(t.dataset.i!=null)setRead(c.id,+t.dataset.i,!isRead(c.id,+t.dataset.i));else toggleBab(c);drawerDraw();readMarks();return;}
+      if(t.tagName==="A"){drawerClose();}});}
+  if(cur&&cur!=="fihris"){const gi=PARTS.findIndex(g=>g.cs.includes(CH));if(gi>=0)openK.add(gi);openB.add(CH.id);}
+  drawerDraw();requestAnimationFrame(()=>{d.classList.add("open");document.getElementById("scrim").classList.add("open");});
+  setTimeout(()=>{const c=d.querySelector(".db.cur");if(c)c.scrollIntoView({block:"center"});},60);}
+function drawerClose(){const d=document.getElementById("drawer");if(d)d.classList.remove("open");const s=document.getElementById("scrim");if(s)s.classList.remove("open");}
+addEventListener("keydown",e=>{if(e.key==="Escape")drawerClose();});
+/* the «قريت المسألة دي» button at the end of each مسألة */
+const rdBtn=(b,i)=>`<div class="rdm"><button type="button" class="rdb" data-bab="${b}" data-i="${i}"></button></div>`;
+function readMarks(){document.querySelectorAll("#main .rdb").forEach(x=>{const on=isRead(x.dataset.bab,+x.dataset.i);x.classList.toggle("on",on);x.innerHTML=on?CK+"قريتها":"قريت المسألة دي "+"✓";x.setAttribute("aria-pressed",on);});
+  const p=document.querySelector("#main .cvp");if(p){const [D,N]=allProg();p.innerHTML=`قريت ${AR(D)} من ${AR(N)}<i class="pb"><b style="width:${N?Math.round(100*D/N):0}%"></b></i>`;}}
+document.getElementById("main").addEventListener("click",e=>{const x=e.target.closest(".rdb");if(!x)return;const b=x.dataset.bab,i=+x.dataset.i;setRead(b,i,!isRead(b,i));readMarks();drawerDraw();
+  if(isRead(b,i)){x.classList.add("pop");setTimeout(()=>x.classList.remove("pop"),400);}});
+/* the cover: the book's opening page */
+function coverHTML(){const [D,N]=allProg();let last=null;try{last=BOOK.find(c=>c.id===localStorage.getItem("fq.last"));}catch(e){}
+  const orn=`<svg class="orn" viewBox="0 0 260 14" aria-hidden="true"><path d="M0 7H100M160 7H260" stroke="currentColor" stroke-width="1"/><path d="M130 0l7 7-7 7-7-7z M112 7l5-4 5 4-5 4z M138 7l5-4 5 4-5 4z" fill="currentColor"/></svg>`;
+  const nB=BOOK.filter(c=>c.id!=="k00").length,nK=PARTS.filter(g=>g.cs.some(c=>c.id!=="k00")).length,nM=BOOK.reduce((a,c)=>a+c.masail.filter(M=>/^المسألة/.test(M.title||"")).length,0);
+  return `<div class="lw"><article class="lf tp cover" id="fihris-top"><div class="tb"><p class="kt">إعداد نخبة من العلماء</p><h1>الفقه الميسر</h1><p class="fl">في ضوء الكتاب والسنة</p>${orn}
+    <p class="fhn">${AR(nK)} كتابًا، و${AR(nB)} بابًا، و${nMas(nM)}</p><p class="cvp"></p>
+    <div class="cvb">${last?`<a class="cvgo" href="#${last.id}">كمّل القراءة: ${esc(last.bab)} ←</a>`:`<a class="cvgo" href="#${BOOK[0].id}">ابدأ القراءة ←</a>`}<button type="button" class="cvfh">افتح الفهرس</button></div></div></article></div>`;}
 /* a link from the library search or subject index: #lrn=<bab>/<section>/<block> | s:<bab>/<section> | t:<bab> | g:<كتاب> */
 function goLrn(tg){let m;const show=(el,flash)=>{if(!el)return;setTimeout(()=>{el.scrollIntoView({block:"center"});if(flash){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600);}},60);};
   const open=id=>{const c=BOOK.find(x=>x.id===id);if(!c)return false;if(c.id!==cur){cur=c.id;CH=c;render();}return true;};
@@ -890,6 +1050,7 @@ function goLrn(tg){let m;const show=(el,flash)=>{if(!el)return;setTimeout(()=>{e
     const el=a&&(a.nextElementSibling||a.parentElement);show(el||document.getElementById(m[1]+"-s"+(+m[2]+1)),!!a);}}
 function route(){const h=(location.hash||"").slice(1),v=h.split("-")[0];
   if(h.startsWith("lrn=")){goLrn(decodeURIComponent(h.slice(4)));return;}
+  if(h===""||h==="fihris"||/^fk-\d+$/.test(h)){if(cur!=="fihris")showFihris();if(h.startsWith("fk-")){openK.add(+h.slice(3));drawerOpen();}else scrollTo(0,0);return;}
   const c=BOOK.find(x=>x.id===v)||(cur?null:BOOK[0]);
   if(c&&c.id!==cur){cur=c.id;CH=c;render();}
   if(h.includes("-s")&&!formGoto(h)){const el=document.getElementById(h);if(el)el.scrollIntoView();}}
@@ -945,7 +1106,7 @@ function formGoto(h){if(look!=="old")return false;
   if(paper==="fold"){const a=document.getElementById(h);if(a&&a.closest(".fd"))a.closest(".fd").classList.add("open");}
   return false;}
 document.getElementById("main").addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||look!=="old")return;const h=a.getAttribute("href").slice(1);
-  if(!h.includes("-s"))return;e.preventDefault();try{history.replaceState(null,"","#"+h)}catch(_){}
+  if(!h.includes("-s")||h.split("-")[0]!==cur)return;e.preventDefault();try{history.replaceState(null,"","#"+h)}catch(_){}
   if(!formGoto(h)){const el=document.getElementById(h);if(el)el.scrollIntoView();}});
 addEventListener("keydown",e=>{if(look!=="old"||paper!=="book"||e.target.closest("input,textarea"))return;
   const d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(!d)return;e.preventDefault();bookGo(d);});
@@ -1130,5 +1291,6 @@ document.getElementById("main").addEventListener("click",e=>{if(Date.now()-hlLas
   if(i<0){hlPopClose();return;}e.preventDefault();hlBub(null);hlPop(sec,i);});
 document.addEventListener("pointerdown",e=>{const b=document.getElementById("hlPop");if(b&&!b.hidden&&!b.contains(e.target))hlPopClose();},true);
 addEventListener("scroll",hlPopClose,{passive:true});
+document.getElementById("fhBtn").onclick=drawerOpen;
 lookLabel();applyFs();thmLabel();route();
 </script>
