@@ -785,12 +785,19 @@ body.night .rdb.on{color:var(--paper)}
 .cvgo{background:var(--indigo,var(--red));color:#fff;border:0}
 body.night .cvgo{color:var(--paper)}
 .cvfh{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+
+/* «الفهرس» sits at the far right of the bar (client 2026-12-18) */
+.r1>#fhBtn{order:-1;font:700 .86rem/1 "Noto Naskh Arabic",serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;cursor:pointer}
+.r1>#fhBtn:hover{border-color:var(--gold)}
+.r1>#tabs:empty{display:none}
+.top .in{max-width:none}
 </style>
 
 <header class="top"><div class="in">
   <div class="r1">
+    <button type="button" id="fhBtn" aria-label="افتح الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>الفهرس</button>
     <nav class="tabs" id="tabs"></nav>
-    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="fhBtn" aria-label="افتح الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>الفهرس</button><button type="button" id="hlBtn" aria-pressed="false" title="ظلّل بالقلم أو بصباعك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/></svg>تظليل</button><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
+    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="hlBtn" aria-pressed="false" title="ظلّل بالقلم أو بصباعك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/></svg>تظليل</button><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
   </div>
 </div><div class="prog"><i id="prog"></i></div></header>
 <main id="main"></main>
