@@ -662,12 +662,46 @@ body.ink .g,body.ink .k,body.bk.ink .g,body.bk.ink .k,body.bk.ink.night .g,body.
 .flash{animation:flashb 2.6s ease-out;border-radius:6px}
 .final #look,.final #papers{display:none!important}
 #libLink{font-weight:700}
+/* ---------- reader highlights ---------- */
+:root{--hl-y:rgb(255 226 66 / .55);--hl-g:rgb(132 222 120 / .5);--hl-p:rgb(255 140 190 / .45);--hl-b:rgb(120 196 255 / .5);--hl-o:rgb(255 170 80 / .5)}
+body.night{--hl-y:rgb(255 214 60 / .32);--hl-g:rgb(120 210 110 / .3);--hl-p:rgb(255 130 185 / .3);--hl-b:rgb(110 185 255 / .32);--hl-o:rgb(255 160 70 / .32)}
+::highlight(hl-y){background-color:var(--hl-y)}::highlight(hl-g){background-color:var(--hl-g)}::highlight(hl-p){background-color:var(--hl-p)}
+::highlight(hl-b){background-color:var(--hl-b)}::highlight(hl-o){background-color:var(--hl-o)}::highlight(hl-tmp){background-color:rgb(120 120 120 / .25)}
+mark.uhl{color:inherit;border-radius:2px}mark.c-y{background:var(--hl-y)}mark.c-g{background:var(--hl-g)}mark.c-p{background:var(--hl-p)}mark.c-b{background:var(--hl-b)}mark.c-o{background:var(--hl-o)}
+body.hlmode #main .lf,body.hlmode #main section.st{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:text}
+#hlBtn{position:relative}
+#hlBtn svg{width:15px;height:15px;vertical-align:-3px;margin-inline-end:4px}
+#hlBtn[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-7px;inset-inline-end:-7px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:700 10px/17px system-ui,sans-serif}
+#hlBar,#hlBub{position:fixed;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--bar);border:1px solid var(--rule);box-shadow:0 10px 28px -10px rgb(0 0 0 / .45)}
+#hlBar{left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#hlBar[hidden],#hlBub[hidden]{display:none}
+#hlBar .sw,#hlBub .sw{width:34px;height:34px;border-radius:50%;border:2px solid rgb(0 0 0 / .12);cursor:pointer;padding:0}
+#hlBub .sw{width:30px;height:30px}
+.sw.c-y{background:#FFE24A}.sw.c-g{background:#86DE7A}.sw.c-p{background:#FF95C4}.sw.c-b{background:#7FC6FF}.sw.c-o{background:#FFAE55}
+#hlBar .sw.on{outline:3px solid var(--ink);outline-offset:2px}
+#hlBar .tl,#hlBub .tl{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:700 .82rem/1 "Noto Naskh Arabic",serif;cursor:pointer}
+#hlBar .tl.on{background:var(--ink);color:var(--paper)}
+#hlBar .tl:disabled{opacity:.4}
+#hlBar .tl.x{width:34px;padding:0}
+@media (max-width:420px){#hlBar{gap:6px;padding:7px 8px}#hlBar .sw{width:30px;height:30px}#hlBar .tl{padding:0 9px;font-size:.76rem}}
+
+#hlBar{max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+@media (max-width:640px){#hlBtn{font-size:0;padding-inline:9px}#hlBtn svg{margin:0;width:17px;height:17px}
+  #hlBar{gap:5px;padding:6px 8px;border-radius:22px}#hlBar .sw{width:28px;height:28px}#hlBar .tl{height:30px;padding:0 8px;font-size:.74rem}#hlBar .tl.x{width:30px}}
+
+@media (max-width:640px){.tools{flex-wrap:wrap;row-gap:6px}}
+
+#hlPop{position:fixed;z-index:61;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--bar);border:1px solid var(--rule);box-shadow:0 10px 28px -10px rgb(0 0 0 / .45);max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+#hlPop[hidden]{display:none}
+#hlPop .sw{width:32px;height:32px;border-radius:50%;border:2px solid rgb(0 0 0 / .12);cursor:pointer;padding:0}
+#hlPop .sw.on{outline:3px solid var(--ink);outline-offset:2px}
+#hlPop .tl{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--red);font:700 .82rem/1 "Noto Naskh Arabic",serif;cursor:pointer}
 </style>
 
 <header class="top"><div class="in">
   <div class="r1">
     <nav class="tabs" id="tabs"></nav>
-    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><button type="button" id="ink" aria-pressed="true">التلوين: شغّال</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
+    <div class="tools"><a id="libLink" href="index.html" hidden>↑ المكتبة</a><button type="button" id="hlBtn" aria-pressed="false" title="ظلّل بالقلم أو بصباعك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/></svg>تظليل</button><button type="button" id="fsm" aria-label="تصغير الخط">أ−</button><button type="button" id="fsp" aria-label="تكبير الخط">أ+</button><span class="seg" id="look"><button type="button" data-l="ms">مخطوطة</button><button type="button" data-l="old">ورق قديم</button></span><button type="button" id="thm">ليلي</button><a id="rev" target="_blank" rel="noopener">ورقة المراجعة ↗</a></div>
   </div>
 </div><div class="prog"><i id="prog"></i></div></header>
 <main id="main"></main>
@@ -845,7 +879,7 @@ function render(){
   document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===CH.id));const bs=document.getElementById("babsel");if(bs)bs.value=CH.id;
   const rv=document.getElementById("rev");rv.hidden=!CH.review;if(CH.review)rv.href=CH.review;
   document.getElementById("main").innerHTML=look==="old"?B()+nextPrev():A();document.title=CH.bab+" · الفقه الميسر";
-  reveal();scrollTo(0,0);prog();formInit();}
+  reveal();scrollTo(0,0);prog();formInit();if(typeof hlApply==='function')setTimeout(hlApply,0);}
 /* a link from the library search or subject index: #lrn=<bab>/<section>/<block> | s:<bab>/<section> | t:<bab> | g:<كتاب> */
 function goLrn(tg){let m;const show=(el,flash)=>{if(!el)return;setTimeout(()=>{el.scrollIntoView({block:"center"});if(flash){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600);}},60);};
   const open=id=>{const c=BOOK.find(x=>x.id===id);if(!c)return false;if(c.id!==cur){cur=c.id;CH=c;render();}return true;};
@@ -868,9 +902,9 @@ let fs=+(store.get("rd.fs")||0);
 function applyFs(){document.documentElement.style.setProperty("--fs",fs?(19+fs)+"px":"");if(typeof paper!=="undefined"&&look==="old"&&paper==="book")setTimeout(bookLayout,50);}
 document.getElementById("fsp").onclick=()=>{fs=Math.min(fs+1,5);store.set("rd.fs",fs);applyFs();};
 document.getElementById("fsm").onclick=()=>{fs=Math.max(fs-1,-3);store.set("rd.fs",fs);applyFs();};
-let night=store.get("rd.night")==="1";let inkOn=store.get("rd.ink")!=="0";
-function inkLabel(){const b=document.getElementById("ink");b.textContent=inkOn?"التلوين: شغّال":"التلوين: مقفول";b.setAttribute("aria-pressed",inkOn);b.classList.toggle("on",inkOn);}
-document.getElementById("ink").onclick=()=>{inkOn=!inkOn;store.set("rd.ink",inkOn?"1":"0");document.body.classList.toggle("ink",inkOn);inkLabel();};
+let night=store.get("rd.night")==="1";let inkOn=true;   /* the colouring toggle was removed (client 2026-12-18): the ruling words are always red */
+function inkLabel(){const b=document.getElementById("ink");if(!b)return;b.textContent=inkOn?"التلوين: شغّال":"التلوين: مقفول";b.setAttribute("aria-pressed",inkOn);b.classList.toggle("on",inkOn);}
+if(document.getElementById("ink"))document.getElementById("ink").onclick=()=>{inkOn=!inkOn;store.set("rd.ink",inkOn?"1":"0");document.body.classList.toggle("ink",inkOn);inkLabel();};
 inkLabel();const isDark=()=>night;
 function thmLabel(){document.getElementById("thm").textContent=isDark()?"نهاري":"ليلي";}
 document.getElementById("thm").onclick=()=>{night=!night;store.set("rd.night",night?"1":"0");document.body.classList.toggle("night",night);thmLabel();};
@@ -987,5 +1021,114 @@ let rT=0;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{if(l
 
 function lookLabel(){document.querySelectorAll("#look button").forEach(b=>b.classList.toggle("on",b.dataset.l===look));}
 document.querySelectorAll("#look button").forEach(b=>b.onclick=()=>{if(look===b.dataset.l)return;look=b.dataset.l;store.set("rd.look",look);lookLabel();render();});
+/* ---------- تظليل القارئ (2026-12-18): the reader highlights with a pen or a finger, in a colour they choose ----------
+   Saved on this device (localStorage "fq.hl.v1"): {bab: [{a: section id, s, e: offsets in the section's text, q: the text, c: colour}]}.
+   Drawn with the CSS Custom Highlight API (no change to the page's markup); <mark> spans where the API is missing.
+   In highlight mode a stroke along the line highlights (touch-action: pan-y, so a vertical stroke still scrolls);
+   outside it, an ordinary text selection shows a small colour bubble. */
+const HLC=[["y","أصفر"],["g","أخضر"],["p","وردي"],["b","أزرق"],["o","برتقالي"]];
+const HLK="fq.hl.v1";
+let HL={};try{HL=JSON.parse(localStorage.getItem(HLK)||"{}")||{};}catch(e){HL={};}
+const hlSave=()=>{try{localStorage.setItem(HLK,JSON.stringify(HL));}catch(e){}};
+let hlOn=false,hlColor=store.get("hl.c")||"y",hlErase=false,hlUndo=[];
+const HAS_HL=typeof CSS!=="undefined"&&CSS.highlights&&typeof Highlight==="function";
+const hlSec=el=>el&&el.closest&&el.closest("#main article.lf, #main section.st");
+function hlTexts(sec){const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".mg,.evt,.tag,.cn,svg")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const T=[];let n,o=0;while((n=w.nextNode())){T.push([n,o]);o+=n.data.length;}return {T,len:o,str:T.map(x=>x[0].data).join("")};}
+function hlOffset(sec,node,off){const {T}=hlTexts(sec);for(const [n,o] of T){if(n===node)return o+off;}
+  // the point is on an element: count the text before it
+  const r=document.createRange();r.setStart(sec,0);try{r.setEnd(node,off);}catch(e){return -1;}const pre=r.cloneContents();
+  let c=0;const w=document.createTreeWalker(pre,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(!x.parentElement||!x.parentElement.closest(".mg,.evt,.tag,.cn,svg"))c+=x.data.length;return c;}
+function hlRange(sec,s,e){const {T}=hlTexts(sec);const r=document.createRange();let ok=0;
+  for(const [n,o] of T){const L=n.data.length;if(!(ok&1)&&s<o+L){r.setStart(n,Math.max(0,s-o));ok|=1;}if(!(ok&2)&&e<=o+L){r.setEnd(n,Math.max(0,e-o));ok|=2;break;}}
+  return ok===3?r:null;}
+const isW=ch=>/[ء-ي٠-٩ٱ-ۓ\w]/.test(ch||"");
+function hlSnap(str,s,e){if(s>e)[s,e]=[e,s];while(s>0&&isW(str[s-1]))s--;while(e<str.length&&isW(str[e]))e++;
+  while(s<e&&/\s/.test(str[s]))s++;while(e>s&&/\s/.test(str[e-1]))e--;return [s,e];}
+const BLK="p,li,h1,h2,h3,h4,h5,td,th";
+const blkOf=n=>{const e=n&&(n.nodeType===3?n.parentElement:n);return e&&e.closest&&e.closest(BLK);};
+function blkSpan(sec,b){return [hlOffset(sec,b,0),hlOffset(sec,b,b.childNodes.length)];}
+function caretAt(x,y){if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p&&{n:p.offsetNode,o:p.offset};}
+  if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&{n:r.startContainer,o:r.startOffset};}return null;}
+function hlFind(sec,h){const {str}=hlTexts(sec);if(str.slice(h.s,h.e)===h.q)return [h.s,h.e];const i=str.indexOf(h.q);return i<0?null:[i,i+h.q.length];}
+function hlApply(){
+  if(HAS_HL){HLC.forEach(([c])=>CSS.highlights.delete("hl-"+c));}
+  document.querySelectorAll("#main mark.uhl").forEach(m=>{m.replaceWith(...m.childNodes);});
+  const L=HL[CH.id]||[];const by={};
+  for(const h of L){const sec=document.getElementById(h.a);if(!sec)continue;const f=hlFind(sec,h);if(!f)continue;const r=hlRange(sec,f[0],f[1]);if(r)(by[h.c]=by[h.c]||[]).push(r);}
+  if(HAS_HL){for(const c in by)CSS.highlights.set("hl-"+c,new Highlight(...by[c]));}
+  else{for(const c in by)for(const r of by[c].reverse())hlWrap(r,c);}
+  hlCount();}
+function hlWrap(r,c){const w=document.createTreeWalker(r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,NodeFilter.SHOW_TEXT);const ns=[];let n;
+  while((n=w.nextNode()))if(r.intersectsNode(n))ns.push(n);
+  ns.forEach(n=>{let a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.data.length;if(b<=a)return;
+    if(b<n.data.length)n.splitText(b);const t=a?n.splitText(a):n;const m=document.createElement("mark");m.className="uhl c-"+c;t.parentNode.insertBefore(m,t);m.appendChild(t);});}
+function hlAdd(sec,s,e,c,lim,raw){const {str}=hlTexts(sec);if(raw){if(s>e)[s,e]=[e,s];while(s<e&&/\s/.test(str[s]))s++;while(e>s&&/\s/.test(str[e-1]))e--;}else[s,e]=hlSnap(str,s,e);
+  if(lim){s=Math.max(s,lim[0]);e=Math.min(e,lim[1]);}if(e-s<1)return;
+  const L=HL[CH.id]=HL[CH.id]||[];const before=JSON.stringify(L);
+  // a new stroke replaces the parts of older ones it covers (in this section)
+  const out=[];for(const h of L){if(h.a!==sec.id){out.push(h);continue;}const f=hlFind(sec,h);if(!f){out.push(h);continue;}const [a,b]=f;
+    if(b<=s||a>=e){out.push(h);continue;}
+    if(a<s)out.push({a:h.a,s:a,e:s,q:str.slice(a,s),c:h.c});if(b>e)out.push({a:h.a,s:e,e:b,q:str.slice(e,b),c:h.c});}
+  if(c)out.push({a:sec.id,s,e,q:str.slice(s,e),c});
+  hlUndo.push([CH.id,before]);HL[CH.id]=out;hlSave();hlApply();if(hlOn)hlBar();}
+function hlCount(){const b=document.getElementById("hlBtn");if(b)b.dataset.n=(HL[CH.id]||[]).length||"";}
+/* the stroke */
+let hs=null;
+function hlTmp(sec,s,e,lim){if(!HAS_HL)return;CSS.highlights.delete("hl-tmp");if(!sec)return;const {str}=hlTexts(sec);let [a,b]=hlSnap(str,s,e);if(lim){a=Math.max(a,lim[0]);b=Math.min(b,lim[1]);}const r=hlRange(sec,a,b);if(r)CSS.highlights.set("hl-tmp",new Highlight(r));}
+document.getElementById("main").addEventListener("pointerdown",e=>{if(!hlOn||e.button>0)return;const sec=hlSec(e.target);if(!sec||e.target.closest("a,button"))return;
+  const p=caretAt(e.clientX,e.clientY);if(!p)return;const b=blkOf(p.n);if(!b||!sec.contains(b))return;const o=hlOffset(sec,p.n,p.o);if(o<0)return;hs={sec,s:o,e:o,id:e.pointerId,moved:false,lim:blkSpan(sec,b)};});
+document.getElementById("main").addEventListener("pointermove",e=>{if(!hs||e.pointerId!==hs.id)return;const p=caretAt(e.clientX,e.clientY);if(!p||!hs.sec.contains(p.n))return;
+  let o=hlOffset(hs.sec,p.n,p.o);if(o<0)return;o=Math.max(hs.lim[0],Math.min(hs.lim[1],o));hs.e=o;hs.moved=true;hlTmp(hs.sec,hs.s,hs.e,hs.lim);});
+let hlLastStroke=0;
+const hlEnd=commit=>{if(!hs)return;const h=hs;hs=null;hlTmp(null);if(h.moved)hlLastStroke=Date.now();if(commit&&h.moved&&Math.abs(h.e-h.s)>0)hlAdd(h.sec,h.s,h.e,hlErase?null:hlColor,h.lim);
+  else if(commit&&!h.moved&&hlErase){const {str}=hlTexts(h.sec);const L=HL[CH.id]||[];const hit=L.find(x=>x.a===h.sec.id&&(f=>f&&f[0]<=h.s&&h.s<f[1])(hlFind(h.sec,x)));if(hit){const f=hlFind(h.sec,hit);hlAdd(h.sec,f[0],f[1],null);}}};
+addEventListener("pointerup",e=>{if(hs&&e.pointerId===hs.id)hlEnd(true);});
+addEventListener("pointercancel",e=>{if(hs&&e.pointerId===hs.id)hlEnd(false);});
+/* iPad pencil: keep its stroke from scrolling the page while highlighting */
+document.getElementById("main").addEventListener("touchstart",e=>{if(hlOn&&e.touches[0]&&e.touches[0].touchType==="stylus")e.preventDefault();},{passive:false});
+/* the palette and the button */
+function hlBar(){let bar=document.getElementById("hlBar");if(!bar){bar=document.createElement("div");bar.id="hlBar";bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","أدوات التظليل");document.body.appendChild(bar);}
+  bar.innerHTML=HLC.map(([c,n])=>`<button type="button" class="sw c-${c}${!hlErase&&c===hlColor?" on":""}" data-c="${c}" aria-label="${n}" title="${n}"></button>`).join("")+
+   `<button type="button" class="tl${hlErase?" on":""}" data-x="erase" title="ممحاة">ممحاة</button><button type="button" class="tl" data-x="undo" title="تراجع"${hlUndo.length?"":" disabled"}>تراجع</button><button type="button" class="tl x" data-x="close" aria-label="اقفل التظليل">✕</button>`;
+  bar.hidden=!hlOn;
+  bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.c){hlColor=b.dataset.c;hlErase=false;store.set("hl.c",hlColor);}
+    else if(b.dataset.x==="erase")hlErase=!hlErase;else if(b.dataset.x==="undo"){const u=hlUndo.pop();if(u){HL[u[0]]=JSON.parse(u[1]);hlSave();hlApply();}}
+    else if(b.dataset.x==="close")hlMode(false);hlBar();});}
+function hlMode(on){hlOn=on;document.body.classList.toggle("hlmode",on);const b=document.getElementById("hlBtn");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);}
+  if(on){const s=getSelection();if(s)s.removeAllRanges();}hlBar();hlBub(null);}
+document.getElementById("hlBtn").onclick=()=>hlMode(!hlOn);
+/* outside the mode: select text the usual way, then pick a colour */
+let bubT=0;
+function hlBub(r){let b=document.getElementById("hlBub");if(!r){if(b)b.hidden=true;return;}
+  if(!b){b=document.createElement("div");b.id="hlBub";document.body.appendChild(b);}
+  b.innerHTML=HLC.map(([c,n])=>`<button type="button" class="sw c-${c}" data-c="${c}" aria-label="ظلّل ${n}"></button>`).join("")+`<button type="button" class="tl" data-x="erase" title="شيل التظليل">شيل</button>`;
+  const rc=r.getBoundingClientRect();b.hidden=false;const bw=b.offsetWidth||220;
+  b.style.left=Math.max(8,Math.min(innerWidth-bw-8,rc.left+rc.width/2-bw/2))+"px";b.style.top=(rc.top>70?rc.top-52:rc.bottom+12)+"px";
+  b.querySelectorAll("button").forEach(x=>x.onpointerdown=ev=>{ev.preventDefault();const s=getSelection();if(!s.rangeCount)return;const R=s.getRangeAt(0),sec=hlSec(R.startContainer.parentElement||R.startContainer);if(!sec)return;
+    const a=hlOffset(sec,R.startContainer,R.startOffset),z=sec.contains(R.endContainer)?hlOffset(sec,R.endContainer,R.endOffset):hlTexts(sec).len;
+    hlAdd(sec,a,z,x.dataset.c||null,null,true);s.removeAllRanges();hlBub(null);});}
+document.addEventListener("selectionchange",()=>{clearTimeout(bubT);bubT=setTimeout(()=>{if(hlOn)return;const s=getSelection();
+  if(!s||s.isCollapsed||!s.rangeCount){hlBub(null);return;}const R=s.getRangeAt(0);if(!hlSec(R.startContainer.parentElement)){hlBub(null);return;}hlBub(R);},220);});
+addEventListener("scroll",()=>{const b=document.getElementById("hlBub");if(b&&!b.hidden){const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed)hlBub(s.getRangeAt(0));}},{passive:true});
+
+
+/* tap a highlight: change its colour or remove the whole of it */
+function hlHit(sec,o){const L=HL[CH.id]||[];return L.findIndex(h=>{if(h.a!==sec.id)return false;const f=hlFind(sec,h);return f&&f[0]<=o&&o<f[1];});}
+function hlPop(sec,i){let b=document.getElementById("hlPop");if(!b){b=document.createElement("div");b.id="hlPop";b.setAttribute("role","dialog");b.setAttribute("aria-label","التظليل ده");document.body.appendChild(b);}
+  const h=HL[CH.id][i],f=hlFind(sec,h),r=f&&hlRange(sec,f[0],f[1]);if(!r)return;
+  b.innerHTML=HLC.map(([c,n])=>`<button type="button" class="sw c-${c}${c===h.c?" on":""}" data-c="${c}" aria-label="${n}" title="${n}"></button>`).join("")+`<button type="button" class="tl del" data-x="del">امسح التظليل</button>`;
+  const rc=r.getBoundingClientRect();b.hidden=false;const bw=b.offsetWidth||260;
+  b.style.left=Math.max(8,Math.min(innerWidth-bw-8,rc.left+rc.width/2-bw/2))+"px";b.style.top=(rc.top>80?rc.top-56:rc.bottom+12)+"px";
+  b.querySelectorAll("button").forEach(x=>x.onclick=ev=>{ev.stopPropagation();const L=HL[CH.id];const before=JSON.stringify(L);const k=L.indexOf(h);if(k<0)return;
+    if(x.dataset.c){if(L[k].c===x.dataset.c){hlPopClose();return;}L[k]={...L[k],c:x.dataset.c};}else L.splice(k,1);
+    hlUndo.push([CH.id,before]);hlSave();hlApply();if(hlOn)hlBar();hlPopClose();});}
+function hlPopClose(){const b=document.getElementById("hlPop");if(b)b.hidden=true;}
+document.getElementById("main").addEventListener("click",e=>{if(Date.now()-hlLastStroke<400||(hlOn&&hlErase))return;
+  const s=getSelection();if(s&&!s.isCollapsed)return;const sec=hlSec(e.target);if(!sec||e.target.closest("a,button")){hlPopClose();return;}
+  const p=caretAt(e.clientX,e.clientY);if(!p){hlPopClose();return;}const o=hlOffset(sec,p.n,p.o);const i=o<0?-1:hlHit(sec,o);
+  if(i<0){hlPopClose();return;}e.preventDefault();hlBub(null);hlPop(sec,i);});
+document.addEventListener("pointerdown",e=>{const b=document.getElementById("hlPop");if(b&&!b.hidden&&!b.contains(e.target))hlPopClose();},true);
+addEventListener("scroll",hlPopClose,{passive:true});
 lookLabel();applyFs();thmLabel();route();
 </script>
