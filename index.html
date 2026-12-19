@@ -49,6 +49,10 @@ a.book:focus-visible svg{filter:drop-shadow(0 0 10px var(--gold))}
 .plist{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);flex-wrap:wrap}
 .plate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;min-width:0;max-width:280px;color:inherit;text-decoration:none;
   padding:.5rem 1rem .6rem;border:1.5px solid var(--gold-dim);border-radius:14px 10px 16px 9px;background:#1E2840}
+.book.off{cursor:default}
+.book.off svg{filter:grayscale(.9) brightness(.7);opacity:.6}
+.book .soon{position:absolute;inset-inline:8%;top:42%;padding:5px 0;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1rem;color:#1E2840;background:var(--gold);border-radius:4px;box-shadow:0 4px 12px rgb(0 0 0 / .35);transform:rotate(-6deg);pointer-events:none}
+.plate.off{opacity:.55}
 .plate b{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--gold);line-height:1.35}
 .plate span{font-size:.95rem;color:var(--mist);line-height:1.45}
 .plate:hover{border-color:var(--gold)}
@@ -376,7 +380,7 @@ addEventListener("pageshow",e=>{if(e.persisted){try{sessionStorage.removeItem("l
     var IDS = ["wajiz", "suwar", "sahaba", "nuzha", "fiqh"];
     function books() { /* the library's own list (BOOKS, in its main script), else the five ids */
       var L = [];
-      try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) L.push({ id: id, name: b.name, href: b.href }); }); } catch (e) {}
+      try { BOOKS.forEach(function (b) { if (b.off) return; var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) L.push({ id: id, name: b.name, href: b.href }); }); } catch (e) {}
       return L.length ? L : IDS.map(function (id) { return { id: id, name: id, href: id + ".html" }; });
     }
     var P = {}, failed = {}, loading = null, filter = "all", timer = 0, last = null;
@@ -521,6 +525,7 @@ addEventListener("pageshow",e=>{if(e.persisted){try{sessionStorage.removeItem("l
       (Array.isArray(d.idx[t]) ? d.idx[t] : []).forEach(function (ref) {
         var m = /^([a-z0-9_-]+):(.+)\/(\d+)$/i.exec(String(ref)); if (!m || seen[ref]) return; seen[ref] = 1;
         var b = m[1], line = m[2], s = +m[3], sid = line + "/" + s, e = B[b] || {}, ln = (e.l || {})[line] || [], g = e.g || [];
+        if ((root.LIB_OFF || []).indexOf(b) >= 0) return; /* a book set aside in the library (client 2026-12-19) */
         L.push({ b: b, line: line, s: s, sid: sid, title: String((e.s || {})[sid] || "محطة " + (s + 1)),
           path: [ln[1] >= 0 && g[ln[1]] != null ? String(g[ln[1]]) : "", ln[0] != null ? String(ln[0]) : line].filter(Boolean),
           target: "s:" + sid });
@@ -596,7 +601,7 @@ addEventListener("pageshow",e=>{if(e.persisted){try{sessionStorage.removeItem("l
 
     function books() { /* the library's own list: id → {name, href} */
       var M = {};
-      try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) M[id] = { name: b.name, href: b.href }; }); } catch (e) {}
+      try { BOOKS.forEach(function (b) { if (b.off) return; var id = String(b.href || "").replace(/\.html?$/, ""); if (/^[a-z0-9_-]+$/i.test(id)) M[id] = { name: b.name, href: b.href }; }); } catch (e) {}
       return M;
     }
     function save(o) { try { if (o) sessionStorage.setItem(KEY, JSON.stringify(o)); else sessionStorage.removeItem(KEY); } catch (e) {} }
@@ -973,11 +978,13 @@ function leather(svg,url,face,spine,gold){const g=el("g",{},svg),id="g"+(GID++),
   for(const [x,y] of [[8,8],[254,8],[8,384],[254,384]])el("circle",{cx:x,cy:y,r:2.2,fill:gold},g);
   el("rect",{x:0,y:0,width:262,height:392,rx:4,fill:`url(#${id}h)`},g);}
 const BOOKS=[
-  {sec:"quran",href:"wajiz.html",name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>leather(svg,"covers/wajiz.webp","#1F4A4E","#12302F","#D9B56C")},
-  {sec:"quran",href:"suwar.html",name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>leather(svg,"covers/suwar.webp","#3A1F4A","#26132F","#D9B56C")},
+  {sec:"quran",href:"wajiz.html",off:true,name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>leather(svg,"covers/wajiz.webp","#1F4A4E","#12302F","#D9B56C")},
+  {sec:"quran",href:"suwar.html",off:true,name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>leather(svg,"covers/suwar.webp","#3A1F4A","#26132F","#D9B56C")},
   {sec:"sira",href:"sahaba.html",name:"صور من حياة الصحابة",by:"د. عبد الرحمن رأفت الباشا",stats:"١٠٣ صحابيًا · ١٥٣٠ رسمة",draw:svg=>leather(svg,"covers/sahaba.webp","#1F2550","#141838","#D9B56C")},
-  {sec:"hadith",href:"nuzha.html",name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ٨٩٩ محطة",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
+  {sec:"hadith",href:"nuzha.html",off:true,name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ٨٩٩ محطة",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
   {sec:"fiqh",href:"fiqh.html",name:"الفقه الميسر في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء",stats:"١٠٢ بابًا · ٤٠٩ مسائل",draw:svg=>leather(svg,"covers/fiqh.webp","#5A1E14","#3A120C","#D9B56C")}];
+/* client 2026-12-19: only the two finished books open; the other three wait («معطلين») until we decide what to do with them */
+window.LIB_OFF=BOOKS.filter(b=>b.off).map(b=>b.href.replace(/\.html$/,""));
 /* one labelled shelf per section; a section with more books than fit grows another shelf */
 const SECTIONS=[
   {id:"quran",name:"القرآن وعلومه"},
@@ -1000,10 +1007,12 @@ function build(){
       const row=document.createElement("div");row.className="shelf";wrap.appendChild(row);
       for(let c=0;c<n&&s*n+c<books.length;c++,k++){
         const b=books[s*n+c];let item;
-        if(b){item=document.createElement("a");item.className="book";item.href=b.href;item.setAttribute("aria-label",b.name);item.title=b.name+" · "+b.by;}
+        if(b&&b.off){item=document.createElement("div");item.className="book off";item.setAttribute("aria-label",b.name+" — قريبًا");item.title=b.name+" · قريبًا";}
+        else if(b){item=document.createElement("a");item.className="book";item.href=b.href;item.setAttribute("aria-label",b.name);item.title=b.name+" · "+b.by;}
         else{item=document.createElement("div");item.className="book ph";item.setAttribute("aria-hidden","true");}
         const svg=el("svg",{viewBox:"0 0 300 400","aria-hidden":"true"},item);row.appendChild(item);
         try{b?b.draw(svg):coverBlank(svg,k);}catch(e){}
+        if(b&&b.off){const t=document.createElement("span");t.className="soon";t.textContent="قريبًا";item.appendChild(t);}
       }
     }
     /* the name plates below the case, grouped the same way */
@@ -1011,8 +1020,8 @@ function build(){
       const g=document.createElement("div");g.className="pgroup";nav.appendChild(g);
       const h=document.createElement("h3");h.textContent=sec.name;g.appendChild(h);
       const list=document.createElement("div");list.className="plist";g.appendChild(list);
-      books.forEach(b=>{const a=document.createElement("a");a.className="plate";a.href=b.href;
-        [["b",b.name],["span",b.by],["span",b.stats]].forEach(([tg,tx])=>{const e=document.createElement(tg);e.textContent=tx;a.appendChild(e);});list.appendChild(a);});
+      books.forEach(b=>{const a=document.createElement(b.off?"div":"a");a.className="plate"+(b.off?" off":"");if(!b.off)a.href=b.href;
+        [["b",b.name],["span",b.by],["span",b.off?"قريبًا":b.stats]].forEach(([tg,tx])=>{const e=document.createElement(tg);e.textContent=tx;a.appendChild(e);});list.appendChild(a);});
     }
   });
 }
@@ -1849,6 +1858,7 @@ html.kbd .lrn-modal :focus-visible,html.kbd .lrn-panel :focus-visible,html.kbd .
     var LIST = []; /* [{id, name, href}] */
     try { BOOKS.forEach(function (b) { var id = String(b.href || "").replace(/\.html?$/, ""); if (id) LIST.push({ id: id, name: b.name, href: b.href }); }); } catch (e) {}
     S.books().forEach(function (id) { if (!LIST.some(function (b) { return b.id === id; })) LIST.push({ id: id, name: id, href: id + ".html" }); });
+    LIST = LIST.filter(function (b) { return (window.LIB_OFF || []).indexOf(b.id) < 0; }); /* books set aside (client 2026-12-19) */
     function nameOf(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i].name; return id; }
     function hrefOf(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i].href; return id + ".html"; }
 
