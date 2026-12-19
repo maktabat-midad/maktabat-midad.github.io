@@ -15213,6 +15213,7 @@ window.LEARN_BOOK="wajiz";
       (Array.isArray(d.idx[t]) ? d.idx[t] : []).forEach(function (ref) {
         var m = /^([a-z0-9_-]+):(.+)\/(\d+)$/i.exec(String(ref)); if (!m || seen[ref]) return; seen[ref] = 1;
         var b = m[1], line = m[2], s = +m[3], sid = line + "/" + s, e = B[b] || {}, ln = (e.l || {})[line] || [], g = e.g || [];
+        if ((root.LIB_OFF || []).indexOf(b) >= 0) return; /* a book set aside in the library (client 2026-12-19) */
         L.push({ b: b, line: line, s: s, sid: sid, title: String((e.s || {})[sid] || "محطة " + (s + 1)),
           path: [ln[1] >= 0 && g[ln[1]] != null ? String(g[ln[1]]) : "", ln[0] != null ? String(ln[0]) : line].filter(Boolean),
           target: "s:" + sid });

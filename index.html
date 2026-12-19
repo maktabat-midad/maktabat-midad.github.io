@@ -981,7 +981,7 @@ const BOOKS=[
   {sec:"quran",href:"wajiz.html",off:true,name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>leather(svg,"covers/wajiz.webp","#1F4A4E","#12302F","#D9B56C")},
   {sec:"quran",href:"suwar.html",off:true,name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>leather(svg,"covers/suwar.webp","#3A1F4A","#26132F","#D9B56C")},
   {sec:"sira",href:"sahaba.html",name:"صور من حياة الصحابة",by:"د. عبد الرحمن رأفت الباشا",stats:"١٠٣ صحابيًا · ١٥٣٠ رسمة",draw:svg=>leather(svg,"covers/sahaba.webp","#1F2550","#141838","#D9B56C")},
-  {sec:"hadith",href:"nuzha.html",off:true,name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ٨٩٩ محطة",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
+  {sec:"hadith",href:"nuzha.html",name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ١٨٩٨ حديثًا",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
   {sec:"fiqh",href:"fiqh.html",name:"الفقه الميسر في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء",stats:"١٠٢ بابًا · ٤٠٩ مسائل",draw:svg=>leather(svg,"covers/fiqh.webp","#5A1E14","#3A120C","#D9B56C")}];
 /* client 2026-12-19: only the two finished books open; the other three wait («معطلين») until we decide what to do with them */
 window.LIB_OFF=BOOKS.filter(b=>b.off).map(b=>b.href.replace(/\.html$/,""));
