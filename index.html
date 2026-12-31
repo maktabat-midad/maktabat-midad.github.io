@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Gulzar&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <style>
 /* An old reading hall: a pointed arch with the name, a band of star tiles, and one tall cedar bookcase.
@@ -50,8 +50,8 @@ a.book:focus-visible svg{filter:drop-shadow(0 0 10px var(--gold))}
 .plate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;min-width:0;max-width:280px;color:inherit;text-decoration:none;
   padding:.5rem 1rem .6rem;border:1.5px solid var(--gold-dim);border-radius:14px 10px 16px 9px;background:#1E2840}
 .book.off{cursor:default}
-.book.off svg{filter:grayscale(.9) brightness(.7);opacity:.6}
-.book .soon{position:absolute;inset-inline:8%;top:42%;padding:5px 0;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1rem;color:#1E2840;background:var(--gold);border-radius:4px;box-shadow:0 4px 12px rgb(0 0 0 / .35);transform:rotate(-6deg);pointer-events:none}
+.book.off svg{filter:grayscale(.9) brightness(.85);opacity:.75}
+.book .soon{position:absolute;inset-inline:8%;top:67%;padding:5px 0;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1rem;color:#1E2840;background:var(--gold);border-radius:4px;box-shadow:0 4px 12px rgb(0 0 0 / .35);transform:rotate(-6deg);pointer-events:none}
 .plate.off{opacity:.55}
 .plate b{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--gold);line-height:1.35}
 .plate span{font-size:.95rem;color:var(--mist);line-height:1.45}
@@ -962,29 +962,138 @@ function coverBlank(svg,k){
   else if(m===1){g.appendChild(r.circle(132,196,96,O({stroke:gold,strokeWidth:1.8,roughness:.6})));for(let j=0;j<8;j++){const a=j*Math.PI/4;g.appendChild(r.circle(132+Math.cos(a)*30,196+Math.sin(a)*30,22,O({stroke:gold,strokeWidth:1.2,roughness:.5})));}g.appendChild(r.circle(132,196,14,O({fill:gold,fillStyle:"solid",stroke:gold,roughness:.4})));}
   else{g.appendChild(r.polygon([[132,130],[190,196],[132,262],[74,196]],O({stroke:gold,strokeWidth:1.8,roughness:.6})));g.appendChild(r.polygon([[132,160],[160,196],[132,232],[104,196]],O({fill:gold,fillStyle:"solid",stroke:gold,strokeWidth:1,roughness:.4})));}
 }
-/* the covers (2026-12-08): a Ramz scene per book, bound in leather with gold; pictures in covers/<id>.webp */
-let GID=0;
-/* a clean bound book (no sketch lines): leather face and spine, gold bands and stars on the spine, the picture set in a double gold rule */
-function leather(svg,url,face,spine,gold){const g=el("g",{},svg),id="g"+(GID++),d=el("defs",{},g);
-  const lg=el("linearGradient",{id:id+"s",x1:0,x2:1,y1:0,y2:0},d);[[0,spine,1],[.35,face,1],[1,spine,1]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},lg));
-  const sh=el("linearGradient",{id:id+"h",x1:0,x2:1,y1:0,y2:0},d);[[0,"#000",.0],[.85,"#000",.0],[1,"#000",.35]].forEach(([o,c,a])=>el("stop",{offset:o,"stop-color":c,"stop-opacity":a},sh));
-  el("rect",{x:7,y:7,width:294,height:394,rx:5,fill:"rgba(0,0,0,.45)"},g);
-  el("rect",{x:0,y:0,width:292,height:392,rx:4,fill:face},g);
-  el("rect",{x:262,y:0,width:30,height:392,rx:3,fill:`url(#${id}s)`},g);
-  el("line",{x1:262,y1:0,x2:262,y2:392,stroke:"rgba(0,0,0,.45)","stroke-width":1.4},g);
-  for(const y of [30,38,354,362])el("line",{x1:265,y1:y,x2:289,y2:y,stroke:gold,"stroke-width":1.4},g);
-  for(const y of [120,196,272])el("polygon",{points:star(277,y,6,8,.55).map(p=>p.join(",")).join(" "),fill:gold},g);
-  el("image",{href:url,x:13,y:13,width:236,height:366,preserveAspectRatio:"xMidYMid slice"},g);
-  el("rect",{x:13,y:13,width:236,height:366,fill:"none",stroke:gold,"stroke-width":1.6},g);
-  el("rect",{x:8,y:8,width:246,height:376,fill:"none",stroke:gold,"stroke-width":.8,opacity:.8},g);
-  for(const [x,y] of [[8,8],[254,8],[8,384],[254,384]])el("circle",{cx:x,cy:y,r:2.2,fill:gold},g);
-  el("rect",{x:0,y:0,width:262,height:392,rx:4,fill:`url(#${id}h)`},g);}
+/* the covers (2026-12-31): gilded leather, lettering and ornament only, no pictures; drawn as SVG, source engine/work/covers2 */
+const gilded=(()=>{
+const NS="http://www.w3.org/2000/svg";let UID=0;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const f1=v=>Math.round(v*100)/100,P=pts=>"M"+pts.map(p=>f1(p[0])+" "+f1(p[1])).join("L")+"Z";
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],D=Math.PI/180;
+const path=(g,d,a)=>el("path",Object.assign({d},a),g);
+function grad(g,stops,o={}){const id="cv"+(UID++),r=o.r,n=el(r?"radialGradient":"linearGradient",r?{id,cx:o.cx||.5,cy:o.cy||.4,r}:{id,x1:o.x1||0,y1:o.y1||0,x2:o.x2==null?1:o.x2,y2:o.y2||0},el("defs",{},g));stops.forEach(([p,c,a])=>el("stop",{offset:p,"stop-color":c,"stop-opacity":a},n));return `url(#${id})`;}
+function clip(g,d){const id="cv"+(UID++),c=el("clipPath",{id},el("defs",{},g));el("path",{d},c);return el("g",{"clip-path":`url(#${id})`},g);}
+const goldOf=g=>grad(g,[[0,"#B98A3A"],[.3,"#F0D592"],[.52,"#CFA251"],[.75,"#F3DC9E"],[1,"#B98A3A"]],{x2:1,y2:1});
+/* lettering: the ink itself (not the font box) is centred on x,y and fitted to w and h */
+const cv=document.createElement("canvas").getContext("2d");
+function T(g,s,x,y,w,h,font,fill,o={}){const wt=o.wt||400;cv.font=`${wt} 100px ${font}`;cv.direction="rtl";cv.textAlign="center";const m=cv.measureText(s),iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  const k=Math.min(w/iw,h/ih),dx=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2*k,dy=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2*k;
+  const t=el("text",Object.assign({x:f1(x+dx),y:f1(y+dy),"font-size":f1(100*k),fill,"text-anchor":"middle",style:`font-family:${font};font-weight:${wt};direction:rtl`},o.a||{}),g);t.textContent=s;return t;}
+const RUQ='"Aref Ruqaa",serif',GUL='"Gulzar",serif',KUF='"Reem Kufi",sans-serif',LAL='"Lalezar",sans-serif',AMI='"Amiri",serif',NAS='"Noto Naskh Arabic",serif',RAK='"Rakkas",serif',MES='"El Messiri",sans-serif';
+const FACE="M4 0H262V392H4Q0 392 0 388V4Q0 0 4 0Z";
+/* a bound book: shadow, face, hinge, rounded spine; returns the face group (clipped) */
+function book(svg,face,spine,gold,mark){const r=el("g",{},svg);
+  el("rect",{x:7,y:8,width:293,height:391,rx:5,fill:"#000",opacity:.42},r);
+  path(r,FACE,{fill:face});const F=clip(r,FACE);
+  const s=el("g",{},r);path(s,"M262 0H289Q292 0 292 3V389Q292 392 289 392H262Z",{fill:spine});
+  for(const y of [26,31,361,366])el("rect",{x:262,y,width:30,height:y%2?1.1:1.8,fill:gold},s);
+  if(mark)[92,196,300].forEach(y=>mark(s,277,y));
+  path(s,"M262 0H289Q292 0 292 3V389Q292 392 289 392H262Z",{fill:grad(s,[[0,"#000",.5],[.12,"#000",.1],[.45,"#fff",.16],[.7,"#000",0],[1,"#000",.5]])});
+  F.fin=()=>{path(r,FACE,{fill:grad(r,[[0,"#000",.22],[.025,"#fff",.1],[.06,"#000",0],[.9,"#000",0],[.965,"#000",.22],[.98,"#fff",.1],[1,"#000",.3]])});};
+  return F;}
+const starP=(cx,cy,R,r,n,rot=-90)=>{const q=[];for(let i=0;i<2*n;i++)q.push(pol(cx,cy,i%2?r:R,rot*D+i*Math.PI/n));return q;};
+const S8=(g,x,y,R,fill,a)=>path(g,P(starP(x,y,R,R*.765*.94,8)),Object.assign({fill},a));
+/* ------- interlaced star patterns: rays from the middle of every edge of a tiling of regular polygons ------- */
+const reg=(cx,cy,n,a,phi)=>{const R=a/(2*Math.sin(Math.PI/n));return Array.from({length:n},(_,k)=>pol(cx,cy,R,phi*D+Math.PI/n+2*Math.PI*k/n));};
+function hit(p,d,q,e){const c=d[0]*e[1]-d[1]*e[0];const t=((q[0]-p[0])*e[1]-(q[1]-p[1])*e[0])/c;return [p[0]+d[0]*t,p[1]+d[1]*t];}
+function weave(V,th){const n=V.length,M=[],E=[];for(let i=0;i<n;i++){const a=V[i],b=V[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);M.push([(a[0]+b[0])/2,(a[1]+b[1])/2]);E.push([(b[0]-a[0])/L,(b[1]-a[1])/L]);}
+  const rot=(d,t)=>[d[0]*Math.cos(t)-d[1]*Math.sin(t),d[0]*Math.sin(t)+d[1]*Math.cos(t)],out=[];
+  for(let i=0;i<n;i++){const j=(i+1)%n;out.push(M[i],hit(M[i],rot(E[i],th*D),M[j],rot([-E[j][0],-E[j][1]],-th*D)));}return out;}
+function tiling(kind,a,W,H,ox=0,oy=0){const T=[],s3=Math.sqrt(3),add=(x,y,n,phi)=>{if(x>-a*4&&x<W+a*4&&y>-a*4&&y<H+a*4)T.push([x,y,n,phi]);};
+  if(kind==="488"){const L=a*(1+Math.SQRT2);const n=Math.ceil((W+H)/L)+2;for(let i=-n;i<n;i++)for(let j=-n;j<n;j++){add(ox+i*L,oy+j*L,8,0);add(ox+(i+.5)*L,oy+(j+.5)*L,4,45);}return T;}
+  const d=a*({"3cc":2+s3,"46c":3+s3,"3464":1+s3,"666":s3}[kind]),N=Math.ceil((W+H)/d)+3;
+  for(let j=-N;j<N;j++)for(let i=-N;i<N;i++){const x=ox+(i+j/2)*d,y=oy+j*d*s3/2,c=d/s3;
+    const ed=[0,60,120],up=[30,90];
+    if(kind==="3cc"){add(x,y,12,0);add(...pol(x,y,c,30*D),3,210);add(...pol(x,y,c,90*D),3,270);}
+    if(kind==="46c"){add(x,y,12,0);up.forEach(u=>add(...pol(x,y,c,u*D),6,30));ed.forEach(u=>add(...pol(x,y,d/2,u*D),4,u));}
+    if(kind==="3464"){add(x,y,6,0);add(...pol(x,y,c,30*D),3,30);add(...pol(x,y,c,90*D),3,90);ed.forEach(u=>add(...pol(x,y,d/2,u*D),4,u));}
+    if(kind==="666")add(x,y,6,0);}
+  return T;}
+function girih(g,kind,a,th,col,o={}){const [W,H]=o.size||[262,392],t=tiling(kind,a,W,H,o.ox==null?W/2:o.ox,o.oy==null?H/2:o.oy),by={};let line="";
+  t.forEach(([x,y,n,phi])=>{const s=weave(reg(x,y,n,a,phi),th[n]||th.all);(by[n]=by[n]||[]).push(P(s));line+=P(s);
+    if(o.core&&o.core[n]){const [k,c]=o.core[n];(by["c"+n]=by["c"+n]||[]).push(P(s.map(p=>[x+(p[0]-x)*k,y+(p[1]-y)*k])));col["c"+n]=c;}
+    if(o.dot&&o.dot[n]){const [k,c]=o.dot[n];(by["d"+n]=by["d"+n]||[]).push(P(starP(x,y,k,k*.6,n,phi)));col["d"+n]=c;}if(o.dot2&&o.dot2[n]){const [k,c]=o.dot2[n];(by["e"+n]=by["e"+n]||[]).push(P(starP(x,y,k,k*.6,n,phi+180/n)));col["e"+n]=c;}});
+  Object.keys(by).filter(k=>!/^[cde]/.test(k)).forEach(k=>path(g,by[k].join(""),{fill:col[k]}));
+  Object.keys(by).filter(k=>k[0]==="c").forEach(k=>path(g,by[k].join(""),{fill:col[k],stroke:o.gold,"stroke-width":.7}));
+  Object.keys(by).filter(k=>k[0]==="d").forEach(k=>path(g,by[k].join(""),{fill:col[k]}));
+  Object.keys(by).filter(k=>k[0]==="e").forEach(k=>path(g,by[k].join(""),{fill:col[k]}));
+  if(o.under)path(g,line,{fill:"none",stroke:o.under,"stroke-width":(o.w||1.6)+1.8,"stroke-linejoin":"round"});
+  path(g,line,{fill:"none",stroke:o.gold,"stroke-width":o.w||1.6,"stroke-linejoin":"round",opacity:o.op});}
+/* ------- plant ornament ------- */
+/* half palmette leaf from 0,0 pointing up, its tip curling to one side */
+const LEAF="M0 0C-7 -5 -8.5 -14 -1 -22C-2 -16 1.5 -13 5 -15.5C3.5 -11 5.5 -6 0 0Z",PETAL="M0 0C-7 -6 -7 -15 0 -23C7 -15 7 -6 0 0Z";
+const at=(g,d,x,y,rot,k,a)=>path(g,d,Object.assign({transform:`translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${Array.isArray(k)?k.join(" "):k})`},a));
+function palmette(g,x,y,rot,k,a,n=5){const h=(n-1)/2;for(let i=-h;i<=h;i++)at(g,PETAL,x,y,rot+i*32,[k*(1-Math.abs(i)*.09)*.8,k*(1-Math.abs(i)*.13)],a);const [bx,by]=pol(x,y,-1*k,(rot-90)*D);el("circle",Object.assign({cx:f1(bx),cy:f1(by),r:2.6*k},a),g);}
+/* a curling stem with leaves and a flower at its heart */
+function curl(g,x,y,rot,size,dir,c,o={}){const G=el("g",{transform:`translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f1(size*dir)} ${f1(size)})`},g),pts=[],N=60,turn=o.turn||1.45;
+  const R=t=>1*Math.pow(1-t,.9)*.5+.0,cx=.5,cy=0;for(let i=0;i<=N;i++){const t=i/N;pts.push(pol(cx,cy,R(t*.82),Math.PI+t*turn*2*Math.PI));}
+  path(G,"M"+pts.map(p=>f1(p[0]*100)/100+" "+f1(p[1]*100)/100).join("L"),{fill:"none",stroke:c,"stroke-width":(o.w||1.5)/size,"stroke-linecap":"round"});
+  const k=1/size;for(let i=5;i<N-9;i+=o.step||7){const [px,py]=pts[i],[qx,qy]=pts[i+1],a=Math.atan2(qy-py,qx-px)/D+90;at(G,LEAF,px,py,a-48,[(o.leaf||.0135)*(1-i/N*.45),(o.leaf||.0135)*(1-i/N*.45)],{fill:c});}
+  const [ex,ey]=pts[N];for(let i=0;i<8;i++)at(G,PETAL,cx,cy,i*45,[.0062,.0072],{fill:o.fl||c});el("circle",{cx,cy,r:.04,fill:o.eye||"#fff"},G);return G;}
+/* closed outline from a radius function, and a ring of pointed petals that follows it */
+const ring=(cx,cy,f,n=360)=>Array.from({length:n},(_,i)=>pol(cx,cy,f(i/n*2*Math.PI),i/n*2*Math.PI-Math.PI/2));
+function petals(g,cx,cy,n,f0,f1_,a,inner){for(let i=0;i<n;i++){const u=(i+.5)/n*2*Math.PI,h=Math.PI/n,r0=f0(u),r1=f1_(u),b=pol(cx,cy,f0(u-h),u-h-Math.PI/2),c=pol(cx,cy,f0(u+h),u+h-Math.PI/2),m=pol(cx,cy,r1,u-Math.PI/2),k1=pol(cx,cy,r0+(r1-r0)*.62,u-h*1.02-Math.PI/2),k2=pol(cx,cy,r0+(r1-r0)*.62,u+h*1.02-Math.PI/2),j1=pol(cx,cy,r0+(r1-r0)*.8,u-h*.2-Math.PI/2),j2=pol(cx,cy,r0+(r1-r0)*.8,u+h*.2-Math.PI/2),q=p=>f1(p[0])+" "+f1(p[1]);
+    path(g,`M${q(b)}C${q(k1)} ${q(j1)} ${q(m)}C${q(j2)} ${q(k2)} ${q(c)}Z`,a);if(inner)inner(u,r0,r1);}}
+/* a border band: a repeated unit laid along the four sides, whole units only, with a corner unit */
+function band(g,x0,y0,x1,y1,step,unit,corner){const sx=Math.round((x1-x0)/step)-1,sy=Math.round((y1-y0)/step)-1,dx=(x1-x0)/(sx+1),dy=(y1-y0)/(sy+1);
+  for(let i=1;i<=sx;i++){unit(g,x0+dx*i,y0,0,i);unit(g,x0+dx*i,y1,180,i);}for(let i=1;i<=sy;i++){unit(g,x0,y0+dy*i,-90,i);unit(g,x1,y0+dy*i,90,i);}
+  [[x0,y0],[x1,y0],[x1,y1],[x0,y1]].forEach(([x,y],i)=>corner(g,x,y,i*90));}
+const box=(g,m,a)=>el("rect",Object.assign({x:m,y:m,width:262-2*m,height:392-2*m,fill:"none"},a),g);
+const TITLES={
+ wajiz:{t:["الوجيز"],s:"في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد"},
+ suwar:{t:["محتويات سور","القرآن الكريم"],s:"",by:"أحمد بن أحمد الطويل"},
+ nuzha:{t:["نزهة","المتقين"],s:"شرح رياض الصالحين",by:"د. مصطفى الخن وآخرون"},
+ sahaba:{t:["صور من حياة","الصحابة"],s:"",by:"د. عبد الرحمن رأفت الباشا"},
+ fiqh:{t:["الفقه","الميسر"],s:"في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء"}};
+const IDS=["sahaba","nuzha","fiqh","wajiz","suwar"];
+/* ===================== 1. gilded leather ===================== */
+const LEA={wajiz:["#1E5257","#0F2E31"],suwar:["#4A2660","#26132F"],sahaba:["#232C66","#12173A"],nuzha:["#22502F","#11291A"],fiqh:["#6E2417","#3A120C"]};
+function gilded(svg,id){const [c,dk]=LEA[id],B=TITLES[id],F=book(svg,c,dk,"#D9B56C",(s,x,y)=>S8(s,x,y,6.5,"#D9B56C")),G=goldOf(F),cx=131,cy=196;
+  path(F,FACE,{fill:grad(F,[[0,"#fff",.13],[.55,"#fff",0],[1,"#000",.38]],{r:.75,cy:.5})});
+  /* pressed pattern in the leather */
+  girih(F,"488",13,{all:67.5},{8:"none",4:"none"},{gold:"#000",w:.7,op:.2});
+  /* border */
+  box(F,7,{stroke:G,"stroke-width":1.8});box(F,24,{stroke:G,"stroke-width":1.3});box(F,27.5,{stroke:G,"stroke-width":.6});
+  el("rect",{x:8.5,y:8.5,width:245,height:375,fill:"none"},F);
+  path(F,"M7.9 7.9H254.1V384.1H7.9ZM23.4 23.4V368.6H238.6V23.4Z",{fill:dk,opacity:.75});
+  const u={sahaba:(g,x,y,r)=>{at(g,PETAL,x,y,r+90,[.42,.36],{fill:G});at(g,PETAL,x,y,r-90,[.42,.36],{fill:G});el("circle",{cx:x,cy:y,r:2.1,fill:G},g);},
+    nuzha:(g,x,y,r,i)=>{const [a,b]=pol(x,y,-7,r*D),q=i%2?1:-1;at(g,LEAF,a,b,r+90+q*24,[.5*q,.62],{fill:G});const [c,e]=pol(x,y,q*3.6,(r+90)*D);el("circle",{cx:c,cy:e,r:1.5,fill:G},g);},
+    fiqh:(g,x,y,r,i)=>i%2?S8(g,x,y,5.6,G):path(g,P(starP(x,y,4,2,4)),{fill:G}),
+    wajiz:(g,x,y,r,i)=>i%2?path(g,P(starP(x,y,6.2,4.1,12)),{fill:G}):path(g,P(starP(x,y,3.6,2,4)),{fill:G}),
+    suwar:(g,x,y,r)=>palmette(g,...pol(x,y,-4,(r-90)*D),r,.42,{fill:G},3)}[id];
+  band(F,15.7,15.7,246.3,376.3,id==="sahaba"?18:id==="nuzha"?13:13,u,(g,x,y)=>S8(g,x,y,7.2,G));
+  /* corner pieces: a quarter of the medallion */
+  const quarter=(x,y,sx,sy)=>{let g=el("g",{transform:`translate(${x} ${y}) scale(${sx} ${sy})`},F);
+    const Q="M0 0H78C70 6 62 6 57 14C52 24 44 22 40 32C36 40 34 36 32 40C28 46 22 44 14 57C6 62 6 70 0 78Z";path(g,Q,{fill:dk});const g0=g;g=clip(g0,Q);
+    palmette(g,4,4,135,.8,{fill:G},5);curl(g,7,24,28,26,1,G,{eye:dk,w:1.3,leaf:.0135});const m=el("g",{transform:"matrix(0 1 1 0 0 0)"},g);curl(m,7,24,28,26,1,G,{eye:dk,w:1.3,leaf:.0135});
+    at(g,LEAF,4,50,-172,[.7,.9],{fill:G});at(m,LEAF,4,50,-172,[.7,.9],{fill:G});path(g0,Q,{fill:"none",stroke:G,"stroke-width":1.4});};
+  quarter(28.6,28.6,1,1);quarter(233.4,28.6,-1,1);quarter(28.6,363.4,1,-1);quarter(233.4,363.4,-1,-1);
+  /* centre medallion: every book has its own outline */
+  const n={sahaba:16,nuzha:20,fiqh:16,wajiz:12,suwar:24}[id];
+  const base={sahaba:()=>80,suwar:()=>82,wajiz:u=>81/Math.cos(((u+Math.PI/12)%(Math.PI/6))-Math.PI/12)*.985,
+    nuzha:u=>{const a=77,b=100,c=Math.cos(u),s=Math.sin(u);return a*b/Math.sqrt((a*c)**2+(b*s)**2)*(1+.05*Math.pow(Math.abs(c),14));},
+    fiqh:u=>{const q=((u%(Math.PI/4))+Math.PI/4)%(Math.PI/4),m=Math.min(q,Math.PI/4-q);return 91*Math.SQRT1_2/Math.cos(Math.PI/4-m);}}[id];
+  const out=u=>base(u)+(id==="fiqh"?12:19);
+  if(id==="fiqh"){const R8=(R,rot)=>P(starP(cx,cy,R,R*Math.cos(45*D)/Math.cos(22.5*D),8,rot));path(F,R8(103,-90),{fill:dk,stroke:G,"stroke-width":1.5});
+    for(let k=0;k<8;k++){const a=(k*45-67.5),[x,y]=pol(cx,cy,80,a*D);palmette(F,x,y,a+90,.86,{fill:G},5);const [p,q]=pol(cx,cy,97.5,(k*45-90)*D);el("circle",{cx:p,cy:q,r:1.6,fill:G},F);}}
+  else path(F,P(ring(cx,cy,u=>base(u)+8)),{fill:dk,stroke:"none"});
+  if(id!=="fiqh")petals(F,cx,cy,n,base,out,{fill:dk,stroke:G,"stroke-width":1.3},(u,r0,r1)=>{const [x,y]=pol(cx,cy,r0+2.5,u-Math.PI/2);at(F,PETAL,x,y,u/D,[id==="suwar"?.34:.5,(r1-r0)/34],{fill:G});});
+  path(F,P(ring(cx,cy,base)),{fill:grad(F,[[0,dk],[1,"#000"]],{r:.9,cy:.5}),stroke:G,"stroke-width":2});
+  path(F,P(ring(cx,cy,u=>base(u)-4.5)),{fill:"none",stroke:G,"stroke-width":.7});
+  const top=out(0)+cy*0;[-1,1].forEach(s=>{const y=cy+s*(out(id==="nuzha"||id==="fiqh"?0:Math.PI/n)+3);palmette(F,cx,y+s*4,s<0?0:180,.82,{fill:G},5);S8(F,cx,y+s*32,4.4,G);el("path",{d:`M${cx} ${y+s*37}V${y+s*52}`,stroke:G,"stroke-width":1.1},F);el("circle",{cx,cy:y+s*53,r:1.8,fill:G},F);});
+  /* words */
+  const W="#FBF1D8";
+  if(id==="sahaba"){T(F,B.t[0],cx,cy-41,100,27,GUL,G);T(F,B.t[1],cx,cy+7,134,60,GUL,W);T(F,B.by,cx,cy+54,88,11,AMI,G,{wt:700});}
+  if(id==="nuzha"){T(F,B.t[0],cx,cy-55,84,45,GUL,W);T(F,B.t[1],cx,cy+3,130,58,GUL,W);T(F,B.s,cx,cy+50,100,14.5,AMI,G,{wt:700});T(F,B.by,cx,cy+70,72,9,AMI,G,{wt:700});}
+  if(id==="fiqh"){T(F,B.t[0],cx,cy-38,88,46,GUL,W);T(F,B.t[1],cx,cy+16,116,52,GUL,W);T(F,B.s,cx,cy+54,84,12,AMI,G,{wt:700});}
+  if(id==="wajiz"){T(F,B.t[0],cx,cy-14,126,64,RUQ,W,{wt:700});T(F,B.s,cx,cy+34,112,15,AMI,G,{wt:700});T(F,B.by,cx,cy+54,84,9.5,AMI,G,{wt:700});}
+  if(id==="suwar"){T(F,B.t[0],cx,cy-31,104,32,RUQ,G,{wt:700});T(F,B.t[1],cx,cy+13,134,46,RUQ,W,{wt:700});T(F,B.by,cx,cy+52,78,10,AMI,G,{wt:700});}
+  F.fin();}
+return gilded;})();
 const BOOKS=[
-  {sec:"quran",href:"wajiz.html",off:true,name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>leather(svg,"covers/wajiz.webp","#1F4A4E","#12302F","#D9B56C")},
-  {sec:"quran",href:"suwar.html",off:true,name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>leather(svg,"covers/suwar.webp","#3A1F4A","#26132F","#D9B56C")},
-  {sec:"sira",href:"sahaba.html",name:"صور من حياة الصحابة",by:"د. عبد الرحمن رأفت الباشا",stats:"١٠٣ صحابيًا · ١٥٣٠ رسمة",draw:svg=>leather(svg,"covers/sahaba.webp","#1F2550","#141838","#D9B56C")},
-  {sec:"hadith",href:"nuzha.html",name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ١٨٩٨ حديثًا",draw:svg=>leather(svg,"covers/nuzha.webp","#1F3D2A","#132A1C","#D9B56C")},
-  {sec:"fiqh",href:"fiqh.html",name:"الفقه الميسر في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء",stats:"١٠٢ بابًا · ٤٠٩ مسائل",draw:svg=>leather(svg,"covers/fiqh.webp","#5A1E14","#3A120C","#D9B56C")}];
+  {sec:"quran",href:"wajiz.html",off:true,name:"الوجيز في علوم القرآن العزيز",by:"أ.د. علي بن سليمان العبيد",stats:"٢٦ خطًّا · ١٤٥ محطة",draw:svg=>gilded(svg,"wajiz")},
+  {sec:"quran",href:"suwar.html",off:true,name:"محتويات سور القرآن الكريم",by:"أحمد بن أحمد الطويل",stats:"٣٥ خطًّا · ١٥٥ محطة",draw:svg=>gilded(svg,"suwar")},
+  {sec:"sira",href:"sahaba.html",name:"صور من حياة الصحابة",by:"د. عبد الرحمن رأفت الباشا",stats:"١٠٣ صحابيًا · ١٥٣٠ رسمة",draw:svg=>gilded(svg,"sahaba")},
+  {sec:"hadith",href:"nuzha.html",name:"نزهة المتقين شرح رياض الصالحين",by:"للنووي · شرح د. مصطفى الخن وآخرين",stats:"٣٧٢ بابًا · ١٨٩٨ حديثًا",draw:svg=>gilded(svg,"nuzha")},
+  {sec:"fiqh",href:"fiqh.html",name:"الفقه الميسر في ضوء الكتاب والسنة",by:"إعداد نخبة من العلماء",stats:"١٠٢ بابًا · ٤٠٩ مسائل",draw:svg=>gilded(svg,"fiqh")}];
 /* client 2026-12-19: only the two finished books open; the other three wait («معطلين») until we decide what to do with them */
 window.LIB_OFF=BOOKS.filter(b=>b.off).map(b=>b.href.replace(/\.html$/,""));
 /* one labelled shelf per section; a section with more books than fit grows another shelf */
@@ -1029,7 +1138,7 @@ function build(){
 }
 function drawFrame(){[["arch",arch],["band",band]].forEach(([id,fn])=>{const s=document.getElementById(id);s.textContent="";seed=11;try{fn(s);}catch(e){}});}
 drawFrame();build();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawFrame();build();});
+if(document.fonts&&document.fonts.load)Promise.all(["20px Gulzar","700 20px 'Aref Ruqaa'","700 20px Amiri"].map(f=>document.fonts.load(f,"الصحابة"))).then(()=>{drawFrame();build();},()=>{});
 addEventListener("resize",()=>{const n=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--n"))||5;if(n!==lastN)build();});
 </script>
 <!-- learn:begin -->
